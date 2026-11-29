@@ -9,8 +9,108 @@
     <link rel="canonical" href="https://wealthtrendcompass.com/insights.html">
     <link rel="icon" type="image/jpeg" href="WTC_icon_500.jpg">
     <script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Tag Manager (GTM-T8B94NW4) + Unified Attribution & Conversion Tracker -->
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-T8B94NW4');
+
+    // 1. Capture incoming UTM / ref parameters, persist across pages, and forward to Cockpit & Stripe
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentParams = new URLSearchParams(window.location.search);
+        const currentPage = window.location.pathname.replace('/', '') || 'index.html';
+        const incomingRef = currentParams.get('utm_source') || currentParams.get('ref') || currentParams.get('source');
+
+        if (incomingRef) {
+            const cleanIncoming = incomingRef.replace(/[^a-zA-Z0-9_-]/g, '').substring(0, 40);
+            try { sessionStorage.setItem('wtc_ref_source', cleanIncoming); } catch(e) {}
+        }
+
+        let savedRef = null;
+        try { savedRef = sessionStorage.getItem('wtc_ref_source'); } catch(e) {}
+        const activeRef = incomingRef
+            ? incomingRef.replace(/[^a-zA-Z0-9_-]/g, '').substring(0, 40)
+            : savedRef;
+
+        // Forward traffic source and UTM params to all Streamlit Cockpit links while preserving button-level ?ref=
+        document.querySelectorAll('a[href*="wealth-trend-compass.streamlit.app"], a[data-forward-utm="true"]').forEach(function(anchor) {
+            try {
+                const url = new URL(anchor.href);
+                const existingButtonRef = url.searchParams.get('ref');
+                currentParams.forEach(function(val, key) {
+                    url.searchParams.set(key, val);
+                });
+                if (existingButtonRef) {
+                    url.searchParams.set('cta', existingButtonRef);
+                }
+                if (activeRef) {
+                    url.searchParams.set('ref', activeRef);
+                    if (!url.searchParams.has('utm_source')) {
+                        url.searchParams.set('utm_source', activeRef);
+                    }
+                }
+                anchor.href = url.toString();
+            } catch (err) {}
+        });
+
+        // Forward client_reference_id to all Stripe checkout links
+        if (activeRef) {
+            document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function(anchor) {
+                try {
+                    const url = new URL(anchor.href);
+                    url.searchParams.set('client_reference_id', activeRef);
+                    anchor.href = url.toString();
+                } catch (err) {}
+            });
+        }
+    });
+
+    // 2. Fire GTM conversion events on trial or checkout clicks
+    document.addEventListener('click', function(e) {
+        const link = e.target.closest('a, button');
+        if (!link) return;
+        const href = link.getAttribute('href') || '';
+        const currentPage = window.location.pathname.replace('/', '') || 'index.html';
+        let buttonCta = link.getAttribute('data-cta-id');
+        if (!buttonCta) {
+            try {
+                const parsedUrl = new URL(href);
+                buttonCta = parsedUrl.searchParams.get('cta') || parsedUrl.searchParams.get('ref') || currentPage;
+            } catch(err) {
+                buttonCta = currentPage;
+            }
+        }
+        let savedRef = 'direct';
+        try { savedRef = sessionStorage.getItem('wtc_ref_source') || 'direct'; } catch(e) {}
+
+        if (href.includes('wealth-trend-compass.streamlit.app')) {
+            window.dataLayer.push({
+                'event': 'start_trial_click',
+                'cta_location': buttonCta,
+                'source_page': currentPage,
+                'traffic_source': savedRef
+            });
+        } else if (href.includes('buy.stripe.com')) {
+            window.dataLayer.push({
+                'event': 'begin_stripe_checkout',
+                'plan_url': href,
+                'cta_location': buttonCta,
+                'source_page': currentPage,
+                'traffic_source': savedRef
+            });
+        }
+    });
+    </script>
+    <!-- End Google Tag Manager -->
 </head>
 <body class="bg-[#FAF8F5] text-slate-700 font-sans antialiased">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T8B94NW4"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <header class="bg-white border-b-2 border-[#C59B43] sticky top-0 z-40">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
             <a href="index.html" class="flex items-center gap-3">

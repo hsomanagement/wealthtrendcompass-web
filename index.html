@@ -17,7 +17,7 @@
     <meta property="og:image" content="https://wealthtrendcompass.com/WTC_logo_final.jpg">
     <meta property="og:site_name" content="Wealth Trend Compass">
 
-    <!-- Google Tag Manager (GTM-T8B94NW4) + Automatic Source Attribution Forwarder -->
+<!-- Google Tag Manager (GTM-T8B94NW4) + Unified Attribution & Conversion Tracker -->
     <script>
     window.dataLayer = window.dataLayer || [];
     (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -26,44 +26,93 @@
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-T8B94NW4');
 
-    // Capture incoming ?ref= or ?utm_source= and forward automatically to Cockpit & Stripe links
-    window.addEventListener('DOMContentLoaded', function() {
-        const params = new URLSearchParams(window.location.search);
-        const refSource = params.get('ref') || params.get('utm_source') || params.get('source');
-        if (refSource) {
-            const cleanRef = refSource.replace(/[^a-zA-Z0-9_-]/g, '').substring(0, 40);
-            document.querySelectorAll('a[href*="wealth-trend-compass.streamlit.app"]').forEach(function(a) {
-                const url = new URL(a.href);
-                url.searchParams.set('ref', cleanRef);
-                a.href = url.toString();
-            });
-            document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function(a) {
-                const url = new URL(a.href);
-                url.searchParams.set('client_reference_id', cleanRef);
-                a.href = url.toString();
+    // 1. Capture incoming UTM / ref parameters, persist across pages, and forward to Cockpit & Stripe
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentParams = new URLSearchParams(window.location.search);
+        const currentPage = window.location.pathname.replace('/', '') || 'index.html';
+        const incomingRef = currentParams.get('utm_source') || currentParams.get('ref') || currentParams.get('source');
+
+        if (incomingRef) {
+            const cleanIncoming = incomingRef.replace(/[^a-zA-Z0-9_-]/g, '').substring(0, 40);
+            try { sessionStorage.setItem('wtc_ref_source', cleanIncoming); } catch(e) {}
+        }
+
+        let savedRef = null;
+        try { savedRef = sessionStorage.getItem('wtc_ref_source'); } catch(e) {}
+        const activeRef = incomingRef
+            ? incomingRef.replace(/[^a-zA-Z0-9_-]/g, '').substring(0, 40)
+            : savedRef;
+
+        // Forward traffic source and UTM params to all Streamlit Cockpit links while preserving button-level ?ref=
+        document.querySelectorAll('a[href*="wealth-trend-compass.streamlit.app"], a[data-forward-utm="true"]').forEach(function(anchor) {
+            try {
+                const url = new URL(anchor.href);
+                const existingButtonRef = url.searchParams.get('ref');
+                currentParams.forEach(function(val, key) {
+                    url.searchParams.set(key, val);
+                });
+                if (existingButtonRef) {
+                    url.searchParams.set('cta', existingButtonRef);
+                }
+                if (activeRef) {
+                    url.searchParams.set('ref', activeRef);
+                    if (!url.searchParams.has('utm_source')) {
+                        url.searchParams.set('utm_source', activeRef);
+                    }
+                }
+                anchor.href = url.toString();
+            } catch (err) {}
+        });
+
+        // Forward client_reference_id to all Stripe checkout links
+        if (activeRef) {
+            document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function(anchor) {
+                try {
+                    const url = new URL(anchor.href);
+                    url.searchParams.set('client_reference_id', activeRef);
+                    anchor.href = url.toString();
+                } catch (err) {}
             });
         }
     });
 
+    // 2. Fire GTM conversion events on trial or checkout clicks
     document.addEventListener('click', function(e) {
         const link = e.target.closest('a, button');
         if (!link) return;
         const href = link.getAttribute('href') || '';
+        const currentPage = window.location.pathname.replace('/', '') || 'index.html';
+        let buttonCta = link.getAttribute('data-cta-id');
+        if (!buttonCta) {
+            try {
+                const parsedUrl = new URL(href);
+                buttonCta = parsedUrl.searchParams.get('cta') || parsedUrl.searchParams.get('ref') || currentPage;
+            } catch(err) {
+                buttonCta = currentPage;
+            }
+        }
+        let savedRef = 'direct';
+        try { savedRef = sessionStorage.getItem('wtc_ref_source') || 'direct'; } catch(e) {}
+
         if (href.includes('wealth-trend-compass.streamlit.app')) {
             window.dataLayer.push({
                 'event': 'start_trial_click',
-                'cta_location': href.split('utm_source=')[1] || 'landing_page'
+                'cta_location': buttonCta,
+                'source_page': currentPage,
+                'traffic_source': savedRef
             });
         } else if (href.includes('buy.stripe.com')) {
             window.dataLayer.push({
                 'event': 'begin_stripe_checkout',
-                'plan_url': href
+                'plan_url': href,
+                'cta_location': buttonCta,
+                'source_page': currentPage,
+                'traffic_source': savedRef
             });
         }
     });
     </script>
     <!-- End Google Tag Manager -->
-
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -133,6 +182,7 @@
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T8B94NW4"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
 
     <!-- TOP NAVIGATION BAR -->
     <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b-2 border-[#C59B43]/60">

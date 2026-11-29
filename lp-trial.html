@@ -8,54 +8,10 @@
     <meta name="robots" content="noindex, nofollow">
     <link rel="canonical" href="https://wealthtrendcompass.com/lp-trial.html">
 
-    <!-- Google Tag Manager (GTM-T8B94NW4) + Automatic Conversion Click & UTM Tracker -->
-    <script>
-    window.dataLayer = window.dataLayer || [];
-    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-T8B94NW4');
-
-    // Preserve incoming Google Ads UTM parameters & forward them to Cockpit / Stripe links
-    document.addEventListener('DOMContentLoaded', function() {
-        const currentParams = new URLSearchParams(window.location.search);
-        if (!currentParams.has('utm_source')) {
-            currentParams.set('utm_source', 'google_ads_lp');
-        }
-
-        document.querySelectorAll('a[data-forward-utm="true"]').forEach(function(anchor) {
-            try {
-                const url = new URL(anchor.href);
-                currentParams.forEach(function(val, key) {
-                    url.searchParams.set(key, val);
-                });
-                anchor.href = url.toString();
-            } catch (err) {}
-        });
-    });
-
-    // Fire GTM conversion events on trial or checkout clicks
-    document.addEventListener('click', function(e) {
-        const link = e.target.closest('a, button');
-        if (!link) return;
-        const href = link.getAttribute('href') || '';
-        const ctaId = link.getAttribute('data-cta-id') || 'squeeze_page_cta';
-        if (href.includes('wealth-trend-compass.streamlit.app')) {
-            window.dataLayer.push({
-                'event': 'start_trial_click',
-                'cta_location': ctaId
-            });
-        } else if (href.includes('buy.stripe.com')) {
-            window.dataLayer.push({
-                'event': 'begin_stripe_checkout',
-                'plan_url': href,
-                'cta_location': ctaId
-            });
-        }
-    });
-    </script>
-    <!-- End Google Tag Manager -->
+<!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T8B94NW4"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
