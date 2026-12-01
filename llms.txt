@@ -1,0 +1,24 @@
+# Wealth Trend Compass (https://wealthtrendcompass.com)
+
+> Weekly (1W) Macroeconomic Telemetry Radar & Systemic Risk Barometer for long-term ETF and UCITS portfolios.
+
+## Core Methodology & 3 Telemetry Sensors
+Wealth Trend Compass is an informational macroeconomic software platform that replaces daily market noise with a calm 2-minute Friday check at 23:00 CET. It evaluates systemic market regimes (High Pressure, Shifting Winds, Low Pressure, Hurricane Warning) using three weekly institutional sensors:
+1. **Market Breadth Sensor (RSP / SPY Ratio):** Compares the S&P 500 Equal Weight ETF (RSP) against the market-cap weighted S&P 500 (SPY) to detect underlying participation divergence.
+2. **Corporate Credit Flow Sensor (HYG / IEI Ratio):** Compares High-Yield Corporate Bonds (HYG) against 3-7 Year Treasury Bonds (IEI) to track institutional credit risk appetite.
+3. **Volatility Term Structure Sensor (VIX / VIX3M Ratio):** Tracks 30-day implied volatility against 3-month volatility to identify contango vs. backwardation regime shifts.
+4. **Structural Trend & Exit Discipline:** Utilises 8-week and 20-week Exponential Moving Averages (8W/20W EMA) paired with a dynamic Chandelier Exit trailing floor.
+
+## 7 Core ETF Building Blocks (US & EU UCITS Compatible)
+- Growth & Core Equity: SPY (S&P 500), QQQ (Nasdaq-100), RSP (S&P 500 Equal Weight), VXUS / EXUS (International Equity)
+- Defensive & Safe Harbor: XLP (Consumer Staples), GLD (Physical Gold), SGOV / BIL / XEON (0-3 Month Ultra-Short Treasury Bills)
+
+## 19-Year Verified Backtest Summary (2007–2026)
+- **Cumulative Total Return:** +258.0% (vs. +159.2% Static 60/40 Benchmark)
+- **CAGR (Annualized Return):** +6.91% (vs. +5.13% Static 60/40)
+- **Maximum Drawdown:** -23.7% (vs. -36.4% Static 60/40)
+- **Ulcer Performance Index (UPI):** 1.11 (vs. 0.56 Static 60/40)
+
+## Key Pages
+- Homepage & Interactive Crash Simulator: https://wealthtrendcompass.com/
+- Full 19-Year Backtest & Weekly Regime Log: https://wealthtrendcompass.com/insights.html
