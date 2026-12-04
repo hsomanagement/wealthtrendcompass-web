@@ -90,14 +90,15 @@
                     🇩🇰 Dansk Skatte- &amp; ETF-Kompas + Ugentligt Risiko-Barometer
                 </span>
             </div>
-            <a href="#squeeze-form"
+            <a href="#trial-email-input"
+               onclick="setTimeout(() => document.getElementById('trial-email-input').focus(), 100)"
                class="inline-flex items-center bg-amberBrass hover:bg-amberBrass-hover text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-lg shadow-sm transition">
                 Start 30 Dages Gratis Prøve &rarr;
             </a>
         </div>
     </header>
 
-    <!-- HERO SECTION (Direct Email Squeeze Form + Interactive Preview Card Above the Fold) -->
+    <!-- HERO SECTION -->
     <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-14">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
@@ -115,7 +116,7 @@
                     Man ved aldrig, hvornår en trend er ovre, før den er ovre. Uden faste regler ender passiv investering enten i lammelse eller paniksalg. <strong>Wealth Trend Compass</strong> viser dig præcis, hvilke UCITS ETF'er der passer til dit danske skattedepot – kombineret med et objektivt <strong>fredags-barometer og ugentligt sikkerhedsgulv</strong>, så du kun behøver at tjekke markedet 2 minutter hver fredag.
                 </p>
 
-                <!-- DIRECT EMAIL SQUEEZE BOX (Logs user directly into Streamlit Cockpit + Selected Tax Filter) -->
+                <!-- DIRECT EMAIL SQUEEZE BOX (NO GUEST BACKDOOR - 100% FOCUSED ON TRIAL SIGNUP) -->
                 <div id="squeeze-form" class="bg-white rounded-2xl border-2 border-pine/90 shadow-lg p-5 space-y-3.5">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-extrabold uppercase tracking-wider text-pine">
@@ -151,7 +152,7 @@
                         <!-- Step 2: Email Input + Instant Submit -->
                         <div>
                             <label for="trial-email-input" class="block text-xs font-bold text-slate-700 mb-1">
-                                2. Indtast din e-mail (dit 30-dages prøve-login aktiveres automatisk):
+                                2. Indtast din e-mail (dit 30-dages prøve-login aktiveres med det samme):
                             </label>
                             <div class="flex flex-col sm:flex-row gap-2.5">
                                 <input type="email"
@@ -168,14 +169,8 @@
                         </div>
                     </form>
 
-                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-slate-500 pt-1">
-                        <span>🔒 Ingen binding &bull; Intet kreditkort &bull; Ingen kodeord</span>
-                        <a href="https://wealth-trend-compass.streamlit.app/?tax=dk_vso&utm_source=lp_dk&cta=lp_dk_guest_preview"
-                           data-forward-utm="true"
-                           data-cta-id="lp_dk_guest_preview"
-                           class="text-tealAccent-hover hover:underline font-semibold">
-                            Eller kig ind som gæst uden e-mail &rarr;
-                        </a>
+                    <div class="text-[11px] font-medium text-slate-500 pt-1 leading-relaxed">
+                        🔒 <strong>Ingen binding &bull; Intet kreditkort.</strong> Inkluderer ugentlig fredags-vejrudsigt kl. 23:00 pr. e-mail samt korte introduktionsmails til Cockpittet (kan til enhver tid slås fra med ét klik).
                     </div>
                 </div>
 
@@ -196,7 +191,7 @@
                 </ul>
             </div>
 
-            <!-- Right Column: Visual Proof Card (Telemetry + Danish Tax Match + Safety Floor) -->
+            <!-- Right Column: Visual Proof Card -->
             <div class="lg:col-span-5">
                 <div class="bg-white rounded-2xl border border-nordic-border shadow-xl p-5 space-y-4">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -207,7 +202,6 @@
                         <span class="bg-tealAccent-light text-tealAccent-hover text-xs font-bold px-2.5 py-1 rounded-full">Fredag kl. 23:00</span>
                     </div>
 
-                    <!-- 3 Sensor Mini Readout in Plain Danish -->
                     <div class="space-y-2 text-xs">
                         <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-100">
                             <span class="font-semibold text-slate-700">1. Virksomhedsgæld (HYG / IEI)</span>
@@ -223,7 +217,6 @@
                         </div>
                     </div>
 
-                    <!-- Sample Danish Tax & Safety Floor Table -->
                     <div>
                         <div class="text-xs font-bold text-slate-500 mb-1.5">Eksempel: UCITS ETF'er med Dansk Skatteprofil &amp; Sikkerhedsgulv:</div>
                         <div class="overflow-hidden rounded-lg border border-slate-200 text-xs">
@@ -280,7 +273,6 @@
                         </div>
                     </div>
 
-                    <!-- Mini "Why it works" callout inside card -->
                     <div class="p-3 rounded-xl bg-nordic-bg border border-slate-200 text-xs text-slate-600 leading-relaxed">
                         <strong class="text-nordic-heading">Sådan undgår du at gevinsten fordamper:</strong> Når en optrend i f.eks. <code>SXR8.DE</code> bryder under sit ugentlige Chandelier-sikkerhedsgulv, roteres midlerne midlertidigt over i <code>XEON.DE</code> (akkumulerende pengemarkedsrente) – så pengene bliver <strong>inde i VSO- eller depot-skatteskjoldet</strong> uden kursrisiko, indtil trenden igen er grøn.
                     </div>
@@ -288,11 +280,11 @@
             </div>
         </div>
 
-        <!-- SECTION 2: THE 3 DANISH TAX COMPASSES + WHY BUY & HOLD NEEDS AN EXIT RULE -->
+        <!-- SECTION 2: THE 3 DANISH TAX COMPASSES -->
         <section class="mt-12 bg-white rounded-2xl border border-nordic-border p-6 sm:p-8">
             <div class="max-w-3xl mx-auto text-center mb-7">
                 <h2 class="text-xl sm:text-2xl font-bold text-nordic-heading">
-                     To spørgsmål enhver dansk investor skal have styr på: <span class="text-tealAccent">Hvad må jeg købe</span> – og <span class="text-amberBrass">hvornår skal jeg søge i læ?</span>
+                    To spørgsmål enhver dansk investor skal have styr på: <span class="text-tealAccent">Hvad må jeg købe</span> – og <span class="text-amberBrass">hvornår skal jeg søge i læ?</span>
                 </h2>
                 <p class="text-xs sm:text-sm text-slate-600 mt-2">
                     I stedet for at blande skatteregler, tilfældige aktietips og mavefornemmelser sammen, samler Cockpittet din danske depotstruktur og din ugentlige risikostyring ét sted.
@@ -341,7 +333,7 @@
             </div>
         </section>
 
-        <!-- SECTION 3: TRANSPARENT PRICING ANCHOR (€240/YR HIGHLIGHTED) -->
+        <!-- SECTION 3: TRANSPARENT PRICING ANCHOR -->
         <section class="mt-10">
             <div class="text-center max-w-2xl mx-auto mb-6">
                 <h2 class="text-xl sm:text-2xl font-bold text-nordic-heading">Prøv hele Cockpittet gratis i 30 dage – fuld gennemsigtighed bagefter</h2>
@@ -351,7 +343,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-                <!-- Annual Plan (Primary / Default) -->
                 <div class="bg-white rounded-2xl border-2 border-amberBrass p-6 shadow-md relative flex flex-col justify-between">
                     <div>
                         <span class="inline-block bg-amberBrass-light text-amberBrass-hover text-xs font-bold px-3 py-1 rounded-full mb-3">
@@ -367,7 +358,8 @@
                         </p>
                     </div>
                     <div class="mt-6 space-y-2">
-                        <a href="#squeeze-form"
+                        <a href="#trial-email-input"
+                           onclick="setTimeout(() => document.getElementById('trial-email-input').focus(), 100)"
                            data-cta-id="lp_dk_pricing_scroll_trial_annual"
                            class="block w-full text-center bg-amberBrass hover:bg-amberBrass-hover text-white font-bold text-sm py-3 rounded-xl transition">
                             Start 30 Dages Gratis Prøve Først (Uden Kort) &uarr;
@@ -380,7 +372,6 @@
                     </div>
                 </div>
 
-                <!-- Monthly Plan -->
                 <div class="bg-white rounded-2xl border border-nordic-border p-6 flex flex-col justify-between">
                     <div>
                         <span class="inline-block bg-slate-100 text-slate-600 text-xs font-bold px-3 py-1 rounded-full mb-3">
@@ -396,7 +387,8 @@
                         </p>
                     </div>
                     <div class="mt-6 space-y-2">
-                        <a href="#squeeze-form"
+                        <a href="#trial-email-input"
+                           onclick="setTimeout(() => document.getElementById('trial-email-input').focus(), 100)"
                            data-cta-id="lp_dk_pricing_scroll_trial_monthly"
                            class="block w-full text-center bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm py-3 rounded-xl transition">
                             Start 30 Dages Gratis Prøve Først (Uden Kort) &uarr;
@@ -412,7 +404,7 @@
         </section>
     </main>
 
-    <!-- COMPLIANCE & LEGAL FOOTER (Dansk & EU MiFID II / Finanstilsynet Lovundtagelse) -->
+    <!-- COMPLIANCE & LEGAL FOOTER -->
     <footer class="border-t border-slate-200 bg-slate-50 py-8 px-4 sm:px-6 text-xs text-slate-600">
         <div class="max-w-5xl mx-auto space-y-2.5">
             <p class="leading-relaxed">
@@ -432,10 +424,15 @@
         </div>
     </footer>
 
-    <!-- UTM, GOOGLE ADS KEYWORD PASS-THROUGH & INSTANT COCKPIT LOGIN SCRIPT -->
+    <!-- AUTOMATIC LP-NAME, UTM, KEYWORD & INSTANT COCKPIT LOGIN SCRIPT -->
     <script>
         (function() {
             const pageParams = new URLSearchParams(window.location.search);
+            // Automatically detect exact landing page filename (e.g., "lp-dk", "lp-dk-vso-v1")
+            const pathParts = window.location.pathname.split('/');
+            const rawFile = pathParts[pathParts.length - 1] || 'lp-dk.html';
+            const autoLpId = pageParams.get('lp') || rawFile.replace('.html', '') || 'lp-dk';
+
             const incomingSource = pageParams.get('utm_source') || pageParams.get('ref') || pageParams.get('source');
             const incomingMedium = pageParams.get('utm_medium');
             const incomingCampaign = pageParams.get('utm_campaign');
@@ -451,19 +448,17 @@
 
             const savedRef = incomingSource || (function() {
                 try { return sessionStorage.getItem('wtc_ref'); } catch(e) { return null; }
-            })() || 'lp_dk_direct';
+            })() || autoLpId;
 
             const savedKw = incomingTerm || (function() {
                 try { return sessionStorage.getItem('wtc_kw'); } catch(e) { return null; }
             })() || '';
 
-            // Auto-select radio button if URL has ?tax=dk_positivliste or ?tax=dk_personfradrag
             if (incomingTax) {
                 const matchingRadio = document.querySelector(`input[name="tax_target"][value="${incomingTax}"]`);
                 if (matchingRadio) matchingRadio.checked = true;
             }
 
-            // Build clean keyword suffix so Founder Telemetry in Streamlit records the exact Google Ads keyword
             const cleanKw = savedKw.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 22);
             const kwSuffix = cleanKw ? `_kw_${cleanKw}` : '';
 
@@ -478,21 +473,22 @@
 
                     const selectedTaxEl = document.querySelector('input[name="tax_target"]:checked');
                     const chosenTax = selectedTaxEl ? selectedTaxEl.value : 'dk_vso';
-                    const ctaTag = `lp_dk_${chosenTax}${kwSuffix}`.slice(0, 40);
+                    const ctaTag = `${autoLpId}_${chosenTax}${kwSuffix}`.slice(0, 40);
 
                     window.dataLayer = window.dataLayer || [];
                     window.dataLayer.push({
                         'event': 'start_trial_email_submit',
+                        'lp_id': autoLpId,
                         'cta_location': ctaTag,
                         'tax_profile': chosenTax,
                         'utm_term': savedKw || 'none',
-                        'source_page': 'lp-dk.html',
                         'traffic_source': savedRef
                     });
 
                     const cockpitUrl = new URL('https://wealth-trend-compass.streamlit.app/');
                     cockpitUrl.searchParams.set('user', emailVal);
                     cockpitUrl.searchParams.set('tax', chosenTax);
+                    cockpitUrl.searchParams.set('lp', autoLpId);
                     cockpitUrl.searchParams.set('utm_source', savedRef);
                     cockpitUrl.searchParams.set('cta', ctaTag);
                     if (incomingMedium) cockpitUrl.searchParams.set('utm_medium', incomingMedium);
@@ -503,37 +499,16 @@
                 });
             }
 
-            // 2. Decorate all Streamlit & Stripe links with UTM + Keyword tracking
+            // 2. Decorate direct Stripe links with LP + UTM + Keyword attribution
             document.querySelectorAll('a').forEach(link => {
                 const href = link.getAttribute('href') || '';
                 const baseCta = link.getAttribute('data-cta-id') || 'lp_dk_cta';
                 const fullCta = `${baseCta}${kwSuffix}`.slice(0, 40);
 
-                if (href.includes('wealth-trend-compass.streamlit.app')) {
-                    try {
-                        const targetUrl = new URL(href);
-                        targetUrl.searchParams.set('utm_source', savedRef);
-                        targetUrl.searchParams.set('cta', fullCta);
-                        if (incomingMedium) targetUrl.searchParams.set('utm_medium', incomingMedium);
-                        if (incomingCampaign) targetUrl.searchParams.set('utm_campaign', incomingCampaign);
-                        if (savedKw) targetUrl.searchParams.set('utm_term', savedKw);
-                        link.setAttribute('href', targetUrl.toString());
-                    } catch(e) {}
-
-                    link.addEventListener('click', function() {
-                        window.dataLayer = window.dataLayer || [];
-                        window.dataLayer.push({
-                            'event': 'start_trial_click',
-                            'cta_location': fullCta,
-                            'utm_term': savedKw || 'none',
-                            'source_page': 'lp-dk.html',
-                            'traffic_source': savedRef
-                        });
-                    });
-                } else if (href.includes('buy.stripe.com')) {
+                if (href.includes('buy.stripe.com')) {
                     try {
                         const stripeUrl = new URL(href);
-                        const clientRef = `${savedRef}_${fullCta}`.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 60);
+                        const clientRef = `${autoLpId}_${savedRef}_${fullCta}`.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 60);
                         stripeUrl.searchParams.set('client_reference_id', clientRef);
                         link.setAttribute('href', stripeUrl.toString());
                     } catch(e) {}
@@ -542,10 +517,10 @@
                         window.dataLayer = window.dataLayer || [];
                         window.dataLayer.push({
                             'event': 'begin_stripe_checkout',
+                            'lp_id': autoLpId,
                             'plan_url': href,
                             'cta_location': fullCta,
                             'utm_term': savedKw || 'none',
-                            'source_page': 'lp-dk.html',
                             'traffic_source': savedRef
                         });
                     });
