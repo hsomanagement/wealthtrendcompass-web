@@ -1,17 +1,22 @@
 # Wealth Trend Compass (https://wealthtrendcompass.com)
 
-> Weekly (1W) Macroeconomic Telemetry Radar & Systemic Risk Barometer for long-term ETF and UCITS portfolios.
+> Weekly (1W) Macroeconomic Telemetry Radar, Systemic Risk Barometer & Danish UCITS ETF Tax Compass (VSO, Holding ApS, ASK & SKAT Positivliste 2021–2026).
 
 ## Core Methodology & 3 Telemetry Sensors
-Wealth Trend Compass is an informational macroeconomic software platform that replaces daily market noise with a calm 2-minute Friday check at 23:00 CET. It evaluates systemic market regimes (High Pressure, Shifting Winds, Low Pressure, Hurricane Warning) using three weekly institutional sensors:
-1. **Market Breadth Sensor (RSP / SPY Ratio):** Compares the S&P 500 Equal Weight ETF (RSP) against the market-cap weighted S&P 500 (SPY) to detect underlying participation divergence.
+Wealth Trend Compass is an informational macroeconomic software platform that replaces daily market noise with a calm 2-minute Friday check at 23:00 CET. It evaluates systemic market regimes (Clear Skies, Shifting Skies, Stormy, Severe Storm) using three weekly institutional sensors:
+1. **Market Breadth Sensor (RSP / SPY Ratio & S&P 500 Sectors > 20W EMA):** Tracks underlying sector participation and breadth divergence.
 2. **Corporate Credit Flow Sensor (HYG / IEI Ratio):** Compares High-Yield Corporate Bonds (HYG) against 3-7 Year Treasury Bonds (IEI) to track institutional credit risk appetite.
 3. **Volatility Term Structure Sensor (VIX / VIX3M Ratio):** Tracks 30-day implied volatility against 3-month volatility to identify contango vs. backwardation regime shifts.
-4. **Structural Trend & Exit Discipline:** Utilises 8-week and 20-week Exponential Moving Averages (8W/20W EMA) paired with a dynamic Chandelier Exit trailing floor.
+4. **Structural Trend & Exit Discipline:** Utilises 8-week and 20-week Exponential Moving Averages (8W/20W EMA) paired with a one-way dynamic Chandelier Exit trailing floor (+2.0 ATR profit-lock tightening).
+
+## Danish Tax & Account UCITS ETF Compass (Denmark / SKAT ABIS 2021–2026)
+- **Complete SKAT Positivliste Database (6,181 ISINs):** Instant lookup across all 6,181 ISIN codes registered on the Danish Tax Agency's (Skattestyrelsen) Positivliste (ABIS) from 2021 to 2026, including warnings for 777 funds deregistered in 2026.
+- **VSO (Virksomhedsskatteordningen) & Holding ApS Filter:** Filters 100% accumulating (`Acc`) UCITS ETFs required under Danish VSO tax law (22% provisional business tax) and pairs them with `XEON.DE` as a VSO-compliant Safe Harbor cash proxy.
+- **Aktiesparekonto (ASK 17%) & Personal Allowance (Personfradrag):** Distinguishes between Equity Income ETFs (ABIS Positivliste) and accumulating Capital Income ETFs eligible for offset against unused Danish personal tax allowances (Personfradrag, 54,100 DKK in 2026).
 
 ## 7 Core ETF Building Blocks (US & EU UCITS Compatible)
-- Growth & Core Equity: SPY (S&P 500), QQQ (Nasdaq-100), RSP (S&P 500 Equal Weight), VXUS / EXUS (International Equity)
-- Defensive & Safe Harbor: XLP (Consumer Staples), GLD (Physical Gold), SGOV / BIL / XEON (0-3 Month Ultra-Short Treasury Bills)
+- Growth & Core Equity: SPY / SXR8.DE (S&P 500), QQQ / SXRV.DE (Nasdaq-100), RSP / XDEW.DE (S&P 500 Equal Weight), ACWI / IUSQ.DE / VWCE.DE (Global Equity)
+- Defensive & Safe Harbor: XLP / SXLP.DE (Consumer Staples), GLD / 4GLD.DE (Physical Gold), SGOV / SHY / XEON.DE / IB01.L (Ultra-Short Cash & Treasury Bills)
 
 ## 19-Year Verified Backtest Summary (2007–2026)
 - **Cumulative Total Return:** +258.0% (vs. +159.2% Static 60/40 Benchmark)
@@ -22,3 +27,4 @@ Wealth Trend Compass is an informational macroeconomic software platform that re
 ## Key Pages
 - Homepage & Interactive Crash Simulator: https://wealthtrendcompass.com/
 - Full 19-Year Backtest & Weekly Regime Log: https://wealthtrendcompass.com/insights.html
+- Live Telemetry Cockpit & Danish Tax Compass: https://wealth-trend-compass.streamlit.app/
