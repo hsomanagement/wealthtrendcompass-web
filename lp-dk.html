@@ -178,11 +178,11 @@
                 <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 pt-2">
                     <li class="flex items-start space-x-2.5">
                         <span class="text-tealAccent font-bold text-base leading-none mt-0.5">✓</span>
-                        <span><strong>Komplet Dansk Skatte- &amp; Positivliste-tjek (2021–2026):</strong> Søg i alle 6.181 ISIN-koder på Skats ABIS-liste. Se straks om en ETF er lovlig i VSO (<code>Acc</code>), godkendt til ASK i 2026 – eller blandt de <strong>777 fonde, der er faldet ud i 2026</strong>.</span>
+                        <span><strong>Interaktivt ETF Regions-Indeks &amp; Skats Positivliste 2026:</strong> Filtrér direkte på <em>USA (S&amp;P 500), Verden, Europa, Japan, Asien, Tech og Forsvar</em> uden at kende ticker-koderne – eller søg i alle 6.181 ISIN-koder og se de <strong>777 fonde, der er faldet ud i 2026</strong>.</span>
                     </li>
                     <li class="flex items-start space-x-2.5">
                         <span class="text-tealAccent font-bold text-base leading-none mt-0.5">✓</span>
-                        <span><strong>Envejs Chandelier Sikkerhedsgulv (1W):</strong> Så længe din ETF ligger over sit ugentlige sikkerhedsgulv, ignorerer du daglige udsving. Når kursen stiger kraftigt (<code>+2.0 ATR</code>), strammes gulvet automatisk, så din gevinst ikke fiser ud i sandet.</span>
+                        <span><strong>Min Portefølje-Vagt &amp; 1W Sikkerhedsgulv:</strong> Gem dine egne ETF'er og aktier på dine depot-lister (<em>VSO, Holding, ASK, Frie midler</em>) med din købskurs. Cockpittet overvåger din beskyttede gevinst over det ugentlige sikkerhedsgulv hver fredag.</span>
                     </li>
                     <li class="flex items-start space-x-2.5">
                         <span class="text-tealAccent font-bold text-base leading-none mt-0.5">✓</span>
@@ -331,6 +331,37 @@
                     </div>
                 </div>
             </div>
+
+            <!-- NEW FEATURE HIGHLIGHT: ETF REGION INDEX + MIN PORTEFØLJE-VAGT -->
+            <div class="mt-6 pt-6 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="p-5 rounded-xl bg-pine text-white border-l-4 border-amberBrass flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-amberBrass-light mb-1">
+                            🌍 NYHED: INTERAKTIVT ETF REGIONS- &amp; TEMA-INDEKS
+                        </div>
+                        <div class="font-heading font-bold text-base text-white mb-2">
+                            Find de bedste ETF'er til USA, Verden, Japan &amp; Asien uden at kende koderne
+                        </div>
+                        <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
+                            Slip for at lede i blinde i Skats rå Excel-ark på 6.181 rækker. Klik direkte på <strong>Globalt (Verden)</strong>, <strong>USA (S&amp;P 500)</strong>, <strong>Europa</strong>, <strong>Japan</strong>, <strong>Asien</strong>, <strong>Teknologi</strong> eller <strong>Forsvar</strong> – eller søg på brudstykker af selskabsnavn og børs – og se straks de mest likvide fonde med dansk skattestatus og ugentligt sikkerhedsgulv.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-xl bg-pine text-white border-l-4 border-tealAccent flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-tealAccent-light mb-1">
+                            ⭐ NYHED: MIN PORTEFØLJE-VAGT &amp; FREDAGS-ALARM
+                        </div>
+                        <div class="font-heading font-bold text-base text-white mb-2">
+                            Overvåg dine egne depoter (VSO, Holding, ASK &amp; Frie midler)
+                        </div>
+                        <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
+                            Læg dine egne ETF'er og aktier ind på dine personlige depot-lister med din købskurs. Så beregner Cockpittet automatisk din <strong>beskyttede gevinst over det ugentlige 1W sikkerhedsgulv</strong> og inkluderer dine overvågede papirer direkte i din ugentlige fredags-briefing kl. 23:00.
+                        </p>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- SECTION 3: TRANSPARENT PRICING ANCHOR -->
@@ -354,7 +385,7 @@
                             <span class="text-xs text-slate-500">/ år (svarer til €20/md. inkl. moms)</span>
                         </div>
                         <p class="text-xs text-slate-600 mt-2">
-                            Fuld adgang i 12 måneder til Fredags-Barometret, det danske VSO/ASK/Positivliste-kompas (6.181 ISIN), ubegrænset X-Ray-opslag og fast fredags-briefing kl. 23:00 på e-mail.
+                            Fuld adgang i 12 måneder til Fredags-Barometret, det danske VSO/ASK/Positivliste-kompas (6.181 ISIN), ubegrænset ETF- &amp; Aktie-Scanner samt Portefølje-Vagt og fast fredags-briefing kl. 23:00 på e-mail.
                         </p>
                     </div>
                     <div class="mt-6 space-y-2">
@@ -488,6 +519,7 @@
                     const cockpitUrl = new URL('https://wealth-trend-compass.streamlit.app/');
                     cockpitUrl.searchParams.set('user', emailVal);
                     cockpitUrl.searchParams.set('tax', chosenTax);
+                    cockpitUrl.searchParams.set('lang', 'da');
                     cockpitUrl.searchParams.set('lp', autoLpId);
                     cockpitUrl.searchParams.set('utm_source', savedRef);
                     cockpitUrl.searchParams.set('cta', ctaTag);
