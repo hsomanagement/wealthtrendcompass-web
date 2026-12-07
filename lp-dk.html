@@ -91,7 +91,7 @@
                 </span>
             </div>
             <a href="#trial-email-input"
-               onclick="setTimeout(() => document.getElementById('trial-email-input').focus(), 100)"
+               onclick="activateTop4Focus('header_cta'); return false;"
                class="inline-flex items-center bg-amberBrass hover:bg-amberBrass-hover text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-lg shadow-sm transition">
                 Start 30 Dages Gratis Prøve &rarr;
             </a>
@@ -113,21 +113,28 @@
                 </h1>
 
                 <p class="text-sm sm:text-base text-nordic-text leading-relaxed">
-                    Man ved aldrig, hvornår en trend er ovre, før den er ovre. Uden faste regler ender passiv investering enten i lammelse eller paniksalg. <strong>Wealth Trend Compass</strong> viser dig præcis, hvilke UCITS ETF'er der passer til dit danske skattedepot – kombineret med et objektivt <strong>fredags-barometer og ugentligt sikkerhedsgulv</strong>, så du kun behøver at tjekke markedet 2 minutter hver fredag.
+                    Man ved aldrig, hvornår en trend er ovre, før den er ovre. Uden faste regler ender passiv investering enten i lammelse eller paniksalg. <strong>Wealth Trend Compass</strong> viser dig præcis, hvilke UCITS ETF'er der passer til dit danske skattedepot – og hvilke <strong>4 Positivliste-ETF'er der lige nu er i stærkest institutionel akkumulering</strong> med et objektivt ugentligt sikkerhedsgulv.
                 </p>
 
                 <!-- DIRECT EMAIL SQUEEZE BOX (NO GUEST BACKDOOR - 100% FOCUSED ON TRIAL SIGNUP) -->
-                <div id="squeeze-form" class="bg-white rounded-2xl border-2 border-pine/90 shadow-lg p-5 space-y-3.5">
-                    <div class="flex items-center justify-between">
+                <div id="squeeze-form" class="bg-white rounded-2xl border-2 border-pine/90 shadow-lg p-5 space-y-3.5 transition-all">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
                         <span class="text-xs font-extrabold uppercase tracking-wider text-pine">
-                            ⚡ Åbn Live Cockpit med det samme (30 Dage Gratis)
+                            ⚡ Åbn Live Cockpit &amp; Ugens Top-4 ETF'er (30 Dage Gratis)
                         </span>
                         <span class="text-[11px] font-semibold text-tealAccent-hover bg-tealAccent-light px-2 py-0.5 rounded">
                             Intet kreditkort kræves
                         </span>
                     </div>
 
+                    <!-- Dynamic Top-4 Focus Banner (Shown when user clicks the Top-4 Screener Lock) -->
+                    <div id="top4-unlock-notice" class="hidden bg-amberBrass-light/70 border border-amberBrass rounded-xl p-3 text-xs text-pine font-semibold">
+                        🔥 <strong>Valgt: Lås ugens 4 stærkeste Positivliste-ETF'er op (1W Trend + Hval-Radar OBV + Positiv MACD).</strong> Indtast din e-mail herunder – så åbner de 4 ETF'er direkte øverst i Cockpittet med 1-kliks overvågning.
+                    </div>
+
                     <form id="wtc-instant-trial-form" class="space-y-3">
+                        <input type="hidden" id="focus-target-input" name="focus_target" value="top4_positivliste">
+
                         <!-- Step 1: Select Primary Danish Account Type -->
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1.5">
@@ -135,11 +142,11 @@
                             </label>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                                 <label class="flex items-center space-x-2 p-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-amberBrass-light/40 cursor-pointer font-semibold text-slate-800">
-                                    <input type="radio" name="tax_target" value="dk_vso" checked class="accent-amberBrass">
+                                    <input type="radio" name="tax_target" value="dk_vso" class="accent-amberBrass">
                                     <span>🏢 VSO &amp; Holding ApS</span>
                                 </label>
                                 <label class="flex items-center space-x-2 p-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-amberBrass-light/40 cursor-pointer font-semibold text-slate-800">
-                                    <input type="radio" name="tax_target" value="dk_positivliste" class="accent-amberBrass">
+                                    <input type="radio" name="tax_target" value="dk_positivliste" checked class="accent-amberBrass">
                                     <span>📋 ASK &amp; Positivliste</span>
                                 </label>
                                 <label class="flex items-center space-x-2 p-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-amberBrass-light/40 cursor-pointer font-semibold text-slate-800">
@@ -152,7 +159,7 @@
                         <!-- Step 2: Email Input + Instant Submit -->
                         <div>
                             <label for="trial-email-input" class="block text-xs font-bold text-slate-700 mb-1">
-                                2. Indtast din e-mail (dit 30-dages prøve-login aktiveres med det samme):
+                                2. Indtast din e-mail (dit 30-dages prøve-login + Top-4 ETF-listen aktiveres straks):
                             </label>
                             <div class="flex flex-col sm:flex-row gap-2.5">
                                 <input type="email"
@@ -161,16 +168,17 @@
                                        placeholder="navn@firma.dk"
                                        class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amberBrass">
                                 <button type="submit"
+                                        id="hero-submit-btn"
                                         data-cta-id="lp_dk_hero_email_submit"
                                         class="bg-amberBrass hover:bg-amberBrass-hover text-white font-bold text-sm sm:text-base px-6 py-3 rounded-xl shadow-md transition whitespace-nowrap">
-                                    Åbn Cockpit Gratis &rarr;
+                                    Se Top-4 ETF'er &amp; Åbn Cockpit &rarr;
                                 </button>
                             </div>
                         </div>
                     </form>
 
                     <div class="text-[11px] font-medium text-slate-500 pt-1 leading-relaxed">
-                        🔒 <strong>Ingen binding &bull; Intet kreditkort.</strong> Inkluderer ugentlig fredags-vejrudsigt kl. 23:00 pr. e-mail samt korte introduktionsmails til Cockpittet (kan til enhver tid slås fra med ét klik).
+                        🔒 <strong>Ingen binding &bull; Intet kreditkort.</strong> Inkluderer 1-kliks overvågning af ugens 4 stærkeste Positivliste-ETF'er, ugentlig fredags-vejrudsigt kl. 23:00 pr. e-mail samt korte introduktionsmails (kan slås fra med ét klik).
                     </div>
                 </div>
 
@@ -178,7 +186,7 @@
                 <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 pt-2">
                     <li class="flex items-start space-x-2.5">
                         <span class="text-tealAccent font-bold text-base leading-none mt-0.5">✓</span>
-                        <span><strong>Interaktivt ETF Regions-Indeks &amp; Skats Positivliste 2026:</strong> Filtrér direkte på <em>USA (S&amp;P 500), Verden, Europa, Japan, Asien, Tech og Forsvar</em> uden at kende ticker-koderne – eller søg i alle 6.181 ISIN-koder og se de <strong>777 fonde, der er faldet ud i 2026</strong>.</span>
+                        <span><strong>Ugens 4 Positivliste-ETF'er i Stærkest Akkumulering:</strong> Se straks hvilke 4 akkumulerende ETF'er på Skats Positivliste 2026, der lige nu har både <em>Grøn 1W-Trend, stigende Hval-Radar (OBV) og positivt MACD-momentum</em> – og tilføj dem til din overvågning med ét klik.</span>
                     </li>
                     <li class="flex items-start space-x-2.5">
                         <span class="text-tealAccent font-bold text-base leading-none mt-0.5">✓</span>
@@ -273,15 +281,251 @@
                         </div>
                     </div>
 
-                    <div class="p-3 rounded-xl bg-nordic-bg border border-slate-200 text-xs text-slate-600 leading-relaxed">
-                        <strong class="text-nordic-heading">Sådan undgår du at gevinsten fordamper:</strong> Når en optrend i f.eks. <code>SXR8.DE</code> bryder under sit ugentlige Chandelier-sikkerhedsgulv, roteres midlerne midlertidigt over i <code>XEON.DE</code> (akkumulerende pengemarkedsrente) – så pengene bliver <strong>inde i VSO- eller depot-skatteskjoldet</strong> uden kursrisiko, indtil trenden igen er grøn.
+                    <!-- Teaser Box inside Right Card for Top 4 Screener -->
+                    <div class="p-3.5 rounded-xl bg-pine text-white border-l-4 border-amberBrass space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-amberBrass-light">🔥 UGENS POSITIVLISTE-SCREENER</span>
+                            <span class="text-[10px] bg-white/10 px-2 py-0.5 rounded text-emerald-200 font-semibold">1W + OBV + MACD</span>
+                        </div>
+                        <p class="text-xs text-emerald-100 leading-relaxed">
+                            <strong>4 af de 24 kerne-ETF'er</strong> på Skats Positivliste viser lige nu stærk institutionel akkumulering (Hval-Radar) og positivt MACD-momentum over sikkerhedsgulvet.
+                        </p>
+                        <button type="button"
+                                onclick="activateTop4Focus('right_card_top4')"
+                                class="w-full bg-amberBrass hover:bg-amberBrass-hover text-white font-bold text-xs py-2 px-3 rounded-lg transition text-center">
+                            🔒 Se de 4 ETF'er i stærkest akkumulering &rarr;
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- SECTION 2: THE 3 DANISH TAX COMPASSES -->
-        <section class="mt-12 bg-white rounded-2xl border border-nordic-border p-6 sm:p-8">
+        <!-- SECTION 2: THE 24 POSITIVLISTE & VSO UCITS ETF TABLE WITH LIVE SCREENER LOCK COLUMN -->
+        <section id="positivliste-screener-section" class="mt-12 bg-white rounded-2xl border-2 border-pine/20 shadow-lg p-6 sm:p-8">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-6 border-b border-slate-200">
+                <div>
+                    <div class="inline-flex items-center space-x-1.5 bg-amberBrass-light text-amberBrass-hover px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide mb-2">
+                        <span>🔥 Forløber til Trend Screener • Skats Positivliste 2026 &amp; VSO</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-nordic-heading">
+                        De 24 Mest Likvide UCITS ETF'er til Aktiesparekonto, VSO &amp; Holding
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        Herunder ser du de primære akkumulerende byggeklodser med ISIN-koder og dansk skattestatus. For at se hvilke <strong>4 ETF'er på Positivlisten, hvor de store fonde (Hval-Radaren / OBV) og MACD-momentum peger kraftigst opad i denne uge</strong>, låser du live-kolonnen op med din e-mail.
+                    </p>
+                </div>
+                <div class="shrink-0">
+                    <button type="button"
+                            onclick="activateTop4Focus('table_top_banner')"
+                            class="w-full lg:w-auto inline-flex items-center justify-center bg-amberBrass hover:bg-amberBrass-hover text-white font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl shadow-md transition">
+                        🔒 Se de 4 ETF'er i stærkest akkumulering &rarr; Åbn Cockpit
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Screener Summary Strip Above Table -->
+            <div class="my-5 p-4 rounded-xl bg-pine text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-l-4 border-amberBrass">
+                <div class="space-y-1">
+                    <div class="text-xs font-bold uppercase tracking-wider text-amberBrass-light">
+                        📊 Ugens Objektive Positivliste-Screening (1W Trend + Hval-Radar OBV + Positiv MACD)
+                    </div>
+                    <div class="text-xs sm:text-sm text-emerald-100">
+                        Vores algoritme scanner hver uge alle 24 UCITS ETF'er: Lige nu opfylder <strong>4 Positivliste-ETF'er</strong> alle tre krav (<em>Kurs over 1W Sikkerhedsgulv + Stigende OBV Hval-Akkumulering + Positivt ugentligt MACD-træk</em>). Inde i Cockpittet kan du tilføje alle 4 til din personlige <strong>Portefølje-Vagt</strong> med 1 klik.
+                    </div>
+                </div>
+                <button type="button"
+                        onclick="activateTop4Focus('strip_cta')"
+                        class="shrink-0 bg-white text-pine hover:bg-amberBrass-light font-extrabold text-xs px-4 py-2.5 rounded-lg transition">
+                    Lås Top-4 op (30 dage gratis) &uarr;
+                </button>
+            </div>
+
+            <!-- Responsive Table with the New Right Column: "Uge-Trend & Hval-Radar (Live)" -->
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                            <th class="py-3 px-3 font-bold">Region / Kategori</th>
+                            <th class="py-3 px-3 font-bold">UCITS ETF Navn (Akkumulerende)</th>
+                            <th class="py-3 px-3 font-bold">Ticker &amp; ISIN</th>
+                            <th class="py-3 px-3 font-bold">Dansk Skattestatus (2026)</th>
+                            <th class="py-3 px-3 font-bold text-right bg-amberBrass-light/50 text-pine">Uge-Trend &amp; Hval-Radar (Live)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <!-- Row 1: Open Proof Row -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-3 px-3 font-semibold text-slate-700">🇺🇸 USA (S&amp;P 500)</td>
+                            <td class="py-3 px-3">
+                                <div class="font-bold text-slate-900">iShares Core S&amp;P 500 UCITS ETF (Acc)</div>
+                                <div class="text-[11px] text-slate-500">ÅOP: 0,07% &bull; Xetra (EUR)</div>
+                            </td>
+                            <td class="py-3 px-3 font-mono text-xs">
+                                <span class="font-bold text-pine">SXR8.DE</span><br>
+                                <span class="text-slate-500">IE00B5BMR087</span>
+                            </td>
+                            <td class="py-3 px-3">
+                                <span class="inline-block bg-emerald-50 text-emerald-800 font-semibold px-2 py-0.5 rounded text-xs">📋 Positivliste 2026 (ASK) &bull; 🏢 VSO</span>
+                            </td>
+                            <td class="py-3 px-3 text-right bg-amberBrass-light/20">
+                                <button type="button" onclick="activateTop4Focus('row_sxr8')" class="inline-flex items-center bg-amberBrass hover:bg-amberBrass-hover text-white font-bold text-xs px-3 py-1.5 rounded-lg transition">
+                                    🔒 Se om SXR8 er i Top-4 &rarr;
+                                </button>
+                            </td>
+                        </tr>
+
+                        <!-- Row 2 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-3 px-3 font-semibold text-slate-700">🌍 Verden (MSCI World)</td>
+                            <td class="py-3 px-3">
+                                <div class="font-bold text-slate-900">iShares Core MSCI World UCITS ETF (Acc)</div>
+                                <div class="text-[11px] text-slate-500">ÅOP: 0,20% &bull; Xetra (EUR)</div>
+                            </td>
+                            <td class="py-3 px-3 font-mono text-xs">
+                                <span class="font-bold text-pine">EUNL.DE</span><br>
+                                <span class="text-slate-500">IE00B4L5Y983</span>
+                            </td>
+                            <td class="py-3 px-3">
+                                <span class="inline-block bg-emerald-50 text-emerald-800 font-semibold px-2 py-0.5 rounded text-xs">📋 Positivliste 2026 (ASK) &bull; 🏢 VSO</span>
+                            </td>
+                            <td class="py-3 px-3 text-right bg-amberBrass-light/20">
+                                <button type="button" onclick="activateTop4Focus('row_eunl')" class="inline-flex items-center bg-pine hover:bg-pine-light text-white font-bold text-xs px-3 py-1.5 rounded-lg transition">
+                                    🔒 Tjek 1W Trend + OBV + MACD &rarr;
+                                </button>
+                            </td>
+                        </tr>
+
+                        <!-- Row 3 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-3 px-3 font-semibold text-slate-700">🌍 Verden (ACWI Inkl. EM)</td>
+                            <td class="py-3 px-3">
+                                <div class="font-bold text-slate-900">iShares MSCI ACWI UCITS ETF (Acc)</div>
+                                <div class="text-[11px] text-slate-500">ÅOP: 0,20% &bull; Xetra (EUR)</div>
+                            </td>
+                            <td class="py-3 px-3 font-mono text-xs">
+                                <span class="font-bold text-pine">IUSQ.DE</span><br>
+                                <span class="text-slate-500">IE00B6R52259</span>
+                            </td>
+                            <td class="py-3 px-3">
+                                <span class="inline-block bg-emerald-50 text-emerald-800 font-semibold px-2 py-0.5 rounded text-xs">📋 Positivliste 2026 (ASK) &bull; 🏢 VSO</span>
+                            </td>
+                            <td class="py-3 px-3 text-right bg-amberBrass-light/20">
+                                <button type="button" onclick="activateTop4Focus('row_iusq')" class="inline-flex items-center bg-pine hover:bg-pine-light text-white font-bold text-xs px-3 py-1.5 rounded-lg transition">
+                                    🔒 Tjek 1W Trend + OBV + MACD &rarr;
+                                </button>
+                            </td>
+                        </tr>
+
+                        <!-- Row 4 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-3 px-3 font-semibold text-slate-700">💻 USA Teknologi &amp; AI</td>
+                            <td class="py-3 px-3">
+                                <div class="font-bold text-slate-900">iShares Nasdaq 100 UCITS ETF (Acc)</div>
+                                <div class="text-[11px] text-slate-500">ÅOP: 0,33% &bull; Xetra (EUR)</div>
+                            </td>
+                            <td class="py-3 px-3 font-mono text-xs">
+                                <span class="font-bold text-pine">SXRV.DE</span><br>
+                                <span class="text-slate-500">IE00B53SZB19</span>
+                            </td>
+                            <td class="py-3 px-3">
+                                <span class="inline-block bg-emerald-50 text-emerald-800 font-semibold px-2 py-0.5 rounded text-xs">📋 Positivliste 2026 (ASK) &bull; 🏢 VSO</span>
+                            </td>
+                            <td class="py-3 px-3 text-right bg-amberBrass-light/20">
+                                <button type="button" onclick="activateTop4Focus('row_sxrv')" class="inline-flex items-center bg-amberBrass hover:bg-amberBrass-hover text-white font-bold text-xs px-3 py-1.5 rounded-lg transition">
+                                    🔒 Se de 4 i stærkest akkumulering &rarr;
+                                </button>
+                            </td>
+                        </tr>
+
+                        <!-- Row 5 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-3 px-3 font-semibold text-slate-700">💻 S&amp;P 500 IT-Sektor</td>
+                            <td class="py-3 px-3">
+                                <div class="font-bold text-slate-900">iShares S&amp;P 500 Information Tech Sector (Acc)</div>
+                                <div class="text-[11px] text-slate-500">ÅOP: 0,15% &bull; Xetra (EUR)</div>
+                            </td>
+                            <td class="py-3 px-3 font-mono text-xs">
+                                <span class="font-bold text-pine">QDVE.DE</span><br>
+                                <span class="text-slate-500">IE00B3WJKG14</span>
+                            </td>
+                            <td class="py-3 px-3">
+                                <span class="inline-block bg-emerald-50 text-emerald-800 font-semibold px-2 py-0.5 rounded text-xs">📋 Positivliste 2026 (ASK) &bull; 🏢 VSO</span>
+                            </td>
+                            <td class="py-3 px-3 text-right bg-amberBrass-light/20">
+                                <button type="button" onclick="activateTop4Focus('row_qdve')" class="inline-flex items-center bg-pine hover:bg-pine-light text-white font-bold text-xs px-3 py-1.5 rounded-lg transition">
+                                    🔒 Tjek Hval-Radar &amp; Sikkerhedsgulv &rarr;
+                                </button>
+                            </td>
+                        </tr>
+
+                        <!-- Row 6 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-3 px-3 font-semibold text-slate-700">🇪🇺 Europa (Stoxx 600)</td>
+                            <td class="py-3 px-3">
+                                <div class="font-bold text-slate-900">Amundi Stoxx Europe 600 UCITS ETF (Acc)</div>
+                                <div class="text-[11px] text-slate-500">ÅOP: 0,07% &bull; Xetra (EUR)</div>
+                            </td>
+                            <td class="py-3 px-3 font-mono text-xs">
+                                <span class="font-bold text-pine">LYP6.DE</span><br>
+                                <span class="text-slate-500">LU0908500753</span>
+                            </td>
+                            <td class="py-3 px-3">
+                                <span class="inline-block bg-emerald-50 text-emerald-800 font-semibold px-2 py-0.5 rounded text-xs">📋 Positivliste 2026 (ASK) &bull; 🏢 VSO</span>
+                            </td>
+                            <td class="py-3 px-3 text-right bg-amberBrass-light/20">
+                                <button type="button" onclick="activateTop4Focus('row_lyp6')" class="inline-flex items-center bg-pine hover:bg-pine-light text-white font-bold text-xs px-3 py-1.5 rounded-lg transition">
+                                    🔒 Tjek 1W Trend + OBV + MACD &rarr;
+                                </button>
+                            </td>
+                        </tr>
+
+                        <!-- Row 7 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-3 px-3 font-semibold text-slate-700">🌏 Emerging Markets</td>
+                            <td class="py-3 px-3">
+                                <div class="font-bold text-slate-900">iShares Core MSCI EM IMI UCITS ETF (Acc)</div>
+                                <div class="text-[11px] text-slate-500">ÅOP: 0,18% &bull; Xetra (EUR)</div>
+                            </td>
+                            <td class="py-3 px-3 font-mono text-xs">
+                                <span class="font-bold text-pine">IS3N.DE</span><br>
+                                <span class="text-slate-500">IE00BKM4GZ66</span>
+                            </td>
+                            <td class="py-3 px-3">
+                                <span class="inline-block bg-emerald-50 text-emerald-800 font-semibold px-2 py-0.5 rounded text-xs">📋 Positivliste 2026 (ASK) &bull; 🏢 VSO</span>
+                            </td>
+                            <td class="py-3 px-3 text-right bg-amberBrass-light/20">
+                                <button type="button" onclick="activateTop4Focus('row_is3n')" class="inline-flex items-center bg-pine hover:bg-pine-light text-white font-bold text-xs px-3 py-1.5 rounded-lg transition">
+                                    🔒 Tjek Hval-Radar &amp; Sikkerhedsgulv &rarr;
+                                </button>
+                            </td>
+                        </tr>
+
+                        <!-- Row 8 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-3 px-3 font-semibold text-slate-700">🏦 Sektorer &amp; Forsvar (16 øvrige)</td>
+                            <td class="py-3 px-3">
+                                <div class="font-bold text-slate-900">+ 16 øvrige UCITS Sektor-, Faktor- &amp; Safe Harbor-ETF'er</div>
+                                <div class="text-[11px] text-slate-500">Finans, Sundhed, Industri, Energi, Forsvar, Equal Weight, Guld &amp; XEON.DE</div>
+                            </td>
+                            <td class="py-3 px-3 font-mono text-xs text-slate-600">
+                                Alle 24 UCITS ETF'er<br>+ 6.181 ABIS ISIN
+                            </td>
+                            <td class="py-3 px-3">
+                                <span class="inline-block bg-amberBrass-light text-amberBrass-hover font-semibold px-2 py-0.5 rounded text-xs">Komplet Positivliste &amp; VSO-Filter</span>
+                            </td>
+                            <td class="py-3 px-3 text-right bg-amberBrass-light/30">
+                                <button type="button" onclick="activateTop4Focus('row_all24')" class="inline-flex items-center bg-amberBrass hover:bg-amberBrass-hover text-white font-bold text-xs px-3 py-1.5 rounded-lg transition">
+                                    🔒 Se de 4 ETF'er i stærkest akkumulering &rarr; Åbn Cockpit
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 3: THE 3 DANISH TAX COMPASSES -->
+        <section class="mt-10 bg-white rounded-2xl border border-nordic-border p-6 sm:p-8">
             <div class="max-w-3xl mx-auto text-center mb-7">
                 <h2 class="text-xl sm:text-2xl font-bold text-nordic-heading">
                     To spørgsmål enhver dansk investor skal have styr på: <span class="text-tealAccent">Hvad må jeg købe</span> – og <span class="text-amberBrass">hvornår skal jeg søge i læ?</span>
@@ -351,20 +595,20 @@
                 <div class="p-5 rounded-xl bg-pine text-white border-l-4 border-tealAccent flex flex-col justify-between">
                     <div>
                         <div class="text-xs font-bold uppercase tracking-wider text-tealAccent-light mb-1">
-                            ⭐ NYHED: MIN PORTEFØLJE-VAGT &amp; FREDAGS-ALARM
+                            ⭐ NYHED: MIN PORTEFØLJE-VAGT &amp; 1-KLIKS TOP-4 OVERVÅGNING
                         </div>
                         <div class="font-heading font-bold text-base text-white mb-2">
-                            Overvåg dine egne depoter (VSO, Holding, ASK &amp; Frie midler)
+                            Tilføj ugens 4 stærkeste Positivliste-ETF'er med ét klik
                         </div>
                         <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
-                            Læg dine egne ETF'er og aktier ind på dine personlige depot-lister med din købskurs. Så beregner Cockpittet automatisk din <strong>beskyttede gevinst over det ugentlige 1W sikkerhedsgulv</strong> og inkluderer dine overvågede papirer direkte i din ugentlige fredags-briefing kl. 23:00.
+                            Når du åbner Cockpittet, kan du med <strong>ét klik</strong> tilføje ugens 4 stærkeste Positivliste-ETF'er (eller dine egne nuværende aktier) direkte til din personlige <strong>Portefølje-Vagt</strong>. Så overvåger Cockpittet automatisk deres ugentlige sikkerhedsgulv i din fredags-briefing kl. 23:00.
                         </p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SECTION 3: TRANSPARENT PRICING ANCHOR -->
+        <!-- SECTION 4: TRANSPARENT PRICING ANCHOR -->
         <section class="mt-10">
             <div class="text-center max-w-2xl mx-auto mb-6">
                 <h2 class="text-xl sm:text-2xl font-bold text-nordic-heading">Prøv hele Cockpittet gratis i 30 dage – fuld gennemsigtighed bagefter</h2>
@@ -385,12 +629,12 @@
                             <span class="text-xs text-slate-500">/ år (svarer til €20/md. inkl. moms)</span>
                         </div>
                         <p class="text-xs text-slate-600 mt-2">
-                            Fuld adgang i 12 måneder til Fredags-Barometret, det danske VSO/ASK/Positivliste-kompas (6.181 ISIN), ubegrænset ETF- &amp; Aktie-Scanner samt Portefølje-Vagt og fast fredags-briefing kl. 23:00 på e-mail.
+                            Fuld adgang i 12 måneder til Fredags-Barometret, det danske VSO/ASK/Positivliste-kompas (6.181 ISIN), Top-4 Positivliste-Screener, ubegrænset ETF- &amp; Aktie-Scanner samt Portefølje-Vagt og fast fredags-briefing kl. 23:00 på e-mail.
                         </p>
                     </div>
                     <div class="mt-6 space-y-2">
                         <a href="#trial-email-input"
-                           onclick="setTimeout(() => document.getElementById('trial-email-input').focus(), 100)"
+                           onclick="activateTop4Focus('pricing_annual'); return false;"
                            data-cta-id="lp_dk_pricing_scroll_trial_annual"
                            class="block w-full text-center bg-amberBrass hover:bg-amberBrass-hover text-white font-bold text-sm py-3 rounded-xl transition">
                             Start 30 Dages Gratis Prøve Først (Uden Kort) &uarr;
@@ -414,12 +658,12 @@
                             <span class="text-xs text-slate-500">/ måned (inkl. moms • ingen binding)</span>
                         </div>
                         <p class="text-xs text-slate-600 mt-2">
-                            Komplet adgang til alle funktioner i Cockpittet, Skats Positivliste-søgemaskine, Chandelier-sikkerhedsgulve og fredags-briefing med måned-til-måned fleksibilitet.
+                            Komplet adgang til alle funktioner i Cockpittet, Skats Positivliste-søgemaskine, Top-4 Positivliste-Screener, Chandelier-sikkerhedsgulve og fredags-briefing med måned-til-måned fleksibilitet.
                         </p>
                     </div>
                     <div class="mt-6 space-y-2">
                         <a href="#trial-email-input"
-                           onclick="setTimeout(() => document.getElementById('trial-email-input').focus(), 100)"
+                           onclick="activateTop4Focus('pricing_monthly'); return false;"
                            data-cta-id="lp_dk_pricing_scroll_trial_monthly"
                            class="block w-full text-center bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm py-3 rounded-xl transition">
                             Start 30 Dages Gratis Prøve Først (Uden Kort) &uarr;
@@ -455,11 +699,41 @@
         </div>
     </footer>
 
-    <!-- AUTOMATIC LP-NAME, UTM, KEYWORD & INSTANT COCKPIT LOGIN SCRIPT -->
+    <!-- AUTOMATIC LP-NAME, UTM, KEYWORD, TOP-4 FOCUS & INSTANT COCKPIT LOGIN SCRIPT -->
     <script>
+        function activateTop4Focus(triggerId) {
+            const noticeEl = document.getElementById('top4-unlock-notice');
+            const focusInput = document.getElementById('focus-target-input');
+            const squeezeBox = document.getElementById('squeeze-form');
+            const emailInput = document.getElementById('trial-email-input');
+
+            if (noticeEl) noticeEl.classList.remove('hidden');
+            if (focusInput) focusInput.value = 'top4_positivliste';
+
+            // Ensure ASK & Positivliste radio is selected if clicked from Positivliste table
+            if (triggerId && (triggerId.startsWith('row_') || triggerId.includes('table') || triggerId.includes('strip') || triggerId.includes('top4'))) {
+                const posRadio = document.querySelector('input[name="tax_target"][value="dk_positivliste"]');
+                if (posRadio) posRadio.checked = true;
+            }
+
+            if (squeezeBox) {
+                squeezeBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                squeezeBox.classList.add('ring-4', 'ring-amberBrass');
+                setTimeout(() => squeezeBox.classList.remove('ring-4', 'ring-amberBrass'), 2200);
+            }
+            if (emailInput) {
+                setTimeout(() => emailInput.focus(), 350);
+            }
+
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+                'event': 'top4_screener_lock_clicked',
+                'trigger_location': triggerId || 'unknown'
+            });
+        }
+
         (function() {
             const pageParams = new URLSearchParams(window.location.search);
-            // Automatically detect exact landing page filename (e.g., "lp-dk", "lp-dk-vso-v1")
             const pathParts = window.location.pathname.split('/');
             const rawFile = pathParts[pathParts.length - 1] || 'lp-dk.html';
             const autoLpId = pageParams.get('lp') || rawFile.replace('.html', '') || 'lp-dk';
@@ -493,7 +767,7 @@
             const cleanKw = savedKw.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 22);
             const kwSuffix = cleanKw ? `_kw_${cleanKw}` : '';
 
-            // 1. Handle Direct Email Squeeze Form Submission -> Auto-login in Streamlit Cockpit
+            // 1. Handle Direct Email Squeeze Form Submission -> Auto-login in Streamlit Cockpit with ?focus=top4_positivliste
             const trialForm = document.getElementById('wtc-instant-trial-form');
             if (trialForm) {
                 trialForm.addEventListener('submit', function(e) {
@@ -503,8 +777,10 @@
                     if (!emailVal || !emailVal.includes('@')) return;
 
                     const selectedTaxEl = document.querySelector('input[name="tax_target"]:checked');
-                    const chosenTax = selectedTaxEl ? selectedTaxEl.value : 'dk_vso';
-                    const ctaTag = `${autoLpId}_${chosenTax}${kwSuffix}`.slice(0, 40);
+                    const chosenTax = selectedTaxEl ? selectedTaxEl.value : 'dk_positivliste';
+                    const focusEl = document.getElementById('focus-target-input');
+                    const focusVal = (focusEl && focusEl.value) ? focusEl.value : 'top4_positivliste';
+                    const ctaTag = `${autoLpId}_${chosenTax}_top4${kwSuffix}`.slice(0, 40);
 
                     window.dataLayer = window.dataLayer || [];
                     window.dataLayer.push({
@@ -512,6 +788,7 @@
                         'lp_id': autoLpId,
                         'cta_location': ctaTag,
                         'tax_profile': chosenTax,
+                        'focus_mode': focusVal,
                         'utm_term': savedKw || 'none',
                         'traffic_source': savedRef
                     });
@@ -519,6 +796,7 @@
                     const cockpitUrl = new URL('https://wealth-trend-compass.streamlit.app/');
                     cockpitUrl.searchParams.set('user', emailVal);
                     cockpitUrl.searchParams.set('tax', chosenTax);
+                    cockpitUrl.searchParams.set('focus', focusVal);
                     cockpitUrl.searchParams.set('lang', 'da');
                     cockpitUrl.searchParams.set('lp', autoLpId);
                     cockpitUrl.searchParams.set('utm_source', savedRef);
