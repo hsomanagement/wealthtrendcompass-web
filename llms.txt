@@ -28,3 +28,7 @@ Wealth Trend Compass is an informational macroeconomic software platform that re
 - Homepage & Interactive Crash Simulator: https://wealthtrendcompass.com/
 - Full 19-Year Backtest & Weekly Regime Log: https://wealthtrendcompass.com/insights.html
 - Live Telemetry Cockpit & Danish Tax Compass: https://wealth-trend-compass.streamlit.app/
+
+## Founder & Governance Henrik Stæhr-Olsen, 
+- **Giga A/S CFO background
+- **HSO Management ApS (CVR: 10098521)
