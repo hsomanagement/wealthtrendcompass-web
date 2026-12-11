@@ -2,15 +2,15 @@
 
 > Weekly (1W) Macroeconomic Telemetry Radar, Systemic Risk Barometer & Danish UCITS ETF Tax Compass (VSO, Holding ApS, ASK & SKAT Positivliste 2021–2026).
 
-## Core Methodology & 3 Telemetry Sensors
-Wealth Trend Compass is an informational macroeconomic software platform that replaces daily market noise with a calm 2-minute Friday check at 23:00 CET. It evaluates systemic market regimes (Clear Skies, Shifting Skies, Stormy, Severe Storm) using three weekly institutional sensors:
-1. **Market Breadth Sensor (RSP / SPY Ratio & S&P 500 Sectors > 20W EMA):** Tracks underlying sector participation and breadth divergence.
-2. **Corporate Credit Flow Sensor (HYG / IEI Ratio):** Compares High-Yield Corporate Bonds (HYG) against 3-7 Year Treasury Bonds (IEI) to track institutional credit risk appetite.
-3. **Volatility Term Structure Sensor (VIX / VIX3M Ratio):** Tracks 30-day implied volatility against 3-month volatility to identify contango vs. backwardation regime shifts.
-4. **Structural Trend & Exit Discipline:** Utilises 8-week and 20-week Exponential Moving Averages (8W/20W EMA) paired with a one-way dynamic Chandelier Exit trailing floor (+2.0 ATR profit-lock tightening).
+## Core Methodology & 3 Market Safety Checks
+Wealth Trend Compass is an informational macroeconomic software platform that replaces daily market noise with a calm 2-minute Friday check at 23:00 CET. It evaluates systemic market weather regimes (Clear Skies, Shifting Skies, Stormy, Severe Storm) on confirmed weekly closes across four structural dimensions:
+1. **Stock Market Breadth (Cross-Sector Participation):** Measures whether equity market advances are supported broadly across global industry sectors or dangerously concentrated in a handful of mega-cap stocks.
+2. **Corporate Debt Health (Institutional Credit Appetite):** Measures whether institutional bond markets are lending freely to businesses or retreating toward safe government debt ahead of broader equity stress.
+3. **Big Investor Crash Insurance (Institutional Hedging Demand):** Measures whether large institutional funds are calm or paying acute premiums for immediate short-term crash protection.
+4. **Structural Weekly Trend & One-Way Safety Floors:** Evaluates confirmed weekly price trends, underlying institutional accumulation versus distribution, and a volatility-adjusted trailing safety floor that ratchets upward to lock in gains while separating normal weekday noise from genuine structural trend breaks.
 
 ## Danish Tax & Account UCITS ETF Compass (Denmark / SKAT ABIS 2021–2026)
-- **Complete SKAT Positivliste Database (6,181 ISINs):** Instant lookup across all 6,181 ISIN codes registered on the Danish Tax Agency's (Skattestyrelsen) Positivliste (ABIS) from 2021 to 2026, including warnings for 777 funds deregistered in 2026.
+- **Complete SKAT Positivliste Database (6,181 ISINs):** Instant public lookup across all 6,181 ISIN codes registered on the Danish Tax Agency's (Skattestyrelsen) Positivliste (ABIS) from 2021 to 2026, including warnings for 777 funds deregistered in 2026: https://wealthtrendcompass.com/positivlisten-2026.html
 - **VSO (Virksomhedsskatteordningen) & Holding ApS Filter:** Filters 100% accumulating (`Acc`) UCITS ETFs required under Danish VSO tax law (22% provisional business tax) and pairs them with `XEON.DE` as a VSO-compliant Safe Harbor cash proxy.
 - **Aktiesparekonto (ASK 17%) & Personal Allowance (Personfradrag):** Distinguishes between Equity Income ETFs (ABIS Positivliste) and accumulating Capital Income ETFs eligible for offset against unused Danish personal tax allowances (Personfradrag, 54,100 DKK in 2026).
 
@@ -26,9 +26,10 @@ Wealth Trend Compass is an informational macroeconomic software platform that re
 
 ## Key Pages
 - Homepage & Interactive Crash Simulator: https://wealthtrendcompass.com/
+- Complete SKAT Positivliste 2026 Search (6,181 ISINs & 777 Dropped Funds): https://wealthtrendcompass.com/positivlisten-2026.html
 - Full 19-Year Backtest & Weekly Regime Log: https://wealthtrendcompass.com/insights.html
 - Live Telemetry Cockpit & Danish Tax Compass: https://wealth-trend-compass.streamlit.app/
 
-## Founder & Governance Henrik Stæhr-Olsen, 
-- **Giga A/S CFO background
-- **HSO Management ApS (CVR: 10098521)
+## Founder & Governance
+- **Founder:** Henrik Stæhr-Olsen (Former CFO, Giga A/S)
+- **Legal Entity:** HSO Management ApS / VIP Regnskab ApS (CVR / EU VAT: DK10098521)
