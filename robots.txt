@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /docs/
+
 Sitemap: https://wealthtrendcompass.com/sitemap.xml

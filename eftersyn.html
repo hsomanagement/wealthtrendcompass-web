@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CFO’ens Formue-Eftersyn (7-siders PDF) | Wealth Trend Compass</title>
+  <meta name="description" content="Uvildigt 7-siders fagnotat af tidl. CFO Henrik Stæhr-Olsen: Hvad banken sjældent forklarer om forvaltningsmandater, skjulte omkostninger og formuebeskyttelse i stormvejr.">
+  <link rel="canonical" href="https://wealthtrendcompass.com/eftersyn.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pine: #0f241d;
+      --pine-light: #18382d;
+      --gold: #d97706;
+      --gold-hover: #b45309;
+      --bg-warm: #faf8f5;
+      --card-bg: #ffffff;
+      --text-main: #1c2421;
+      --text-muted: #52605a;
+      --border: #e4e0d8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-warm);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Topbar */
+    .topbar {
+      background-color: var(--pine);
+      color: #ffffff;
+      padding: 14px 24px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    .doc-badge {
+      font-size: 0.8rem;
+      color: #d1dbd7;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 5px 12px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    /* Hero Layout */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--gold-hover);
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      padding: 5px 12px;
+      border-radius: 4px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 2.15rem;
+      line-height: 1.28;
+      color: var(--pine);
+      margin-bottom: 18px;
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+
+    .key-points {
+      list-style: none;
+      margin-bottom: 28px;
+    }
+
+    .key-points li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 14px;
+      font-size: 0.97rem;
+    }
+
+    .key-points li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      color: var(--gold-hover);
+      font-weight: 700;
+    }
+
+    .author-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .author-initials {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--pine);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px solid var(--gold);
+    }
+
+    /* Opt-in Card */
+    .optin-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--pine);
+      border-radius: 10px;
+      padding: 30px 28px;
+      box-shadow: 0 14px 34px rgba(15, 36, 29, 0.08);
+    }
+
+    .pdf-preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f4f1ea;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--pine);
+      margin-bottom: 18px;
+    }
+
+    .optin-card h2 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.3rem;
+      color: var(--pine);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .optin-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--pine);
+    }
+
+    .form-group input[type="email"] {
+      width: 100%;
+      padding: 13px 14px;
+      font-size: 0.98rem;
+      border: 1px solid #c9c4b8;
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--text-main);
+      transition: border-color 0.15s ease;
+    }
+
+    .form-group input[type="email"]:focus {
+      outline: none;
+      border-color: var(--pine);
+      box-shadow: 0 0 0 3px rgba(15, 36, 29, 0.1);
+    }
+
+    .cta-btn {
+      width: 100%;
+      padding: 14px 18px;
+      background-color: var(--gold);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.05s ease;
+    }
+
+    .cta-btn:hover {
+      background-color: var(--gold-hover);
+    }
+
+    .cta-btn:active {
+      transform: translateY(1px);
+    }
+
+    .privacy-note {
+      margin-top: 12px;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    /* Excerpt Section (20% Preview) */
+    .section-divider {
+      margin: 56px 0 44px;
+      border: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .excerpt-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 36px 40px;
+      max-width: 840px;
+      margin: 0 auto 52px;
+    }
+
+    .excerpt-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-hover);
+      margin-bottom: 10px;
+    }
+
+    .excerpt-box h2 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.5rem;
+      color: var(--pine);
+      margin-bottom: 18px;
+    }
+
+    .excerpt-box p {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 0.98rem;
+      line-height: 1.8;
+      color: #2b3531;
+      margin-bottom: 16px;
+    }
+
+    .excerpt-fade {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--pine);
+    }
+
+    /* TOC Grid */
+    .toc-section {
+      max-width: 960px;
+      margin: 0 auto 56px;
+    }
+
+    .toc-section h2 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.55rem;
+      color: var(--pine);
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .toc-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 24px;
+    }
+
+    .toc-page {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--gold-hover);
+      margin-bottom: 6px;
+    }
+
+    .toc-item h3 {
+      font-size: 1.02rem;
+      color: var(--pine);
+      margin-bottom: 6px;
+    }
+
+    .toc-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Bottom Banner */
+    .bottom-cta {
+      background-color: var(--pine);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 36px 32px;
+      max-width: 840px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .bottom-cta h2 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+
+    .bottom-cta p {
+      color: #d1dbd7;
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
+
+    .inline-form {
+      display: flex;
+      gap: 12px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .inline-form input[type="email"] {
+      flex: 1;
+      padding: 13px 14px;
+      font-size: 0.96rem;
+      border: none;
+      border-radius: 6px;
+    }
+
+    .inline-form button {
+      padding: 13px 22px;
+      background-color: var(--gold);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.96rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .inline-form button:hover {
+      background-color: var(--gold-hover);
+    }
+
+    /* Footer */
+    footer {
+      background: #f0ece3;
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .footer-links {
+      margin-top: 12px;
+    }
+
+    .footer-links a {
+      color: var(--pine);
+      text-decoration: underline;
+      margin-right: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      h1 {
+        font-size: 1.75rem;
+      }
+      .excerpt-box {
+        padding: 26px 22px;
+      }
+      .toc-grid {
+        grid-template-columns: 1fr;
+      }
+      .inline-form {
+        flex-direction: column;
+      }
+      .doc-badge {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand">Wealth Trend <span>Compass</span></a>
+      <span class="doc-badge">Uvildigt CFO-Fagnotat • 7 sider (PDF)</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-grid">
+      <div>
+        <span class="eyebrow">Uvildigt fagnotat • 10 minutters læsning</span>
+        <h1>CFO’ens Formue-Eftersyn: Hvad banken sjældent forklarer om mandater, skjulte omkostninger og beskyttelse i stormvejr</h1>
+        <p class="lead">
+          Et gennemregnet overblik i øjenhøjde til dig med 1–10+ mio. kr. i pension, frie midler, VSO eller holdingselskab — uden finansjargon og uden salgssnak.
+        </p>
+
+        <ul class="key-points">
+          <li><strong>Mandat-fælden:</strong> Hvorfor en aktivt forvaltet bankfond eller pensionspulje juridisk ikke <em>må</em> træde på bremsen under et aktiekrak.</li>
+          <li><strong>3,5 %-stavnsbåndet &amp; tabs-matematik:</strong> Hvad ind- og udgangstold i foreninger reelt koster pr. million — og hvorfor et fald på -33 % kræver +50 % bare for at gå i nul.</li>
+          <li><strong>5-minutters tjekliste til dit eget depot:</strong> 3 konkrete kontrolspørgsmål til din årsopgørelse samt 19-års krise-sammenligning (2007–2026).</li>
+        </ul>
+
+        <div class="author-strip">
+          <div class="author-initials">HSO</div>
+          <div>
+            <strong>Udarbejdet af Henrik Stæhr-Olsen</strong><br>
+            Stifter af Wealth Trend Compass • Tidl. CFO i Giga A/S (ved salget til Intel) &amp; erfaring fra Private Banking
+          </div>
+        </div>
+      </div>
+
+      <aside class="optin-card">
+        <div class="pdf-preview-bar">
+          <span>📄 PDF-Rapport (7 sider)</span>
+          <span>Gratis tilsendelse</span>
+        </div>
+        <h2>Få hele eftersynet sendt til din indbakke</h2>
+        <p>Indtast din e-mail herunder, så sender vores system straks et direkte link til den samlede 7-siders PDF-rapport.</p>
+
+        <form class="wp-form">
+          <div class="form-group">
+            <label for="email-top">Din e-mailadresse</label>
+            <input type="email" id="email-top" name="email" placeholder="navn@eksempel.dk" required autocomplete="email">
+          </div>
+          <button type="submit" class="cta-btn">Send mig CFO-rapporten (PDF) &rarr;</button>
+        </form>
+
+        <p class="privacy-note">
+          Leveres i din indbakke på få sekunder.<br>
+          Ingen telefonopkald. Du kan afmelde med ét klik når som helst.
+        </p>
+      </aside>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- 20% Læse-smagsprøve -->
+    <section class="excerpt-box">
+      <div class="excerpt-label">Smagsprøve fra Side 2 i rapporten</div>
+      <h2>”Da jeg opdagede, at professionel pleje ikke har en bremsepedal”</h2>
+      <p>
+        Da vi i år 2000 solgte den danske teknologivirksomhed Giga A/S til amerikanske Intel for knap 10 mia. kr., stod både jeg som selskabets CFO og en række nøglemedarbejdere pludselig på den anden side af bordet: Formuen skulle ikke længere skabes i driften — den skulle bevares og forrentes fornuftigt.
+      </p>
+      <p>
+        Som de fleste andre i den situation overlod man trygt opgaven til bankernes Private Banking-afdelinger. Antagelsen var enkel og menneskelig: <em>Når man betaler professionelle formueforvaltere hvert eneste år for at passe på pengene, holder de naturligvis øje med faresignalerne og skærmer kapitalen, hvis markedet bryder sammen.</em>
+      </p>
+      <p>
+        Det, der overraskede mig mest — både som kunde og senere med indblik fra indersiden af Private Banking — var ikke, at markederne faldt under dot-com-nedturen, i 2008 eller under rentechokket i 2022. Overraskelsen var, at <strong>der ikke fandtes nogen objektiv nødplan</strong>. For en 50- eller 65-årig koster et dybt krak på -40 % til -50 % ofte 5 til 8 års opsparing og afkast bare at komme tilbage til nul...
+      </p>
+      <div class="excerpt-fade">
+        Læs resten af gennemgangen, omkostningstabellerne og 5-minutters tjeklisten i den fulde 7-siders PDF.
+      </div>
+    </section>
+
+    <!-- Indholdsoversigt -->
+    <section class="toc-section">
+      <h2>Det gennemgår vi på de 7 sider</h2>
+      <div class="toc-grid">
+        <div class="toc-item">
+          <div class="toc-page">Side 2 • Erfaringen indefra</div>
+          <h3>Hvorfor ”is i maven” er dyrt efter 50</h3>
+          <p>Forskellen på at opbygge formue som 30-årig og bevare købekraften på en opbygget formue i frie midler, pension eller selskab.</p>
+        </div>
+        <div class="toc-item">
+          <div class="toc-page">Side 3 • Depotets 3 byggeklodser</div>
+          <h3>Hvem skummer fløden på din opsparing?</h3>
+          <p>Konkret sammenligning af aktive bankforeninger, likvide UCITS indeks-ETF’er og akkumulerende pengemarkedsfonde til kontant læ.</p>
+        </div>
+        <div class="toc-item">
+          <div class="toc-page">Side 4 • Mandat-fælden</div>
+          <h3>Hvorfor forvalteren har hænderne bundet</h3>
+          <p>Sådan forhindrer fondenes vedtægter og bankens gebyrmodel, at der skrues ned for aktier, når kreditmarkedet slår revner.</p>
+        </div>
+        <div class="toc-item">
+          <div class="toc-page">Side 5 • To CFO-regnestykker</div>
+          <h3>3,5 %-stavnsbåndet &amp; asymmetriske tab</h3>
+          <p>Regnestykket på 1,0 mio. kr. inkl. skjult ind- og udgangstold — samt tabellen over genopretningstid ved kursfald fra -10 % til -50 %.</p>
+        </div>
+        <div class="toc-item">
+          <div class="toc-page">Side 6 • Konjunktur &amp; Markedsvejr</div>
+          <h3>Motor på opturen, bremse i orkanen (2007–2026)</h3>
+          <p>Hvorfor 60/40 svigtede i 2022, og hvordan tre ugentlige sundhedstjek reducerede dybeste fald fra -57,4 % til -23,7 % over 19 år.</p>
+        </div>
+        <div class="toc-item">
+          <div class="toc-page">Side 7 • Praktisk egenkontrol</div>
+          <h3>5-minutters tjeklisten til din årsopgørelse</h3>
+          <p>3 skarpe kontrolspørgsmål til dine omkostninger, din bremsepedal og dit danske skattespor (ASK, Positivlisten, VSO og Holding).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bund-formular -->
+    <section class="bottom-cta">
+      <h2>Klar til at lave eftersynet på dit eget depot?</h2>
+      <p>Modtag hele det 7-siders fagnotat som PDF direkte i din indbakke — kvit og frit.</p>
+      <form class="wp-form inline-form">
+        <input type="email" name="email" placeholder="Indtast din e-mailadresse..." required autocomplete="email">
+        <button type="submit">Send mig PDF-rapporten &rarr;</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>
+        <strong>Juridisk information:</strong> Dette fagnotat og Wealth Trend Compass udgives af HSO Management ApS som en automatiseret, generel finansiel data- og softwarepublikation (undtaget tilladelseskrav jf. EU-forordning 2017/565, artikel 9 / MiFID II). Indholdet udgør alene generel oplysning samt objektive, regelbaserede modeldata og er ikke individuel investerings-, skatte- eller finansiel rådgivning. Historiske afkast og modelberegninger er ingen garanti for fremtidige resultater.
+      </p>
+      <div class="footer-links">
+        <a href="/">Forside (Wealth Trend Compass)</a>
+        <a href="/positivlisten-2026.html">Skats Positivliste 2026 Scanner</a>
+        <a href="/insights.html">19-Års Track Record &amp; Makrovejr</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Tjek at URL'en matcher din Streamlit-adresse fra positivlisten-2026.html
+    const COCKPIT_URL = "https://wealth-trend-compass.streamlit.app/";
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const utmSource = urlParams.get("utm_source") || "eftersyn_lp";
+    const utmMedium = urlParams.get("utm_medium") || "";
+    const utmCampaign = urlParams.get("utm_campaign") || "";
+    const utmTerm = urlParams.get("utm_term") || "";
+
+    document.querySelectorAll(".wp-form").forEach(function(form) {
+      form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        const emailInput = form.querySelector('input[type="email"]');
+        const email = (emailInput.value || "").trim().toLowerCase();
+        if (!email || email.indexOf("@") === -1) return;
+
+        const target = new URL(COCKPIT_URL);
+        target.searchParams.set("wp_email", email);
+        target.searchParams.set("lang", "da");
+        target.searchParams.set("signup_lp", "eftersyn");
+        target.searchParams.set("utm_source", utmSource);
+        if (utmMedium) target.searchParams.set("utm_medium", utmMedium);
+        if (utmCampaign) target.searchParams.set("utm_campaign", utmCampaign);
+        if (utmTerm) target.searchParams.set("utm_term", utmTerm);
+
+        window.location.href = target.toString();
+      });
+    });
+  </script>
+</body>
+</html>
