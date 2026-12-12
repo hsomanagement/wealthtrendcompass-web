@@ -6,6 +6,66 @@
   <title>CFO’ens Formue-Eftersyn (7-siders PDF) | Wealth Trend Compass</title>
   <meta name="description" content="Uvildigt 7-siders fagnotat af tidl. CFO Henrik Stæhr-Olsen: Hvad banken sjældent forklarer om forvaltningsmandater, skjulte omkostninger og formuebeskyttelse i stormvejr.">
   <link rel="canonical" href="https://wealthtrendcompass.com/eftersyn.html">
+  <link rel="icon" type="image/jpeg" href="WTC_icon_500.jpg">
+
+  <!-- Google Tag Manager (GTM-T8B94NW4) + Unified Attribution & Conversion Tracker -->
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-T8B94NW4');
+
+  // 1. Capture incoming UTM / ref parameters, persist across pages, and forward to Cockpit & Stripe
+  document.addEventListener('DOMContentLoaded', function() {
+      const currentParams = new URLSearchParams(window.location.search);
+      const incomingRef = currentParams.get('utm_source') || currentParams.get('ref') || currentParams.get('source');
+
+      if (incomingRef) {
+          const cleanIncoming = incomingRef.replace(/[^a-zA-Z0-9_-]/g, '').substring(0, 40);
+          try { sessionStorage.setItem('wtc_ref_source', cleanIncoming); } catch(e) {}
+      }
+
+      let savedRef = null;
+      try { savedRef = sessionStorage.getItem('wtc_ref_source'); } catch(e) {}
+      const activeRef = incomingRef
+          ? incomingRef.replace(/[^a-zA-Z0-9_-]/g, '').substring(0, 40)
+          : savedRef;
+
+      document.querySelectorAll('a[href*="wealth-trend-compass.streamlit.app"], a[data-forward-utm="true"]').forEach(function(anchor) {
+          try {
+              const url = new URL(anchor.href);
+              const existingButtonRef = url.searchParams.get('ref');
+              currentParams.forEach(function(val, key) {
+                  url.searchParams.set(key, val);
+              });
+              if (existingButtonRef) {
+                  url.searchParams.set('cta', existingButtonRef);
+              }
+              if (activeRef) {
+                  url.searchParams.set('ref', activeRef);
+                  if (!url.searchParams.has('utm_source')) {
+                      url.searchParams.set('utm_source', activeRef);
+                  }
+              }
+              anchor.href = url.toString();
+          } catch (err) {}
+      });
+
+      if (activeRef) {
+          document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function(anchor) {
+              try {
+                  const url = new URL(anchor.href);
+                  url.searchParams.set('client_reference_id', activeRef);
+                  anchor.href = url.toString();
+              } catch (err) {}
+          });
+      }
+  });
+  </script>
+  <!-- End Google Tag Manager -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -459,6 +519,11 @@
 </head>
 <body>
 
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T8B94NW4"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
   <header class="topbar">
     <div class="topbar-inner">
       <a href="/" class="brand">Wealth Trend <span>Compass</span></a>
@@ -595,21 +660,30 @@
   </footer>
 
   <script>
-    // Tjek at URL'en matcher din Streamlit-adresse fra positivlisten-2026.html
     const COCKPIT_URL = "https://wealth-trend-compass.streamlit.app/";
 
     const urlParams = new URLSearchParams(window.location.search);
-    const utmSource = urlParams.get("utm_source") || "eftersyn_lp";
+    let savedRef = null;
+    try { savedRef = sessionStorage.getItem("wtc_ref_source"); } catch (e) {}
+
+    const utmSource = urlParams.get("utm_source") || urlParams.get("ref") || savedRef || "eftersyn_lp";
     const utmMedium = urlParams.get("utm_medium") || "";
     const utmCampaign = urlParams.get("utm_campaign") || "";
     const utmTerm = urlParams.get("utm_term") || "";
+    const gclid = urlParams.get("gclid") || "";
 
-    document.querySelectorAll(".wp-form").forEach(function(form) {
+    document.querySelectorAll(".wp-form").forEach(function(form, idx) {
       form.addEventListener("submit", function(e) {
         e.preventDefault();
         const emailInput = form.querySelector('input[type="email"]');
+        const submitBtn = form.querySelector('button[type="submit"]');
         const email = (emailInput.value || "").trim().toLowerCase();
         if (!email || email.indexOf("@") === -1) return;
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Sender rapporten...";
+        }
 
         const target = new URL(COCKPIT_URL);
         target.searchParams.set("wp_email", email);
@@ -619,8 +693,29 @@
         if (utmMedium) target.searchParams.set("utm_medium", utmMedium);
         if (utmCampaign) target.searchParams.set("utm_campaign", utmCampaign);
         if (utmTerm) target.searchParams.set("utm_term", utmTerm);
+        if (gclid) target.searchParams.set("gclid", gclid);
 
-        window.location.href = target.toString();
+        let redirected = false;
+        function goToCockpit() {
+          if (!redirected) {
+            redirected = true;
+            window.location.href = target.toString();
+          }
+        }
+
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: "whitepaper_lead_captured",
+          whitepaper_id: "cfo_formue_eftersyn",
+          cta_location: idx === 0 ? "eftersyn_hero_form" : "eftersyn_bottom_form",
+          source_page: "eftersyn.html",
+          traffic_source: utmSource,
+          utm_campaign: utmCampaign || "(not set)",
+          eventCallback: goToCockpit,
+          eventTimeout: 400
+        });
+
+        setTimeout(goToCockpit, 400);
       });
     });
   </script>
