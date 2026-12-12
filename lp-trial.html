@@ -7,6 +7,7 @@
     <meta name="description" content="Measure the financial air pressure in 2 minutes every Friday. Check corporate credit health, broad sector participation, institutional interest, and US & EU UCITS ETF weekly safety floors. Start your 30-day free Pro Captain trial — no credit card required.">
     <meta name="robots" content="noindex, nofollow">
     <link rel="canonical" href="https://wealthtrendcompass.com/lp-trial.html">
+    <link rel="icon" type="image/jpeg" href="WTC_icon_500.jpg">
 
     <!-- Google Tag Manager & GA4 DataLayer Init -->
     <script>
@@ -343,20 +344,33 @@
         </div>
     </footer>
 
-    <!-- UTM PASS-THROUGH & GA4 / GTM CLICK TRACKING -->
+    <!-- UTM PASS-THROUGH, GCLID/MSCLKID AUTO-DETECT & GA4 / GTM CLICK TRACKING -->
     <script>
         (function() {
             const pageParams = new URLSearchParams(window.location.search);
-            const incomingSource = pageParams.get('utm_source') || pageParams.get('ref') || pageParams.get('source');
-            const incomingMedium = pageParams.get('utm_medium');
+            const autoLpId = pageParams.get('lp') || 'lp-trial';
+            const gclid = pageParams.get('gclid') || '';
+            const msclkid = pageParams.get('msclkid') || '';
+            const hasGoogleClickId = Boolean(gclid || pageParams.get('gad_source') || pageParams.get('gbraid') || pageParams.get('wbraid'));
+            const hasBingClickId = Boolean(msclkid);
+            const autoAdSource = hasBingClickId ? 'bing_ads_en' : (hasGoogleClickId ? 'google_ads_en' : null);
+
+            const incomingSource = pageParams.get('utm_source') || pageParams.get('ref') || pageParams.get('source') || autoAdSource;
+            const incomingMedium = pageParams.get('utm_medium') || ((hasGoogleClickId || hasBingClickId) ? 'cpc' : null);
             const incomingCampaign = pageParams.get('utm_campaign');
-            const incomingTerm = pageParams.get('utm_term');
+            const incomingTerm = pageParams.get('utm_term') || pageParams.get('kw') || pageParams.get('keyword');
 
             if (incomingSource) {
-                try { sessionStorage.setItem('wtc_ref', incomingSource); } catch(e) {}
+                const cleanSrc = incomingSource.replace(/[^a-zA-Z0-9_-]/g, '').substring(0, 40);
+                try {
+                    sessionStorage.setItem('wtc_ref_source', cleanSrc);
+                    sessionStorage.setItem('wtc_ref', cleanSrc);
+                } catch(e) {}
             }
             const savedRef = incomingSource || (function() {
-                try { return sessionStorage.getItem('wtc_ref'); } catch(e) { return null; }
+                try {
+                    return sessionStorage.getItem('wtc_ref_source') || sessionStorage.getItem('wtc_ref');
+                } catch(e) { return null; }
             })() || 'lp_trial_direct';
 
             document.querySelectorAll('a').forEach(link => {
@@ -364,35 +378,75 @@
                 const buttonCta = link.getAttribute('data-cta-id') || 'lp_cta';
 
                 if (href.includes('wealth-trend-compass.streamlit.app')) {
+                    let finalTargetHref = href;
                     try {
                         const targetUrl = new URL(href);
+                        targetUrl.searchParams.set('lp', autoLpId);
                         targetUrl.searchParams.set('utm_source', savedRef);
                         targetUrl.searchParams.set('cta', buttonCta);
                         if (incomingMedium) targetUrl.searchParams.set('utm_medium', incomingMedium);
                         if (incomingCampaign) targetUrl.searchParams.set('utm_campaign', incomingCampaign);
                         if (incomingTerm) targetUrl.searchParams.set('utm_term', incomingTerm);
-                        link.setAttribute('href', targetUrl.toString());
+                        if (gclid) targetUrl.searchParams.set('gclid', gclid);
+                        if (msclkid) targetUrl.searchParams.set('msclkid', msclkid);
+                        finalTargetHref = targetUrl.toString();
+                        link.setAttribute('href', finalTargetHref);
                     } catch(e) {}
 
-                    link.addEventListener('click', function() {
+                    link.addEventListener('click', function(ev) {
+                        const isPlainClick = !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && link.target !== '_blank';
+                        if (isPlainClick) ev.preventDefault();
+                        let moved = false;
+                        function goCockpit() {
+                            if (isPlainClick && !moved) {
+                                moved = true;
+                                window.location.href = finalTargetHref;
+                            }
+                        }
                         window.dataLayer = window.dataLayer || [];
                         window.dataLayer.push({
                             'event': 'start_trial_click',
+                            'lp_id': autoLpId,
                             'cta_location': buttonCta,
                             'source_page': 'lp-trial.html',
-                            'traffic_source': savedRef
+                            'traffic_source': savedRef,
+                            'eventCallback': goCockpit,
+                            'eventTimeout': 350
                         });
+                        if (isPlainClick) setTimeout(goCockpit, 350);
                     });
                 } else if (href.includes('buy.stripe.com')) {
-                    link.addEventListener('click', function() {
+                    let finalStripeHref = href;
+                    try {
+                        const stripeUrl = new URL(href);
+                        const clientRef = `${autoLpId}_${savedRef}_${buttonCta}`.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 60);
+                        stripeUrl.searchParams.set('client_reference_id', clientRef);
+                        finalStripeHref = stripeUrl.toString();
+                        link.setAttribute('href', finalStripeHref);
+                    } catch(e) {}
+
+                    link.addEventListener('click', function(ev) {
+                        const isPlainClick = !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && link.target !== '_blank';
+                        if (isPlainClick) ev.preventDefault();
+                        let moved = false;
+                        function goStripe() {
+                            if (isPlainClick && !moved) {
+                                moved = true;
+                                window.location.href = finalStripeHref;
+                            }
+                        }
                         window.dataLayer = window.dataLayer || [];
                         window.dataLayer.push({
                             'event': 'begin_stripe_checkout',
-                            'plan_url': href,
+                            'lp_id': autoLpId,
+                            'plan_url': finalStripeHref,
                             'cta_location': buttonCta,
                             'source_page': 'lp-trial.html',
-                            'traffic_source': savedRef
+                            'traffic_source': savedRef,
+                            'eventCallback': goStripe,
+                            'eventTimeout': 350
                         });
+                        if (isPlainClick) setTimeout(goStripe, 350);
                     });
                 }
             });

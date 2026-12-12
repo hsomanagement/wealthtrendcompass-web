@@ -578,8 +578,10 @@
             const pageParams = new URLSearchParams(window.location.search);
             const autoLpId = pageParams.get('lp') || 'lp-omkostninger';
 
-            const hasGoogleClickId = Boolean(pageParams.get('gclid') || pageParams.get('gad_source') || pageParams.get('gbraid') || pageParams.get('wbraid'));
-            const hasBingClickId = Boolean(pageParams.get('msclkid'));
+            const gclid = pageParams.get('gclid') || '';
+            const msclkid = pageParams.get('msclkid') || '';
+            const hasGoogleClickId = Boolean(gclid || pageParams.get('gad_source') || pageParams.get('gbraid') || pageParams.get('wbraid'));
+            const hasBingClickId = Boolean(msclkid);
             const autoAdSource = hasBingClickId ? 'bing_ads_dk' : (hasGoogleClickId ? 'google_ads_dk' : null);
 
             const incomingSource = pageParams.get('utm_source') || pageParams.get('ref') || pageParams.get('source') || autoAdSource;
@@ -589,14 +591,20 @@
             const incomingTax = pageParams.get('tax');
 
             if (incomingSource) {
-                try { sessionStorage.setItem('wtc_ref', incomingSource); } catch(e) {}
+                const cleanSrc = incomingSource.replace(/[^a-zA-Z0-9_-]/g, '').substring(0, 40);
+                try {
+                    sessionStorage.setItem('wtc_ref_source', cleanSrc);
+                    sessionStorage.setItem('wtc_ref', cleanSrc);
+                } catch(e) {}
             }
             if (incomingTerm) {
                 try { sessionStorage.setItem('wtc_kw', incomingTerm); } catch(e) {}
             }
 
             const savedRef = incomingSource || (function() {
-                try { return sessionStorage.getItem('wtc_ref'); } catch(e) { return null; }
+                try {
+                    return sessionStorage.getItem('wtc_ref_source') || sessionStorage.getItem('wtc_ref');
+                } catch(e) { return null; }
             })() || 'google_ads_dk';
 
             const savedKw = incomingTerm || (function() {
@@ -616,22 +624,18 @@
                 trialForm.addEventListener('submit', function(e) {
                     e.preventDefault();
                     const emailEl = document.getElementById('trial-email-input');
+                    const submitBtn = document.getElementById('hero-submit-btn');
                     const emailVal = (emailEl ? emailEl.value : '').trim().toLowerCase();
                     if (!emailVal || !emailVal.includes('@')) return;
+
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = 'Åbner Cockpit...';
+                    }
 
                     const selectedTaxEl = document.querySelector('input[name="tax_target"]:checked');
                     const chosenTax = selectedTaxEl ? selectedTaxEl.value : 'dk_positivliste';
                     const ctaTag = `${autoLpId}_${chosenTax}${kwSuffix}`.slice(0, 40);
-
-                    window.dataLayer = window.dataLayer || [];
-                    window.dataLayer.push({
-                        'event': 'start_trial_email_submit',
-                        'lp_id': autoLpId,
-                        'cta_location': ctaTag,
-                        'tax_profile': chosenTax,
-                        'utm_term': savedKw || 'none',
-                        'traffic_source': savedRef
-                    });
 
                     const cockpitUrl = new URL('https://wealth-trend-compass.streamlit.app/');
                     cockpitUrl.searchParams.set('user', emailVal);
@@ -644,8 +648,29 @@
                     if (incomingMedium) cockpitUrl.searchParams.set('utm_medium', incomingMedium);
                     if (incomingCampaign) cockpitUrl.searchParams.set('utm_campaign', incomingCampaign);
                     if (savedKw) cockpitUrl.searchParams.set('utm_term', savedKw);
+                    if (gclid) cockpitUrl.searchParams.set('gclid', gclid);
+                    if (msclkid) cockpitUrl.searchParams.set('msclkid', msclkid);
 
-                    window.location.href = cockpitUrl.toString();
+                    let redirected = false;
+                    function goToCockpit() {
+                        if (!redirected) {
+                            redirected = true;
+                            window.location.href = cockpitUrl.toString();
+                        }
+                    }
+
+                    window.dataLayer = window.dataLayer || [];
+                    window.dataLayer.push({
+                        'event': 'start_trial_email_submit',
+                        'lp_id': autoLpId,
+                        'cta_location': ctaTag,
+                        'tax_profile': chosenTax,
+                        'utm_term': savedKw || 'none',
+                        'traffic_source': savedRef,
+                        'eventCallback': goToCockpit,
+                        'eventTimeout': 400
+                    });
+                    setTimeout(goToCockpit, 400);
                 });
             }
 
@@ -655,23 +680,37 @@
                 const fullCta = `${baseCta}${kwSuffix}`.slice(0, 40);
 
                 if (href.includes('buy.stripe.com')) {
+                    let finalStripeHref = href;
                     try {
                         const stripeUrl = new URL(href);
                         const clientRef = `${autoLpId}_${savedRef}_${fullCta}`.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 60);
                         stripeUrl.searchParams.set('client_reference_id', clientRef);
-                        link.setAttribute('href', stripeUrl.toString());
+                        finalStripeHref = stripeUrl.toString();
+                        link.setAttribute('href', finalStripeHref);
                     } catch(e) {}
 
-                    link.addEventListener('click', function() {
+                    link.addEventListener('click', function(ev) {
+                        const isPlainClick = !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && link.target !== '_blank';
+                        if (isPlainClick) ev.preventDefault();
+                        let moved = false;
+                        function goStripe() {
+                            if (isPlainClick && !moved) {
+                                moved = true;
+                                window.location.href = finalStripeHref;
+                            }
+                        }
                         window.dataLayer = window.dataLayer || [];
                         window.dataLayer.push({
                             'event': 'begin_stripe_checkout',
                             'lp_id': autoLpId,
-                            'plan_url': href,
+                            'plan_url': finalStripeHref,
                             'cta_location': fullCta,
                             'utm_term': savedKw || 'none',
-                            'traffic_source': savedRef
+                            'traffic_source': savedRef,
+                            'eventCallback': goStripe,
+                            'eventTimeout': 350
                         });
+                        if (isPlainClick) setTimeout(goStripe, 350);
                     });
                 }
             });

@@ -7145,23 +7145,28 @@
             modal.classList.remove('flex');
         }
 
-        function redirectToCockpitWithEmail(emailVal, chosenTax, selectedIsin, ctaLocation) {
+        function redirectToCockpitWithEmail(emailVal, chosenTax, selectedIsin, ctaLocation, submitBtnEl) {
             const pageParams = new URLSearchParams(window.location.search);
-            const hasGclid = Boolean(pageParams.get('gclid') || pageParams.get('gad_source'));
-            const hasMsclkid = Boolean(pageParams.get('msclkid'));
-            const autoAdSrc = hasGclid ? 'google_ads' : (hasMsclkid ? 'bing_ads' : 'google_seo_positivliste');
-            const src = pageParams.get('utm_source') || pageParams.get('ref') || autoAdSrc;
+            const gclid = pageParams.get('gclid') || '';
+            const msclkid = pageParams.get('msclkid') || '';
+            const hasGclid = Boolean(gclid || pageParams.get('gad_source') || pageParams.get('gbraid') || pageParams.get('wbraid'));
+            const hasMsclkid = Boolean(msclkid);
+            const autoAdSrc = hasGclid ? 'google_ads' : (hasMsclkid ? 'bing_ads' : null);
+
+            let savedSessionRef = null;
+            try {
+                savedSessionRef = sessionStorage.getItem('wtc_ref_source') || sessionStorage.getItem('wtc_ref');
+            } catch (e) {}
+
+            const src = pageParams.get('utm_source') || pageParams.get('ref') || pageParams.get('source') || autoAdSrc || savedSessionRef || 'google_seo_positivliste';
+            const incomingMedium = pageParams.get('utm_medium') || ((hasGclid || hasMsclkid) ? 'cpc' : '');
+            const incomingCampaign = pageParams.get('utm_campaign') || '';
             const kw = selectedIsin || pageParams.get('utm_term') || (document.getElementById('abis-search-input').value || '').trim().slice(0, 24);
 
-            window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push({
-                'event': 'start_trial_email_submit',
-                'lp_id': 'positivlisten-2026',
-                'cta_location': ctaLocation,
-                'tax_profile': chosenTax,
-                'selected_isin': selectedIsin || 'none',
-                'traffic_source': src
-            });
+            if (submitBtnEl) {
+                submitBtnEl.disabled = true;
+                submitBtnEl.textContent = 'Åbner Cockpit...';
+            }
 
             const cockpitUrl = new URL('https://wealth-trend-compass.streamlit.app/');
             cockpitUrl.searchParams.set('user', emailVal);
@@ -7171,9 +7176,32 @@
             cockpitUrl.searchParams.set('lp', 'positivlisten-2026');
             cockpitUrl.searchParams.set('utm_source', src);
             cockpitUrl.searchParams.set('cta', ctaLocation);
+            if (incomingMedium) cockpitUrl.searchParams.set('utm_medium', incomingMedium);
+            if (incomingCampaign) cockpitUrl.searchParams.set('utm_campaign', incomingCampaign);
             if (kw) cockpitUrl.searchParams.set('utm_term', kw);
+            if (gclid) cockpitUrl.searchParams.set('gclid', gclid);
+            if (msclkid) cockpitUrl.searchParams.set('msclkid', msclkid);
 
-            window.location.href = cockpitUrl.toString();
+            let redirected = false;
+            function goToCockpit() {
+                if (!redirected) {
+                    redirected = true;
+                    window.location.href = cockpitUrl.toString();
+                }
+            }
+
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+                'event': 'start_trial_email_submit',
+                'lp_id': 'positivlisten-2026',
+                'cta_location': ctaLocation,
+                'tax_profile': chosenTax,
+                'selected_isin': selectedIsin || 'none',
+                'traffic_source': src,
+                'eventCallback': goToCockpit,
+                'eventTimeout': 400
+            });
+            setTimeout(goToCockpit, 400);
         }
 
         function submitModalLeadForm(e) {
@@ -7184,7 +7212,8 @@
             const chosenTax = taxEl ? taxEl.value : 'dk_positivliste';
             const isin = document.getElementById('modal-selected-isin').value || '';
             const trig = document.getElementById('modal-trigger-tag').value || 'positivliste_modal';
-            redirectToCockpitWithEmail(em, chosenTax, isin, trig);
+            const btn = e.target.querySelector('button[type="submit"]');
+            redirectToCockpitWithEmail(em, chosenTax, isin, trig, btn);
         }
 
         function submitInlineLeadForm(e) {
@@ -7193,7 +7222,8 @@
             if (!em || !em.includes('@')) return;
             const taxEl = document.querySelector('input[name="inline_tax"]:checked');
             const chosenTax = taxEl ? taxEl.value : 'dk_positivliste';
-            redirectToCockpitWithEmail(em, chosenTax, '', 'positivliste_inline_bridge');
+            const btn = e.target.querySelector('button[type="submit"]');
+            redirectToCockpitWithEmail(em, chosenTax, '', 'positivliste_inline_bridge', btn);
         }
 
         document.addEventListener('keydown', function(e) {
@@ -7201,10 +7231,21 @@
         });
 
         document.addEventListener('DOMContentLoaded', function() {
+            const params = new URLSearchParams(window.location.search);
+            const hasGclid = Boolean(params.get('gclid') || params.get('gad_source') || params.get('gbraid') || params.get('wbraid'));
+            const hasMsclkid = Boolean(params.get('msclkid'));
+            const incomingRef = params.get('utm_source') || params.get('ref') || params.get('source') || (hasGclid ? 'google_ads' : (hasMsclkid ? 'bing_ads' : null));
+            if (incomingRef) {
+                const cleanRef = incomingRef.replace(/[^a-zA-Z0-9_-]/g, '').substring(0, 40);
+                try {
+                    sessionStorage.setItem('wtc_ref_source', cleanRef);
+                    sessionStorage.setItem('wtc_ref', cleanRef);
+                } catch (e) {}
+            }
+
             initAbisMemoryIndex();
 
             // Support deep-link queries like ?q=IE00B5BMR087 or ?filter=dropped
-            const params = new URLSearchParams(window.location.search);
             const initQ = params.get('q') || params.get('isin') || '';
             const initF = params.get('filter') || '';
             if (initQ) document.getElementById('abis-search-input').value = initQ;
