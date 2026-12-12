@@ -1202,9 +1202,14 @@
                     <div>✓ Live Friday Risk Barometer &amp; All 11 Sectors</div>
                     <div>✓ Automated Friday 23:00 CET Email Briefing</div>
                 </div>
-                <button type="submit" id="modalSubmitBtn" class="w-full py-3.5 bg-[#0F202D] hover:bg-slate-800 text-white font-bold text-sm rounded-xl border border-[#C59B43] shadow-md transition-all">
+                <button type="submit" id="modalSubmitBtn" class="w-full py-3.5 bg-[#0F202D] hover:bg-slate-800 text-white font-bold text-sm rounded-xl border border-[#C59B43] shadow-md transition-all cursor-pointer">
                     🚀 Open Cockpit &amp; Start 30-day Free Trial
                 </button>
+                <div id="modalTypoResetWrap" class="hidden text-center pt-1">
+                    <button type="button" onclick="retryAfterHomepageTypo()" id="modalTypoResetBtn" class="text-[11px] text-slate-500 hover:text-tealAccent underline cursor-pointer">
+                        Had a typo / no match on your first input? Fix spelling once &rarr;
+                    </button>
+                </div>
             </form>
         </div>
     </div>
@@ -1550,14 +1555,39 @@
         window._pendingXrayTicker = '';
 
         function openModal(mode) {
+            const typoWrap = document.getElementById('modalTypoResetWrap');
             if (mode !== 'xray_gate') {
                 window._pendingXrayTicker = '';
                 const mTitle = document.getElementById('modalTitle');
                 const mSub = document.getElementById('modalSub');
                 if (mTitle) mTitle.innerText = 'Start 30-day Free Pro Trial';
                 if (mSub) mSub.innerText = 'No credit card required. Enter your email inside the Cockpit for instant 1-click access.';
+                if (typoWrap) typoWrap.classList.add('hidden');
+            } else if (typoWrap) {
+                let typoUsed = null;
+                try { typoUsed = localStorage.getItem('wtc_free_xray_typo_used'); } catch (err) {}
+                if (!typoUsed) {
+                    typoWrap.classList.remove('hidden');
+                } else {
+                    typoWrap.classList.add('hidden');
+                }
             }
             document.getElementById('modalOverlay').classList.remove('hidden');
+        }
+
+        function retryAfterHomepageTypo() {
+            const corrected = window._pendingXrayTicker;
+            try {
+                localStorage.setItem('wtc_free_xray_typo_used', '1');
+                localStorage.removeItem('wtc_free_xray_ticker');
+            } catch (err) {}
+            window._pendingXrayTicker = '';
+            closeModal();
+            if (corrected) {
+                const inp = document.getElementById('freeXrayInput');
+                if (inp) inp.value = corrected;
+                handleFreeXrayLookup(new Event('submit'));
+            }
         }
         function closeModal() {
             document.getElementById('modalOverlay').classList.add('hidden');
