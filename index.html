@@ -309,6 +309,45 @@
                 <span class="text-tealAccent font-bold">✓</span> Instant 1-click email activation &nbsp;&bull;&nbsp;
                 <span class="text-tealAccent font-bold">✓</span> Includes Friday 23:00 CET Briefing
             </p>
+
+            <!-- 1 FREE LIVE X-RAY & SAFETY FLOOR LOOKUP WIDGET -->
+            <div id="hero-free-xray" class="mt-8 max-w-2xl mx-auto bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#C59B43]/80 shadow-lg text-left">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-[#0F241D] flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span id="freeXrayBadge">1 Free Instant Stock &amp; ETF X-Ray — No Login Required</span>
+                    </span>
+                    <span id="freeXraySubBadge" class="text-[11px] font-semibold text-amber-900 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
+                        Live Weekly Safety Floor + EU/DK Tax Check
+                    </span>
+                </div>
+
+                <form onsubmit="handleFreeXrayLookup(event)" class="flex flex-col sm:flex-row gap-2.5">
+                    <input
+                        type="text"
+                        id="freeXrayInput"
+                        maxlength="32"
+                        placeholder="Enter ticker, company, or ISIN (e.g. NVDA, SXR8.DE, SPY, NOVO-B.CO, IE00B5BMR087)..."
+                        class="flex-1 px-4 py-3 rounded-xl border border-slate-300 bg-[#FAF8F5] text-sm font-semibold text-[#0F202D] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488] focus:border-transparent"
+                        required
+                    />
+                    <button
+                        type="submit"
+                        id="freeXrayBtn"
+                        class="px-6 py-3 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white font-bold text-sm shadow-md transition-all shrink-0 cursor-pointer">
+                        Run Free X-Ray &rarr;
+                    </button>
+                </form>
+
+                <div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
+                    <span class="font-semibold text-slate-600 mr-1">Try 1 click:</span>
+                    <button type="button" onclick="triggerQuickXray('NVDA')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold text-slate-700 transition-colors cursor-pointer">NVDA</button>
+                    <button type="button" onclick="triggerQuickXray('SXR8.DE')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold text-slate-700 transition-colors cursor-pointer">SXR8.DE (S&amp;P 500 UCITS)</button>
+                    <button type="button" onclick="triggerQuickXray('SPY')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold text-slate-700 transition-colors cursor-pointer">SPY</button>
+                    <button type="button" onclick="triggerQuickXray('NOVO-B.CO')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold text-slate-700 transition-colors cursor-pointer">NOVO-B.CO</button>
+                    <button type="button" onclick="triggerQuickXray('IE00B5BMR087')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold text-slate-700 transition-colors cursor-pointer">ISIN: IE00B5BMR087</button>
+                </div>
+            </div>
         </div>
 
         <!-- Cockpit Simulator Wrapper -->
@@ -1508,7 +1547,16 @@
             }
         }
 
+        window._pendingXrayTicker = '';
+
         function openModal(mode) {
+            if (mode !== 'xray_gate') {
+                window._pendingXrayTicker = '';
+                const mTitle = document.getElementById('modalTitle');
+                const mSub = document.getElementById('modalSub');
+                if (mTitle) mTitle.innerText = 'Start 30-day Free Pro Trial';
+                if (mSub) mSub.innerText = 'No credit card required. Enter your email inside the Cockpit for instant 1-click access.';
+            }
             document.getElementById('modalOverlay').classList.remove('hidden');
         }
         function closeModal() {
@@ -1518,8 +1566,89 @@
             e.preventDefault();
             closeModal();
             const params = new URLSearchParams(window.location.search);
-            const ref = params.get('ref') || 'landing_modal';
-            window.open("https://wealth-trend-compass.streamlit.app/?ref=" + encodeURIComponent(ref), "_blank");
+            let savedRef = null;
+            try { savedRef = sessionStorage.getItem('wtc_ref_source'); } catch (err) {}
+            const ref = params.get('ref') || params.get('utm_source') || savedRef || 'landing_modal';
+            const targetUrl = new URL('https://wealth-trend-compass.streamlit.app/');
+            params.forEach((val, key) => targetUrl.searchParams.set(key, val));
+            targetUrl.searchParams.set('ref', ref);
+            if (!targetUrl.searchParams.has('utm_source')) {
+                targetUrl.searchParams.set('utm_source', ref);
+            }
+            if (window._pendingXrayTicker) {
+                targetUrl.searchParams.set('pending_xray', window._pendingXrayTicker);
+                targetUrl.searchParams.set('cta', 'hero_free_xray_second_lookup');
+                window._pendingXrayTicker = '';
+            }
+            window.open(targetUrl.toString(), "_blank", "noopener");
+        }
+
+        function triggerQuickXray(symbol) {
+            const inp = document.getElementById('freeXrayInput');
+            if (inp) {
+                inp.value = symbol;
+                handleFreeXrayLookup(new Event('submit'));
+            }
+        }
+
+        function handleFreeXrayLookup(e) {
+            if (e && e.preventDefault) e.preventDefault();
+            const inp = document.getElementById('freeXrayInput');
+            if (!inp) return;
+
+            const rawVal = inp.value.trim().replace(/[^a-zA-Z0-9.\-^& ]/g, '').replace(/\s+/g, ' ').substring(0, 32);
+            if (!rawVal) {
+                inp.focus();
+                return;
+            }
+            const cleanQuery = rawVal.includes(' ') ? rawVal : rawVal.toUpperCase();
+            const normKey = cleanQuery.toUpperCase();
+
+            let prevUsed = null;
+            try { prevUsed = localStorage.getItem('wtc_free_xray_ticker'); } catch (err) {}
+
+            if (prevUsed && prevUsed.toUpperCase() !== normKey) {
+                window._pendingXrayTicker = cleanQuery;
+                const mTitle = document.getElementById('modalTitle');
+                const mSub = document.getElementById('modalSub');
+                if (mTitle) mTitle.innerText = 'Unlock Unlimited Stock & ETF X-Rays (30 Days Free)';
+                if (mSub) mSub.innerText = 'You used your 1 free guest lookup on ' + prevUsed + '. Start your 30-day free Pro Captain trial with your email (no credit card) to inspect ' + cleanQuery + ' and track its Weekly Safety Floor.';
+                openModal('xray_gate');
+                return;
+            }
+
+            try { localStorage.setItem('wtc_free_xray_ticker', cleanQuery); } catch (err) {}
+
+            const currentParams = new URLSearchParams(window.location.search);
+            let savedRef = null;
+            try { savedRef = sessionStorage.getItem('wtc_ref_source'); } catch (err) {}
+            const activeSource = currentParams.get('utm_source') || currentParams.get('ref') || savedRef || 'landing_free_xray';
+
+            const isDanishHint = (
+                normKey.endsWith('.CO') ||
+                normKey.startsWith('DK00') ||
+                (navigator.language && navigator.language.toLowerCase().startsWith('da'))
+            );
+
+            const targetUrl = new URL('https://wealth-trend-compass.streamlit.app/');
+            currentParams.forEach((val, key) => targetUrl.searchParams.set(key, val));
+            targetUrl.searchParams.set('free_xray', cleanQuery);
+            targetUrl.searchParams.set('cta', 'hero_free_xray');
+            if (!targetUrl.searchParams.has('utm_source')) {
+                targetUrl.searchParams.set('utm_source', activeSource);
+            }
+            if (isDanishHint && !targetUrl.searchParams.has('lang')) {
+                targetUrl.searchParams.set('lang', 'da');
+            }
+
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+                'event': 'free_xray_lookup_submit',
+                'xray_ticker': cleanQuery,
+                'traffic_source': activeSource
+            });
+
+            window.open(targetUrl.toString(), '_blank', 'noopener');
         }
 
         const legalTexts = {
