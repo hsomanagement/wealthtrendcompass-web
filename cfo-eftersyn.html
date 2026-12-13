@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CFO’ens Formue-Eftersyn (Åben Læseudgave) | Wealth Trend Compass</title>
+  <meta name="description" content="Uvildigt fagnotat af tidl. CFO Henrik Stæhr-Olsen: Hvad banken sjældent forklarer om forvaltningsmandater, 3,5 %-stavnsbåndet og formuebeskyttelse i stormvejr.">
+  <link rel="canonical" href="https://wealthtrendcompass.com/cfo-eftersyn.html">
+  <link rel="icon" type="image/jpeg" href="WTC_icon_500.jpg">
+
+  <!-- Open Graph (for pæn forhåndsvisning ved peer-deling på LinkedIn, SMS, mail m.m.) -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="CFO’ens Formue-Eftersyn: Hvad banken sjældent forklarer om mandater og formuebeskyttelse">
+  <meta property="og:description" content="Et 10-minutters uvildigt fagnotat til private formueejere, VSO og holdingselskaber (1–10+ mio. kr.). Læs hele notatet frit uden e-mail.">
+  <meta property="og:url" content="https://wealthtrendcompass.com/cfo-eftersyn.html">
+
+  <!-- Google Tag Manager (GTM-T8B94NW4) -->
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-T8B94NW4');
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pine: #0f241d;
+      --pine-light: #18382d;
+      --gold: #d97706;
+      --gold-hover: #b45309;
+      --bg-warm: #faf8f5;
+      --card-bg: #ffffff;
+      --text-main: #1c2421;
+      --text-muted: #52605a;
+      --border: #e4e0d8;
+      --soft-tint: #f4f1ea;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-warm);
+      color: var(--text-main);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Reading Progress Bar */
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--gold);
+      z-index: 60;
+      transition: width 0.08s linear;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--pine);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 4px 14px rgba(15, 36, 29, 0.14);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: 0.01em;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    .doc-badge {
+      font-size: 0.76rem;
+      color: #d1dbd7;
+      background: rgba(255, 255, 255, 0.09);
+      padding: 4px 11px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar-link {
+      color: #e4ece9;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .topbar-link:hover {
+      background: rgba(255, 255, 255, 0.10);
+    }
+
+    .topbar-cta {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--gold);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .topbar-cta:hover {
+      background-color: var(--gold-hover);
+    }
+
+    /* Article Shell */
+    .article-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 44px 24px 72px;
+    }
+
+    /* Header Block */
+    .doc-header {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-top: 6px solid var(--pine);
+      border-radius: 12px;
+      padding: 36px 40px 32px;
+      margin-bottom: 32px;
+      box-shadow: 0 10px 28px rgba(15, 36, 29, 0.06);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-hover);
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      padding: 5px 12px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 2.08rem;
+      line-height: 1.28;
+      color: var(--pine);
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    .author-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .author-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .author-initials {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--pine);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.94rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px solid var(--gold);
+    }
+
+    .quick-utility {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .util-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--pine);
+      background: var(--soft-tint);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .util-btn:hover {
+      border-color: var(--gold);
+      background: #fef3c7;
+    }
+
+    /* TOC Card */
+    .toc-card {
+      background: var(--soft-tint);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 26px;
+      margin-bottom: 38px;
+    }
+
+    .toc-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--pine);
+      margin-bottom: 12px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 24px;
+    }
+
+    .toc-list a {
+      color: var(--pine);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: block;
+      padding: 3px 0;
+    }
+
+    .toc-list a:hover {
+      color: var(--gold-hover);
+      text-decoration: underline;
+    }
+
+    /* Main Editorial Body */
+    .memo-body {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 42px 46px;
+      box-shadow: 0 8px 24px rgba(15, 36, 29, 0.04);
+    }
+
+    .memo-section {
+      padding-bottom: 34px;
+      margin-bottom: 34px;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 84px;
+    }
+
+    .memo-section:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .sec-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-hover);
+      margin-bottom: 8px;
+    }
+
+    .memo-section h2 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.52rem;
+      line-height: 1.32;
+      color: var(--pine);
+      margin-bottom: 18px;
+    }
+
+    .memo-section h3 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.12rem;
+      color: var(--pine);
+      margin: 24px 0 10px;
+    }
+
+    .memo-section p {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.01rem;
+      line-height: 1.82;
+      color: #26312d;
+      margin-bottom: 16px;
+    }
+
+    .memo-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .callout-quote {
+      background: #fdf9f0;
+      border-left: 4px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      padding: 18px 22px;
+      margin: 22px 0;
+      font-family: 'Merriweather', Georgia, serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--pine);
+    }
+
+    .calc-box {
+      background: var(--soft-tint);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--pine);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin: 20px 0;
+    }
+
+    .calc-box ul {
+      list-style: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .calc-box li {
+      padding: 6px 0;
+      border-bottom: 1px dashed #d8d2c6;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .calc-box li:last-child {
+      border-bottom: none;
+      padding-top: 10px;
+      font-weight: 700;
+      color: var(--pine);
+    }
+
+    /* Tables */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      margin: 22px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.89rem;
+      background: #ffffff;
+    }
+
+    th {
+      background-color: var(--pine);
+      color: #ffffff;
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #fbfaf7;
+    }
+
+    .row-highlight td {
+      background-color: #fef9ec !important;
+      font-weight: 600;
+    }
+
+    .num-alert {
+      color: #b91c1c;
+      font-weight: 700;
+    }
+
+    .num-good {
+      color: #166534;
+      font-weight: 700;
+    }
+
+    /* Numbered Pillar List */
+    .pillar-list {
+      list-style: none;
+      margin: 18px 0 22px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .pillar-list li {
+      background: #fbfaf7;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .pillar-list strong {
+      color: var(--pine);
+    }
+
+    /* Interactive 5-Minute Checklist */
+    .checklist {
+      list-style: none;
+      margin: 20px 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: #fbfaf7;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .checklist-item:hover {
+      border-color: var(--gold);
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--pine);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checklist-item h4 {
+      font-size: 1rem;
+      color: var(--pine);
+      margin-bottom: 6px;
+    }
+
+    .checklist-item p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      line-height: 1.58;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .checklist-item p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Action Hub (The 3 Frictionless End Actions) */
+    .action-hub {
+      margin-top: 40px;
+      background: var(--pine);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 38px 36px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 18px 40px rgba(15, 36, 29, 0.16);
+    }
+
+    .hub-eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fde68a;
+      background: rgba(217, 119, 6, 0.22);
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      padding: 4px 11px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    .action-hub h2 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.56rem;
+      line-height: 1.32;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .hub-intro {
+      font-size: 0.97rem;
+      color: #dce5e2;
+      margin-bottom: 20px;
+      line-height: 1.65;
+    }
+
+    .cfo-price-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      color: #f4f7f6;
+      margin-bottom: 26px;
+      line-height: 1.55;
+    }
+
+    .cfo-price-pill strong {
+      color: #fde68a;
+    }
+
+    /* Primary Trial CTA */
+    .primary-trial-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 16px 22px;
+      background-color: var(--gold);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.06rem;
+      font-weight: 700;
+      border-radius: 8px;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.35);
+      transition: background-color 0.15s ease, transform 0.06s ease;
+    }
+
+    .primary-trial-btn:hover {
+      background-color: var(--gold-hover);
+    }
+
+    .primary-trial-btn:active {
+      transform: translateY(1px);
+    }
+
+    .trial-micro {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #c7d5d0;
+      margin-top: 10px;
+      margin-bottom: 26px;
+    }
+
+    /* Secondary & Share Row */
+    .secondary-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .action-tile {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .action-tile h3 {
+      font-size: 0.92rem;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .action-tile p {
+      font-size: 0.8rem;
+      color: #c7d5d0;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .tile-btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: var(--gold);
+    }
+
+    .share-feedback {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: #fde68a;
+      min-height: 1.1em;
+    }
+
+    /* Footer */
+    footer {
+      background: #f0ece3;
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .footer-links {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-links a {
+      color: var(--pine);
+      text-decoration: underline;
+    }
+
+    /* Mobile Optimization (<= 768px) */
+    @media (max-width: 768px) {
+      .topbar {
+        padding: 10px 14px;
+      }
+      .doc-badge,
+      .topbar-link {
+        display: none;
+      }
+      .brand {
+        font-size: 0.94rem;
+      }
+      .topbar-cta {
+        font-size: 0.77rem;
+        padding: 7px 11px;
+      }
+      .article-wrap {
+        padding: 20px 14px 52px;
+      }
+      .doc-header {
+        padding: 24px 20px;
+      }
+      h1 {
+        font-size: 1.48rem;
+      }
+      .subtitle {
+        font-size: 0.96rem;
+      }
+      .toc-list {
+        grid-template-columns: 1fr;
+      }
+      .memo-body {
+        padding: 26px 20px;
+      }
+      .memo-section h2 {
+        font-size: 1.3rem;
+      }
+      .memo-section p {
+        font-size: 0.96rem;
+      }
+      .calc-box li {
+        flex-direction: column;
+        gap: 2px;
+      }
+      .action-hub {
+        padding: 26px 20px;
+      }
+      .action-hub h2 {
+        font-size: 1.34rem;
+      }
+      .secondary-actions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T8B94NW4"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div class="read-progress" id="read-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="/" class="brand">Wealth Trend <span>Compass</span></a>
+        <span class="doc-badge">Åbent CFO-Fagnotat • 10 min. læsetid</span>
+      </div>
+      <div class="topbar-actions">
+        <a href="#action-hub" class="topbar-link">PDF &amp; Del</a>
+        <a href="https://wealth-trend-compass.streamlit.app/?lang=da" class="topbar-cta wtc-trial-link" data-cta-id="cfo_eftersyn_topbar_trial">
+          Prøv 30 dage gratis &rarr;
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+
+    <!-- Dokument-hoved -->
+    <header class="doc-header">
+      <span class="eyebrow">Uvildigt fagnotat til private formueejere &amp; selskaber</span>
+      <h1>CFO’ens Formue-Eftersyn: Hvad banken sjældent forklarer om forvaltningsmandater, skjulte handelsomkostninger og kunsten at beskytte formuen i stormvejr</h1>
+      <p class="subtitle">
+        Et praktisk overblik på 10 minutter til dig med 1–10+ mio. kr. i pension, frie midler, VSO eller holdingselskab. Frit tilgængeligt uden e-mail-registrering.
+      </p>
+
+      <div class="author-bar">
+        <div class="author-meta">
+          <div class="author-initials">HSO</div>
+          <div>
+            <strong>Henrik Stæhr-Olsen</strong> &bull; Stifter af Wealth Trend Compass<br>
+            Tidl. CFO i Giga A/S (ved salget til Intel) &amp; erfaring fra Private Banking
+          </div>
+        </div>
+        <div class="quick-utility">
+          <a href="/docs/wtc-cfo-formue-eftersyn-7x9k.pdf" class="util-btn js-pdf-download" data-cta-id="cfo_eftersyn_top_pdf" download="CFO-ens-Formue-Eftersyn.pdf">
+  &#128196; Hent som PDF (6 sider)
+          </a>
+          <button type="button" class="util-btn js-native-or-copy-share" data-cta-id="cfo_eftersyn_top_share">
+            &#8599; Del notatet
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Indholdsfortegnelse -->
+    <nav class="toc-card" aria-label="Indhold i dette eftersyn">
+      <div class="toc-title">Indhold i dette eftersyn</div>
+      <ol class="toc-list">
+        <li><a href="#sec-1">1. Erfaringen indefra: Manglende nødplan</a></li>
+        <li><a href="#sec-2">2. Depotets 3 byggeklodser</a></li>
+        <li><a href="#sec-3">3. Mandat-fælden i et aktiekrak</a></li>
+        <li><a href="#sec-4">4. 3,5 %-stavnsbåndet &amp; tabs-matematik</a></li>
+        <li><a href="#sec-5">5. Konjunkturcyklus &amp; Markedsvejr (2007–2026)</a></li>
+        <li><a href="#sec-6">6. 5-minutters tjekliste til dit depot</a></li>
+      </ol>
+    </nav>
+
+    <!-- Selve Fagnotatet (100 % åbent) -->
+    <article class="memo-body">
+
+      <!-- SEKTION 1 -->
+      <section id="sec-1" class="memo-section">
+        <div class="sec-kicker">1. Anledningen</div>
+        <h2>Da jeg opdagede, at ”professionel pleje” ikke har en bremsepedal</h2>
+        <p>
+          Da vi i år 2000 solgte den danske teknologivirksomhed Giga A/S til amerikanske Intel for knap 10 mia. kr., stod både jeg som selskabets CFO og en række nøglemedarbejdere pludselig på den anden side af bordet: Formuen skulle ikke længere skabes i driften — den skulle bevares og forrentes fornuftigt.
+        </p>
+        <p>
+          Som de fleste andre i den situation overlod man trygt opgaven til bankernes Private Banking-afdelinger. Antagelsen var enkel og menneskelig: Når man betaler professionelle formueforvaltere hvert eneste år for at passe på pengene, holder de naturligvis øje med faresignalerne og skærmer kapitalen, hvis markedet bryder sammen.
+        </p>
+        <p>
+          Kort efter ramte dot-com-nedturen, hvor de globale aktiemarkeder blev halveret. Senere fulgte finanskrisen i 2008 med fald på over 50 %, og i 2022 oplevede selv forsigtige 60/40-porteføljer, at både aktier og obligationer faldt tocifret på samme tid.
+        </p>
+        <p>
+          Det, der overraskede mig mest — både som kunde og senere med indblik fra indersiden af Private Banking — var ikke, at markederne faldt. Markeder har altid bevæget sig i konjunkturcykler og vil altid gøre det. Overraskelsen var, at <strong>der ikke fandtes nogen objektiv nødplan</strong>.
+        </p>
+        <blockquote class="callout-quote">
+          Når stormen trak op, var svaret fra branchen hver gang det samme: ”Du skal bare have is i maven og tænke langsigtet.”
+        </blockquote>
+        <p>
+          For en 30-årig med hele arbejdslivet foran sig er det måske et brugbart råd. Men for en 50- eller 65-årig med en opbygget formue i frie midler, pension eller holdingselskab er et dybt krak på -40 % til -50 % ikke bare et midlertidigt udsving på en skærm. Det koster ofte 5 til 8 års opsparing og afkast bare at komme tilbage til udgangspunktet — samtidig med at banken eller investeringsforeningen trækker sine faste gebyrer hvert eneste år på vejen ned og på vejen op.
+        </p>
+        <p>
+          Dette notat er skrevet til dig, der passer dit arbejde eller din virksomhed og ikke ønsker at sidde klistret til finansnyheder i hverdagen — men som gerne vil forstå de faktiske spilleregler omkring dine penge, før den næste nedtur rammer.
+        </p>
+      </section>
+
+      <!-- SEKTION 2 -->
+      <section id="sec-2" class="memo-section">
+        <div class="sec-kicker">2. Investeringstyper på 3 minutter</div>
+        <h2>De 3 byggeklodser på et moderne depot</h2>
+        <p>
+          Finansbranchen bruger tusindvis af produktnavne, risikoprofiler og puljebetegnelser. Skærer man markedsføringen væk, består næsten al formuepleje for private og selskaber af tre grundlæggende byggeklodser:
+        </p>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Byggeklods</th>
+                <th>Hvad er det i praksis?</th>
+                <th>Løbende ÅOP</th>
+                <th>Ind- &amp; udgangstold i fonden</th>
+                <th>Hvem tjener pengene?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Aktive bankforeninger &amp; bankpuljer</strong></td>
+                <td>Danske investeringsforeninger og plejepuljer solgt gennem banken.</td>
+                <td class="num-alert">1,10 % – 1,85 %</td>
+                <td class="num-alert">0,30 % – 1,00 % hver vej (emission/indløsning)</td>
+                <td>Banken (formidlingsprovision) og foreningen — uanset om du tjener eller taber penge.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Likvide indeks-ETF’er (UCITS)</strong></td>
+                <td>Børsnoterede europæiske fonde, der følger verdens største aktieindeks krone for krone.</td>
+                <td class="num-good">0,05 % – 0,22 %</td>
+                <td class="num-good">0,00 % (kun almindelig børskurtage og lavt spænd)</td>
+                <td>Dit eget depot beholder 99,8 % af markedets afkast. Banken får ingen løbende provision.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Akkumulerende pengemarkeds-ETF (Kontant læ)</strong></td>
+                <td>Børsnoteret fond, der forrenter kontanter til centralbankens korte rente uden kursudsving fra aktier.</td>
+                <td class="num-good">0,05 % – 0,10 %</td>
+                <td class="num-good">0,00 %</td>
+                <td>Giver dig markedsrenten direkte på depotet (også i VSO og Holding uden udbyttehævning).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Hvorfor anbefaler banken næsten altid Byggeklods 1?</h3>
+        <p>
+          Svaret handler om forretningsmodel, ikke om ond vilje. På en dansk aktiv investeringsforening modtager banken eller koncernen løbende betaling hvert år, så længe du bliver liggende i produktet. På en stor europæisk UCITS indeks-ETF til 0,07 % i årlige omkostninger — eller en pengemarkeds-ETF til 0,10 % — er der ingen løbende provision at dele med banken.
+        </p>
+        <p>
+          Derfor præsenteres du sjældent for Byggeklods 2 og 3 på et rådgivningsmøde, selvom de handles på præcis samme netbank-depot, under fuld EU-regulering (UCITS), på under ét minut.
+        </p>
+      </section>
+
+      <!-- SEKTION 3 -->
+      <section id="sec-3" class="memo-section">
+        <div class="sec-kicker">3. Mandat-fælden</div>
+        <h2>Hvorfor din forvalter ikke må træde på bremsen</h2>
+        <p>
+          Den dyreste misforståelse blandt danske formueejere lyder sådan her:
+        </p>
+        <blockquote class="callout-quote">
+          ”Jeg betaler over 1,4 % om året for en aktivt forvaltet fond eller plejeaftale, så forvalteren skruer naturligvis ned for aktierne, hvis en alvorlig krise rammer.”
+        </blockquote>
+        <p>
+          I langt de fleste tilfælde <strong>må</strong> forvalteren slet ikke gøre det. Det skyldes forvaltningsmandatet (fondens vedtægter og prospekt).
+        </p>
+        <p>
+          Når du køber en aktiebaseret investeringsforening eller vælger en pensionspulje med ”middel/høj risiko”, har fonden et juridisk mandat til at være fuldt investeret i aktier — typisk mellem 85 % og 100 % på alle tidspunkter.
+        </p>
+        <p>
+          Forvalterens opgave er ikke at undgå tab i et krak. Forvalterens opgave er at forsøge at tabe en lille smule mindre end sit sammenligningsindeks. Falder markedet -42 %, og fonden ”kun” falder -39 %, kaldes det i årsrapporten en succesfuld aktiv forvaltning — men en tredjedel af din formue er stadig væk.
+        </p>
+        <p>
+          Selv hvis chefstrategen i banken kan se, at kreditmarkederne fryser til og aktietrenden er brudt, er aktiefonden juridisk bundet til at blive siddende i aktier hele vejen ned.
+        </p>
+
+        <h3>Hvorfor banken heller ikke ringer og siger ”Gå i kontant læ”</h3>
+        <p>
+          Tænk over incitamentet i et almindeligt pengeinstitut: Hvis en bank beder sine kunder sælge koncernens egne investeringsforeninger (til ~1,5 % i ÅOP) for at stå kontant på en konto eller i en billig pengemarkedsfond gennem et 12 måneders stormvejr, skærer banken sin egen gebyrindtægt væk med et fingerknips.
+        </p>
+        <p>
+          Konsekvensen er det, jeg kalder <strong>Mandat-fælden</strong>: Du bærer 100 % af nedsiderisikoen på din egen formue, i et produkt hvor ingen har mandat eller økonomisk interesse i at træde på bremsen, når vejret skifter.
+        </p>
+      </section>
+
+      <!-- SEKTION 4 -->
+      <section id="sec-4" class="memo-section">
+        <div class="sec-kicker">4. Omkostninger &amp; Tabs-matematik</div>
+        <h2>To regnestykker der afgør din formue</h2>
+        <p>
+          Når man kombinerer dyre produkter med store kursfald, rammes opsparingen fra to sider på én gang. Som CFO kigger man altid på friktionen og asymmetrien i tallene.
+        </p>
+
+        <h3>Regnestykke 1: ”3,5 %-Stavnsbåndet” ved 1,0 mio. kr.</h3>
+        <p>
+          Mange tror, at en dansk investeringsforening ”kun” koster den oplyste ÅOP på f.eks. 1,45 %. Men i danske investeringsforeninger betaler du derudover emissions- og indløsningstillæg (fondens egen ind- og udgangstold), hver gang du køber eller sælger beviser.
+        </p>
+        <p>
+          Hvis du har 1.000.000 kr. i aktive bankforeninger og blot én gang i løbet af et uroligt år træder ud i kontant læ og ind igen, når stormen har lagt sig, ser regningen typisk sådan ud:
+        </p>
+
+        <div class="calc-box">
+          <ul>
+            <li><span>Løbende årlige fonds- og depotgebyrer</span><span>ca. 15.000 kr.</span></li>
+            <li><span>Udgangs- og indgangstold + kursspænd ved skift ud og tilbage</span><span>ca. 15.000 – 20.000 kr.</span></li>
+            <li><span>Samlet friktion på ét år pr. investeret million</span><span class="num-alert">op mod ~35.000 kr. (~3,5 %)</span></li>
+          </ul>
+        </div>
+
+        <p>
+          Det høje gebyr virker som et økonomisk stavnsbånd: Det straffer dig så hårdt for at tilpasse risikoen, at du tvinges til at blive siddende passivt i stormvejr. I en likvid UCITS kerne-ETF er fondens ind- og udgangstold <strong>0 kr.</strong>, og den årlige omkostning på 1,0 mio. kr. ligger typisk på <strong>700 – 2.000 kr.</strong>
+        </p>
+
+        <h3>Regnestykke 2: Asymmetrisk tabs-matematik</h3>
+        <p>
+          Procenter opfører sig ikke ens på vej ned og på vej op, fordi du efter et fald skal genvinde det tabte fra en mindre formue:
+        </p>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Kursfald på dit depot</th>
+                <th>Påkrævet afkast bagefter bare for at gå i nul</th>
+                <th>Typisk tid til genopretning (ved 8 %/år)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>-10 % (almindelig korrektion)</td>
+                <td>+11,1 %</td>
+                <td>~1,4 år</td>
+              </tr>
+              <tr>
+                <td>-20 % (mindre nedtur)</td>
+                <td>+25,0 %</td>
+                <td>~2,9 år</td>
+              </tr>
+              <tr>
+                <td><strong>-33 % (hårdt bjørnemarked)</strong></td>
+                <td class="num-alert">+50,0 %</td>
+                <td>~5,3 år</td>
+              </tr>
+              <tr>
+                <td><strong>-50 % (2000–2002 / 2008-krak)</strong></td>
+                <td class="num-alert">+100,0 %</td>
+                <td>~9,0 år</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Hele hemmeligheden bag langsigtet formuebevaring ligger i denne tabel: Du behøver ikke ramme toppen på dagen eller gætte morgendagens nyheder. Hvis du blot har en fast, objektiv disciplin, der klipper de dybe -40 % og -50 % nedture over, før de ødelægger hovedstolen, arbejder renters rente for dig i stedet for at bruge et halvt årti på skadesudbedring.
+        </p>
+      </section>
+
+      <!-- SEKTION 5 -->
+      <section id="sec-5" class="memo-section">
+        <div class="sec-kicker">5. Konjunkturcyklus &amp; Markedsvejr</div>
+        <h2>Motor på opturen — bremse i orkanen (2007–2026)</h2>
+        <p>
+          Økonomien bevæger sig i flerårige cykler mellem sunde vækstperioder og sjældne, men voldsomme opbremsninger. Den klassiske bankopskrift på at dæmpe udsving har i årtier været 60/40-porteføljen (60 % aktier og 40 % obligationer). Men under inflations- og rentechokket i 2022 brød den model sammen, fordi obligationer faldt lige så hårdt som aktier, mens de på de stille optursår slæbte afkastet ned.
+        </p>
+        <p>
+          I stedet for at gætte på nyheder eller binde 40 % af formuen permanent i dødvægt, kan man aflæse markedets faktiske sundhedstilstand én gang om ugen — hver fredag efter børsluk — ud fra tre objektive målinger:
+        </p>
+
+        <ol class="pillar-list">
+          <li><strong>1. Virksomhedsgæld (Kreditmarkedets puls):</strong> Begynder professionelle obligationsinvestorer at kræve højere risikopræmie for at låne penge til erhvervslivet? Kreditmarkedet slår næsten altid revner før aktiemarkedet.</li>
+          <li><strong>2. Markedsbredde:</strong> Bæres opturen af et bredt flertal af sektorer, eller holdes indekset kun kunstigt oppe af få store selskaber, mens resten af markedet allerede falder?</li>
+          <li><strong>3. Institutionel krak-forsikring:</strong> Hvad betaler de største fonde for øjeblikkelig forsikring mod kursfald sammenlignet med normaltilstanden?</li>
+        </ol>
+
+        <p>
+          Når disse tre sundhedstjek kombineres med en ugentlig sikkerhedsgrænse på hvert enkelt papir (en envejs-bundlinje, der følger kursen opad i gode tider, men aldrig flyttes nedad), opstår en rolig og fuldstændig regelbaseret arbejdsdeling:
+        </p>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Strategi (Dokumenteret 19-års forløb, 2007–2026)</th>
+                <th>Samlet afkast</th>
+                <th>Dybeste fald fra toppen (Max Drawdown)</th>
+                <th>Oplevelse for formueejeren</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>100 % Globale Aktier (Køb &amp; Hold uden bremse)</strong></td>
+                <td>Højt i slutpunktet</td>
+                <td class="num-alert">-57,4 %</td>
+                <td>Halvering af formuen under finanskrisen; årelang genopretning.</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>Regelbaseret Ugentligt Trend- &amp; Makrokompas</strong></td>
+                <td class="num-good">+258,0 %</td>
+                <td class="num-good">-23,7 %</td>
+                <td>Fuld deltagelse i de lange opture — automatisk skift til kontant læ under de store sammenbrud.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Pointen er ro i maven: Ved kun at måle på ugentlige fredagslukninger filtreres 95 % af hverdagens politiske støj og avisoverskrifter fra. I langt de fleste uger lyder konklusionen blot: <em>Alt er intakt — du behøver intet foretage dig.</em>
+        </p>
+      </section>
+
+      <!-- SEKTION 6 -->
+      <section id="sec-6" class="memo-section">
+        <div class="sec-kicker">6. 5-minutters tjekliste til dit eget depot</div>
+        <h2>Lav dit eget eftersyn i dag</h2>
+        <p>
+          Find din seneste årsopgørelse fra banken, pensionsselskabet eller dit selskabsdepot frem, og gennemgå disse tre kontrolspørgsmål:
+        </p>
+
+        <ul class="checklist">
+          <li>
+            <label class="checklist-item">
+              <input type="checkbox">
+              <div>
+                <h4>1. Hvad betaler jeg i samlet friktion pr. million?</h4>
+                <p>Læg fondenes egne omkostninger (ÅOP), bankens depot-/plejegebyr og eventuelle ind-/udgangstillæg sammen. Betaler du mere end <strong>0,25 % – 0,35 % om året i alt</strong> (2.500–3.500 kr. pr. mio. kr.), betaler du med høj sandsynlighed for dyre mellemled.</p>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="checklist-item">
+              <input type="checkbox">
+              <div>
+                <h4>2. Hvem har mandat til at træde på bremsen — og hvornår?</h4>
+                <p>Spørg dig selv (eller din rådgiver): Ved præcis hvilken kurs eller hvilket markedssignal skifter min portefølje fra aktier til kontant læ? Hvis svaret er ”det vurderer vi løbende” eller ”du skal bare holde fast”, har du ingen bremsepedal.</p>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="checklist-item">
+              <input type="checkbox">
+              <div>
+                <h4>3. Ligger mine fonde i det rigtige skattespor?</h4>
+                <p><strong>Aktiesparekonto &amp; Frie midler (aktieindkomst):</strong> Er dine ETF’er stadig på Skats Positivliste? (Alene i 2026 faldt 777 fonde ud af listen).</p>
+                <p><strong>VSO &amp; Holding ApS:</strong> Er dine fonde 100 % akkumulerende, så du undgår tvungne udbyttehævninger i VSO — og giver din kontante likviditet markedsrente uden at binde pengene?</p>
+              </div>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+    </article>
+
+    <!-- 3 FRIKTIONSFRIE HANDLINGER -->
+    <section id="action-hub" class="action-hub">
+      <span class="hub-eyebrow">Næste skridt på dit eget depot</span>
+      <h2>Vil du teste tallene på dine egne fonde og aktier?</h2>
+      <p class="hub-intro">
+        Jeg byggede Wealth Trend Compass som det beslutningsværktøj, jeg selv manglede som CFO og privat investor: Et roligt, ugentligt cockpit, hvor dine penge bliver stående trygt på dit eget depot i din egen bank eller børsmægler, mens du hver fredag kl. 23:00 får en objektiv status på markedsvejret og den eksakte ugentlige sikkerhedsgrænse på dine egne papirer.
+      </p>
+
+      <div class="cfo-price-pill">
+        <strong>Fast softwarepris frem for formuegebyr:</strong> Efter din gratis prøveperiode koster et årsabonnement <strong>€240/år (~1.800 kr. inkl. moms)</strong> uanset porteføljestørrelse — svarende til <strong>0,18 % ved 1 mio. kr.</strong> og <strong>0,06 % ved 3 mio. kr.</strong> (eller €24/md. uden binding).
+      </div>
+
+      <!-- Handling 1: Primær CTA (30 dages gratis prøve) -->
+      <a href="https://wealth-trend-compass.streamlit.app/?lang=da"
+         class="primary-trial-btn wtc-trial-link"
+         data-cta-id="cfo_eftersyn_bottom_trial">
+        Åbn 30 dages gratis Pro Captain-adgang (uden kreditkort) &rarr;
+      </a>
+      <p class="trial-micro">
+        Inkl. Skats Positivliste 2026-scanner, VSO/Holding-tjek og ugentlig fredagsovervågning af dine egne papirer &bull; Ingen automatisk fornyelse.
+      </p>
+
+      <!-- Handling 2 & 3: Direkte PDF + Friktionsfri Deling -->
+      <div class="secondary-actions-grid">
+        <div class="action-tile">
+          <h3>Gem eller print som PDF</h3>
+          <p>Hent hele det 6-siders fagnotat direkte til arkiv eller gennemgang med din revisor — uden e-mail-lås.</p>
+          <div class="tile-btn-row">
+            <a href="/docs/wtc-cfo-formue-eftersyn-7x9k.pdf" class="btn-outline-light js-pdf-download" data-cta-id="cfo_eftersyn_bottom_pdf" download="CFO-ens-Formue-Eftersyn.pdf">
+             &#128196; Hent PDF direkte
+            </a>
+          </div>
+        </div>
+
+        <div class="action-tile">
+          <h3>Del med en ven, partner eller revisor</h3>
+          <p>Ingen e-mailindtastning på sitet — brug din egen delingsmenu eller kopiér et direkte læselink.</p>
+          <div class="tile-btn-row">
+            <button type="button" class="btn-outline-light js-native-share" data-cta-id="cfo_eftersyn_bottom_native_share" style="display:none;">
+              &#8599; Del via telefon
+            </button>
+            <button type="button" class="btn-outline-light js-copy-link" data-cta-id="cfo_eftersyn_bottom_copy_link">
+              &#128279; Kopiér link
+            </button>
+            <a href="#" class="btn-outline-light js-mailto-share" data-cta-id="cfo_eftersyn_bottom_mailto">
+              &#9993; Send pr. e-mail
+            </a>
+          </div>
+          <span class="share-feedback" id="share-feedback" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>
+        <strong>Juridisk information:</strong> Dette fagnotat og Wealth Trend Compass udgives af HSO Management ApS / VIP Regnskab ApS (CVR: 10098521) som en automatiseret, generel finansiel data- og softwarepublikation (undtaget tilladelseskrav jf. EU-forordning 2017/565, artikel 9 / MiFID II). Indholdet udgør alene generel oplysning samt objektive, regelbaserede modeldata og er ikke individuel investerings-, skatte- eller finansiel rådgivning. Historiske afkast og modelberegninger er ingen garanti for fremtidige resultater.
+      </p>
+      <div class="footer-links">
+        <a href="/">Forside (Wealth Trend Compass)</a>
+        <a href="/insights.html">19-Års Track Record &amp; Makrovejr</a>
+        <a href="/positivlisten-2026.html">Skats Positivliste 2026 Scanner</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- UNIFIED ATTRIBUTION, PDF DIRECT DOWNLOAD, PEER SHARE & MOBILE-SAFE CONVERSION TRACKING -->
+  <script>
+    (function() {
+      // >>> RET DENNE STI HVIS PDF'EN LIGGER I EN UNDERMAPPE (f.eks. "/pdf/CFO-ens-Formue-Eftersyn.pdf") <<<
+      const PDF_URL = "https://wealthtrendcompass.com/docs/wtc-cfo-formue-eftersyn-7x9k.pdf";
+
+      const COCKPIT_URL = "https://wealth-trend-compass.streamlit.app/";
+      const CANONICAL_PAGE = "https://wealthtrendcompass.com/cfo-eftersyn.html";
+      const SHARE_URL = CANONICAL_PAGE + "?utm_source=peer_share&utm_medium=referral&utm_campaign=cfo_eftersyn";
+      const SHARE_TITLE = "CFO’ens Formue-Eftersyn — Wealth Trend Compass";
+      const SHARE_TEXT = "Et kort, uvildigt 6-siders CFO-notat om bankens forvaltningsmandater, skjulte omkostninger og hvordan man beskytter formuen i stormvejr:";
+
+      // 1. Reading Progress Bar
+      const progressBar = document.getElementById("read-progress");
+      window.addEventListener("scroll", function() {
+        if (!progressBar) return;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = pct + "%";
+      }, { passive: true });
+
+      // 2. Unified Attribution (wtc_ref_source + GCLID/MSCLKID Auto-Detect)
+      const pageParams = new URLSearchParams(window.location.search);
+      const autoLpId = pageParams.get("lp") || "cfo_eftersyn_open";
+
+      const gclid = pageParams.get("gclid") || "";
+      const msclkid = pageParams.get("msclkid") || "";
+      const hasGoogleClickId = Boolean(gclid || pageParams.get("gad_source") || pageParams.get("gbraid") || pageParams.get("wbraid"));
+      const hasBingClickId = Boolean(msclkid);
+      const autoAdSource = hasGoogleClickId ? "google_ads" : (hasBingClickId ? "bing_ads" : null);
+
+      const incomingSource = pageParams.get("utm_source") || pageParams.get("ref") || pageParams.get("source") || autoAdSource;
+      const incomingMedium = pageParams.get("utm_medium") || ((hasGoogleClickId || hasBingClickId) ? "cpc" : "");
+      const incomingCampaign = pageParams.get("utm_campaign") || "";
+      const incomingTerm = pageParams.get("utm_term") || pageParams.get("kw") || pageParams.get("keyword") || "";
+
+      if (incomingSource) {
+        const cleanSrc = incomingSource.replace(/[^a-zA-Z0-9_-]/g, "").substring(0, 40);
+        try {
+          sessionStorage.setItem("wtc_ref_source", cleanSrc);
+          sessionStorage.setItem("wtc_ref", cleanSrc);
+        } catch (e) {}
+      }
+
+      let savedRef = null;
+      try {
+        savedRef = sessionStorage.getItem("wtc_ref_source") || sessionStorage.getItem("wtc_ref");
+      } catch (e) {}
+
+      const activeSource = incomingSource
+        ? incomingSource.replace(/[^a-zA-Z0-9_-]/g, "").substring(0, 40)
+        : (savedRef || "cfo_eftersyn_open");
+
+      // 3. Build Trial Links + Mobile-Safe start_trial_click (400ms eventCallback)
+      document.querySelectorAll(".wtc-trial-link").forEach(function(anchor) {
+        const ctaLocation = anchor.getAttribute("data-cta-id") || "cfo_eftersyn_trial";
+        try {
+          const url = new URL(COCKPIT_URL);
+          url.searchParams.set("lang", "da");
+          url.searchParams.set("lp", autoLpId);
+          url.searchParams.set("signup_lp", "cfo_eftersyn_open");
+          url.searchParams.set("utm_source", activeSource);
+          url.searchParams.set("cta", ctaLocation);
+          if (incomingMedium) url.searchParams.set("utm_medium", incomingMedium);
+          if (incomingCampaign) url.searchParams.set("utm_campaign", incomingCampaign);
+          if (incomingTerm) url.searchParams.set("utm_term", incomingTerm);
+          if (gclid) url.searchParams.set("gclid", gclid);
+          if (msclkid) url.searchParams.set("msclkid", msclkid);
+          anchor.href = url.toString();
+        } catch (err) {}
+
+        anchor.addEventListener("click", function(e) {
+          // Tillad Cmd/Ctrl-klik i ny fane uden at blokere browseren
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+            window.dataLayer.push({
+              event: "start_trial_click",
+              lp_id: autoLpId,
+              cta_location: ctaLocation,
+              source_page: "cfo-eftersyn.html",
+              traffic_source: activeSource,
+              utm_campaign: incomingCampaign || "(not set)"
+            });
+            return;
+          }
+
+          e.preventDefault();
+          const dest = anchor.href;
+          let navigated = false;
+          function goNow() {
+            if (!navigated) {
+              navigated = true;
+              window.location.href = dest;
+            }
+          }
+
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: "start_trial_click",
+            lp_id: autoLpId,
+            cta_location: ctaLocation,
+            source_page: "cfo-eftersyn.html",
+            traffic_source: activeSource,
+            utm_campaign: incomingCampaign || "(not set)",
+            eventCallback: goNow,
+            eventTimeout: 400
+          });
+          setTimeout(goNow, 400);
+        });
+      });
+
+      // 4. Direkte PDF Download (uden e-mail-lås) -> whitepaper_pdf_direct_download
+      document.querySelectorAll(".js-pdf-download").forEach(function(link) {
+        link.href = PDF_URL;
+        link.addEventListener("click", function() {
+          const ctaLocation = link.getAttribute("data-cta-id") || "cfo_eftersyn_pdf";
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: "whitepaper_pdf_direct_download",
+            lp_id: autoLpId,
+            whitepaper_id: "cfo_formue_eftersyn",
+            cta_location: ctaLocation,
+            source_page: "cfo-eftersyn.html",
+            traffic_source: activeSource
+          });
+        });
+      });
+
+      // 5. Friktionsfri Deling (navigator.share på mobil, Kopiér link + mailto på desktop) -> whitepaper_shared
+      const feedbackEl = document.getElementById("share-feedback");
+      function showShareFeedback(msg) {
+        if (!feedbackEl) return;
+        feedbackEl.textContent = msg;
+        setTimeout(function() {
+          if (feedbackEl.textContent === msg) feedbackEl.textContent = "";
+        }, 3500);
+      }
+
+      function trackShare(method, ctaLocation) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: "whitepaper_shared",
+          lp_id: autoLpId,
+          whitepaper_id: "cfo_formue_eftersyn",
+          share_method: method,
+          cta_location: ctaLocation || "cfo_eftersyn_share",
+          source_page: "cfo-eftersyn.html",
+          traffic_source: activeSource
+        });
+      }
+
+      function copyShareLink(ctaLocation, btnEl) {
+        const done = function() {
+          trackShare("copy_link", ctaLocation);
+          showShareFeedback("✓ Link kopieret — klar til at sætte ind i mail, SMS eller LinkedIn.");
+          if (btnEl) {
+            const orig = btnEl.textContent;
+            btnEl.textContent = "✓ Link kopieret";
+            setTimeout(function() { btnEl.textContent = orig; }, 2200);
+          }
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(SHARE_URL).then(done).catch(function() {
+            window.prompt("Kopiér linket til notatet:", SHARE_URL);
+            trackShare("copy_link_prompt", ctaLocation);
+          });
+        } else {
+          window.prompt("Kopiér linket til notatet:", SHARE_URL);
+          trackShare("copy_link_prompt", ctaLocation);
+        }
+      }
+
+      // Vis dedikeret mobil-deleknap i bunden hvis browseren understøtter navigator.share
+      const nativeShareBtns = document.querySelectorAll(".js-native-share");
+      if (navigator.share) {
+        nativeShareBtns.forEach(function(btn) {
+          btn.style.display = "inline-flex";
+          btn.addEventListener("click", function() {
+            const ctaLocation = btn.getAttribute("data-cta-id");
+            navigator.share({
+              title: SHARE_TITLE,
+              text: SHARE_TEXT,
+              url: SHARE_URL
+            }).then(function() {
+              trackShare("native_share", ctaLocation);
+              showShareFeedback("✓ Tak fordi du delte notatet.");
+            }).catch(function() {});
+          });
+        });
+      }
+
+      // Topbar/header del-knap: bruger navigator.share på mobil og kopiér link på desktop
+      document.querySelectorAll(".js-native-or-copy-share").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          const ctaLocation = btn.getAttribute("data-cta-id");
+          if (navigator.share) {
+            navigator.share({
+              title: SHARE_TITLE,
+              text: SHARE_TEXT,
+              url: SHARE_URL
+            }).then(function() {
+              trackShare("native_share", ctaLocation);
+            }).catch(function() {});
+          } else {
+            copyShareLink(ctaLocation, btn);
+          }
+        });
+      });
+
+      // Kopiér link-knap i bunden
+      document.querySelectorAll(".js-copy-link").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          copyShareLink(btn.getAttribute("data-cta-id"), btn);
+        });
+      });
+
+      // Mailto-knap med ren forudfyldt anbefaling (ingen form-friktion på sitet)
+      const mailSubject = encodeURIComponent("Læseværdigt fagnotat: CFO’ens Formue-Eftersyn");
+      const mailBody = encodeURIComponent(
+        "Hej,\n\nJeg faldt over dette korte, uvildige 6-siders fagnotat af tidl. CFO Henrik Stæhr-Olsen om bankens forvaltningsmandater, skjulte omkostninger og hvordan man beskytter formuen i stormvejr.\n\nDet kan læses direkte her uden e-mail eller login:\n" +
+        SHARE_URL +
+        "\n\nVenlig hilsen"
+      );
+
+      document.querySelectorAll(".js-mailto-share").forEach(function(link) {
+        link.href = "mailto:?subject=" + mailSubject + "&body=" + mailBody;
+        link.addEventListener("click", function() {
+          trackShare("mailto", link.getAttribute("data-cta-id"));
+        });
+      });
+
+      // 6. Stripe client_reference_id sikkerhedsnet (hvis direkte Stripe-links senere tilføjes)
+      document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function(anchor) {
+        try {
+          const url = new URL(anchor.href);
+          const clientRef = (autoLpId + "_" + activeSource).replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 60);
+          url.searchParams.set("client_reference_id", clientRef);
+          anchor.href = url.toString();
+        } catch (err) {}
+      });
+    })();
+  </script>
+</body>
+</html>
