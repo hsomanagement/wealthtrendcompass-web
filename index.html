@@ -82,7 +82,10 @@
     document.addEventListener('DOMContentLoaded', function() {
         const currentParams = new URLSearchParams(window.location.search);
         const currentPage = window.location.pathname.replace('/', '') || 'index.html';
-        const incomingRef = currentParams.get('utm_source') || currentParams.get('ref') || currentParams.get('source');
+        const hasGoogleClickId = Boolean(currentParams.get('gclid') || currentParams.get('gad_source') || currentParams.get('gbraid') || currentParams.get('wbraid'));
+        const hasBingClickId = Boolean(currentParams.get('msclkid'));
+        const autoAdSource = hasGoogleClickId ? 'google_ads' : (hasBingClickId ? 'bing_ads' : null);
+        const incomingRef = currentParams.get('utm_source') || currentParams.get('ref') || currentParams.get('source') || autoAdSource;
 
         if (incomingRef) {
             const cleanIncoming = incomingRef.replace(/[^a-zA-Z0-9_-]/g, '').substring(0, 40);
@@ -566,6 +569,36 @@
         </div>
     </section>
     <!-- PUBLIC_BRIEF_END -->
+
+    <!-- OPEN DANISH CFO MEMO CALLOUT (No Email Gate — Trust Builder) -->
+    <section id="cfo-eftersyn-callout" class="py-4 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <aside class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#0f241d] border-l-[6px] border-l-[#d97706] shadow-md">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-2.5 max-w-4xl">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+                            &#127465;&#127472; Dansk Fagnotat &bull; Frit tilg&aelig;ngeligt (ingen e-mail)
+                        </span>
+                        <span class="text-xs font-semibold text-slate-500">10 min. l&aelig;setid &bull; 6 sider inkl. direkte PDF</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-[#0f241d] leading-snug">
+                        CFO&rsquo;ens Formue-Eftersyn: Hvad banken sj&aelig;ldent forklarer om mandater, 3,5 %-stavnsb&aring;ndet og beskyttelse i stormvejr
+                    </h2>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Vil du forst&aring; regnestykkerne og logikken bag vores 19-&aring;rs model, f&oslash;r du pr&oslash;ver cockpittet? L&aelig;s hele det uvildige fagnotat af tidl. CFO Henrik St&aelig;hr-Olsen til private formueejere, VSO og holdingselskaber (1&ndash;10+ mio. kr.) &mdash; helt uden login eller e-mail.
+                    </p>
+                </div>
+                <div class="shrink-0">
+                    <a href="https://wealthtrendcompass.com/cfo-eftersyn.html?ref=landing_cfo_memo_box"
+                       data-forward-utm="true"
+                       data-cta-id="landing_cfo_memo_box"
+                       class="w-full lg:w-auto inline-flex items-center justify-center gap-2 bg-[#0f241d] hover:bg-[#18382d] text-white px-6 py-3.5 rounded-xl font-bold text-sm border border-[#d97706] shadow-md transition-all transform hover:-translate-y-0.5 whitespace-nowrap">
+                        <span>L&aelig;s hele notatet frit &rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </aside>
+    </section>
 
     <!-- HISTORICAL BACKTEST TEASER FOR EMAIL TRIAL ACCESS -->
     <section id="backtest-teaser" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
@@ -1183,6 +1216,8 @@
                 <span>&copy; 2026 Wealth Trend Compass. All rights reserved.</span>
                 <div class="flex items-center gap-4 shrink-0">
                     <a href="insights.html" class="hover:text-slate-300 underline">Weekly Regime Archive</a>
+                    <span>|</span>
+                    <a href="https://wealthtrendcompass.com/cfo-eftersyn.html?ref=footer_cfo_memo" data-forward-utm="true" data-cta-id="footer_cfo_memo" class="hover:text-slate-300 underline">CFO&rsquo;ens Formue-Eftersyn (DA)</a>
                     <span>|</span>
                     <button type="button" onclick="openLegalModal('terms')" class="hover:text-slate-300 underline cursor-pointer">Terms of Service</button>
                     <span>|</span>
