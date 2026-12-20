@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="da" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WTC Trend Ignition Screener | Ugentlig Trend-Screening til Aktier, VSO &amp; Holding</title>
+    <meta name="description" content="Regelbaseret ugentlig screener på ~560 likvide S&amp;P 500-aktier, globale akkumulerende UCITS ETF&#x27;er (VSO/Holding/ASK) og OMXC25. Indbygget Soft Lock i stormvejr. 30 dages gratis prøve.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://wealthtrendcompass.com/da/screener.html">
+    <link rel="alternate" hreflang="en" href="https://wealthtrendcompass.com/screener.html">
+    <link rel="alternate" hreflang="da" href="https://wealthtrendcompass.com/da/screener.html">
+    <link rel="alternate" hreflang="x-default" href="https://wealthtrendcompass.com/screener.html">
+    <link rel="icon" type="image/jpeg" href="/WTC_icon_500.jpg">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://wealthtrendcompass.com/da/screener.html">
+    <meta property="og:title" content="WTC Trend Ignition Screener | Ugentlig Trend-Screening til Aktier, VSO &amp; Holding">
+    <meta property="og:description" content="Regelbaseret ugentlig screener på ~560 likvide S&amp;P 500-aktier, globale akkumulerende UCITS ETF&#x27;er (VSO/Holding/ASK) og OMXC25. Indbygget Soft Lock i stormvejr. 30 dages gratis prøve.">
+    <meta property="og:image" content="https://wealthtrendcompass.com/WTC_logo_final.jpg">
+    <meta property="og:site_name" content="Wealth Trend Compass">
+
+    <!-- Google Tag Manager (GTM-T8B94NW4) -->
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-T8B94NW4');
+    </script>
+    <!-- Unified WTC Attribution, UTM Forwarding & eventCallback Tracking -->
+    <script src="/wtc-common.js" defer></script>
+
+    
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #faf8f5;
+            color: #334155;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        h1, h2, h3, .font-heading {
+            font-family: 'Fraunces', Georgia, serif;
+        }
+        /* Prevent iOS Safari auto-zoom on form inputs */
+        input, select, textarea {
+            font-size: 16px !important;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-100 selection:text-[#0f241d]">
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T8B94NW4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+    <header class="sticky top-0 z-40 bg-[#faf8f5]/95 backdrop-blur-md border-b-2 border-[#d97706]/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+            <a href="/da/" class="flex items-center gap-3 group shrink-0">
+                <img src="/WTC_icon_500.jpg" alt="Wealth Trend Compass" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full shadow-sm object-cover" />
+                <div>
+                    <span class="font-heading text-lg sm:text-xl font-bold text-[#0f241d] block leading-tight">WealthTrendCompass</span>
+                    <span class="text-[10px] sm:text-[11px] font-bold text-[#d97706] tracking-wider uppercase hidden sm:block">Ugentligt Markedsvejr &amp; Trend Screener</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+                <a href="/da/" class="text-slate-600 hover:text-[#0f241d] transition-colors">Markedsvejr</a>
+                <a href="/da/screener.html" class="text-[#0f241d] font-bold transition-colors">Trend Screener</a>
+                <a href="/insights.html" class="text-slate-600 hover:text-[#0f241d] transition-colors">Historik</a>
+                <a href="#pricing" class="text-slate-600 hover:text-[#0f241d] transition-colors">Priser</a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="/screener.html" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-[#0f241d] transition-colors" title="Switch language">
+                    🇬🇧 EN
+                </a>
+                <button type="button" onclick="openTrialModal('signin')" class="hidden sm:inline-block text-sm font-semibold text-[#0f241d] hover:text-[#d97706] px-2.5 py-2 cursor-pointer">
+                    Log ind
+                </button>
+                <a href="https://wealth-trend-compass.streamlit.app/?lp=screener_da&lang=da&cta=nav_trial_da" data-cta-id="nav_trial_screener_da" class="inline-flex items-center gap-1.5 bg-[#0f241d] hover:bg-[#17362c] text-white px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm border border-[#d97706] shadow-sm transition-all whitespace-nowrap">
+                    <span>30 dages gratis prøve</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-4xl mx-auto">
+            <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider mb-5 border border-amber-300/70">
+                WTC Pro • Ugentlig Trend Ignition Screener • Kun Fredagsluk
+            </span>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0f241d] leading-tight mb-5">
+                Vid hvad der er sundt at købe, når vejret er grønt — uden at jagte overskrifter.
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl mx-auto mb-7">
+                Hver fredag kl. 23:00 scanner vores regelbaserede motor ~560 likvide aktier og globale UCITS ETF&#x27;er for sunde optrends med institutionelt opkøb — og låser automatisk for nye køb, når markedsvejret slår om i storm.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-3">
+                <a href="https://wealth-trend-compass.streamlit.app/?lp=screener_da&lang=da&cta=screener_hero_da" data-cta-id="screener_hero_da" class="w-full sm:w-auto inline-flex items-center justify-center bg-[#d97706] hover:bg-[#b45309] text-white px-7 py-4 rounded-2xl font-bold text-base shadow-lg transition-all">
+                    Prøv Trend Screeneren gratis i 30 dage →
+                </a>
+                <a href="#reference-cases" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-4 rounded-2xl border-2 border-[#0f241d] bg-white hover:bg-slate-50 text-[#0f241d] font-bold text-sm">
+                    Se 2022–2026 reference-cases ↓
+                </a>
+            </div>
+            <p class="text-xs text-slate-500 font-medium">Inkluderet i 30 dages gratis WTC Pro-prøve • Intet kreditkort • ~5 minutter hver fredag</p>
+        </div>
+    </section>
+
+    <!-- UNIVERSE (~560 INSTRUMENTS) -->
+    <section class="py-12 bg-[#f1f5f4] border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-bold text-[#d97706] uppercase tracking-wider block mb-2">Skarpt, Likvidt Univers (~560 Papirer)</span>
+                <h2 class="text-3xl font-bold text-[#0f241d] mb-3">Mindre støj. Kun likvide markeder, du nemt handler i eget depot.</h2>
+                <p class="text-sm sm:text-base text-slate-600">Vi har bevidst valgt støjende small-caps og brede europæiske enkeltaktier fra. Alt kan filtreres på ren valuta (EUR, USD, DKK) og dansk depottype (VSO, Holding, ASK).</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200 mb-3">USD • ~500 AKTIER</span>
+            <h3 class="font-heading text-xl font-bold text-[#0f241d] mb-2">Fuld S&amp;P 500</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Bred amerikansk sektorrotation på tværs af alle 11 sektorer. Matcher 1:1 med WTC&#x27;s amerikanske makrovejr og sektorbredde.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200 mb-3">EUR • ~30–35 ETF&#x27;er</span>
+            <h3 class="font-heading text-xl font-bold text-[#0f241d] mb-2">Globale Akkumulerende UCITS ETF&#x27;er</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Dækker USA, Verden, Europa, Japan/Asien og sektorer — alt handlet i EUR uden udbytteudlodning. Skræddersyet til VSO, Holding ApS og ASK.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200 mb-3">DKK • 25 AKTIER</span>
+            <h3 class="font-heading text-xl font-bold text-[#0f241d] mb-2">OMXC25 (Danmark)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Hele det danske C25-indeks til dig, der ønsker eksponering mod hjemmemarkedet i danske kroner uden vekselgebyr.</p>
+        </div></div>
+        </div>
+    </section>
+
+    <!-- REFERENCE CASES (2022-2026) -->
+    <section id="reference-cases" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+            <span class="text-xs font-bold text-[#d97706] uppercase tracking-wider block mb-2">Rullende Reference-Cases (2022–2026)</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-[#0f241d] mb-3">To dokumenterede spor — uden afhængighed af MAG7</h2>
+            <p class="text-sm sm:text-base text-slate-600">Simuleret ugentligt med eksekvering mandag Open, 0,10 % handelsfriktion pr. handel, 0 % rente på kontant, Hybrid makro-forsvar og maks. 2 positioner pr. sektor (jan. 2022 – dec. 2026).</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-7 mb-10">
+            
+        <div class="bg-white rounded-3xl p-7 sm:p-8 border-2 border-[#0f241d] shadow-md flex flex-col justify-between">
+            <div>
+                <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#0f241d] text-amber-300 mb-4">CASE A • VSO, HOLDING &amp; ROLIG KAPITALBEVARING</span>
+                <h3 class="font-heading text-2xl font-bold text-[#0f241d] mb-2.5">Globale Akkumulerende UCITS ETF&#x27;er (EUR • 5 pladser • Hybrid)</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-5">Bygget til VSO, Holding ApS og rolige depoter i EUR. Roterer automatisk mellem USA, Verden, Europa, Asien og sektorer med kun ~9 handler om året og nul udbytte-rod.</p>
+                
+                <div class="bg-[#faf8f5] rounded-2xl p-2.5 border border-slate-200 mb-5">
+                    <img src="/wtc_screener_eur_etf_da.png" alt="Globale Akkumulerende UCITS ETF&#x27;er (EUR • 5 pladser • Hybrid)" class="w-full h-auto rounded-xl object-contain" loading="lazy" />
+                </div>
+                <div class="grid grid-cols-2 gap-3 mb-5">
+            <div class="bg-[#faf8f5] p-3.5 rounded-2xl border border-slate-200">
+                <span class="text-[10px] font-bold uppercase text-slate-500 block">Samlet afkast (2022–2026)</span>
+                <div class="text-xl font-bold text-[#0f241d] mt-1">+51,4 %</div>
+                <div class="text-[11px] font-semibold text-emerald-800 mt-0.5">+8,7 % pr. år (CAGR)</div>
+            </div>
+            <div class="bg-[#faf8f5] p-3.5 rounded-2xl border border-slate-200">
+                <span class="text-[10px] font-bold uppercase text-slate-500 block">Max Drawdown</span>
+                <div class="text-xl font-bold text-[#0f241d] mt-1">-10,0 %</div>
+                <div class="text-[11px] font-semibold text-emerald-800 mt-0.5">mod SPY -22,5 %</div>
+            </div>
+            <div class="bg-[#faf8f5] p-3.5 rounded-2xl border border-slate-200">
+                <span class="text-[10px] font-bold uppercase text-slate-500 block">Calmar Ratio</span>
+                <div class="text-xl font-bold text-[#0f241d] mt-1">0,87</div>
+                <div class="text-[11px] font-semibold text-emerald-800 mt-0.5">mod SPY 0,49</div>
+            </div>
+            <div class="bg-[#faf8f5] p-3.5 rounded-2xl border border-slate-200">
+                <span class="text-[10px] font-bold uppercase text-slate-500 block">Snit Investeringsgrad</span>
+                <div class="text-xl font-bold text-[#0f241d] mt-1">39 %</div>
+                <div class="text-[11px] font-semibold text-emerald-800 mt-0.5">61 % i kontant (0 % rente)</div>
+            </div></div>
+            </div>
+            <p class="text-xs text-slate-500 pt-3 border-t border-slate-100 leading-relaxed">Gennemsnitlig investeringsgrad: 39,1 % (60,9 % i ren kontant ved 0 % rente). Halverer den maksimale nedtur ifht. SPY (-10,0 % mod -22,5 %).</p>
+        </div>
+            
+        <div class="bg-white rounded-3xl p-7 sm:p-8 border-2 border-[#d97706] shadow-md flex flex-col justify-between">
+            <div>
+                <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#0f241d] text-amber-300 mb-4">CASE B • BRED AKTIE-ROTATION (0 MAG7 I TOP 10)</span>
+                <h3 class="font-heading text-2xl font-bold text-[#0f241d] mb-2.5">Fuld S&amp;P 500 (USD • 5 pladser • Hybrid)</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-5">Modbeviser at strategien bare rider på et heldigt tech-bet. Afkastet kom fra 107 unikke selskaber på tværs af Energi, Industri, Tech, Sundhed og Kommunikation — uden én eneste MAG7-aktie i top 10.</p>
+                
+                <div class="bg-[#faf8f5] rounded-2xl p-2.5 border border-slate-200 mb-5">
+                    <img src="/wtc_screener_usd_sp500_da.png" alt="Fuld S&amp;P 500 (USD • 5 pladser • Hybrid)" class="w-full h-auto rounded-xl object-contain" loading="lazy" />
+                </div>
+                <div class="grid grid-cols-2 gap-3 mb-5">
+            <div class="bg-[#faf8f5] p-3.5 rounded-2xl border border-slate-200">
+                <span class="text-[10px] font-bold uppercase text-slate-500 block">Samlet afkast (2022–2026)</span>
+                <div class="text-xl font-bold text-[#0f241d] mt-1">+205,5 %</div>
+                <div class="text-[11px] font-semibold text-emerald-800 mt-0.5">+25,3 % pr. år (CAGR)</div>
+            </div>
+            <div class="bg-[#faf8f5] p-3.5 rounded-2xl border border-slate-200">
+                <span class="text-[10px] font-bold uppercase text-slate-500 block">Max Drawdown</span>
+                <div class="text-xl font-bold text-[#0f241d] mt-1">-19,0 %</div>
+                <div class="text-[11px] font-semibold text-emerald-800 mt-0.5">mod SPY -22,5 %</div>
+            </div>
+            <div class="bg-[#faf8f5] p-3.5 rounded-2xl border border-slate-200">
+                <span class="text-[10px] font-bold uppercase text-slate-500 block">Calmar Ratio</span>
+                <div class="text-xl font-bold text-[#0f241d] mt-1">1,33</div>
+                <div class="text-[11px] font-semibold text-emerald-800 mt-0.5">mod SPY 0,49</div>
+            </div>
+            <div class="bg-[#faf8f5] p-3.5 rounded-2xl border border-slate-200">
+                <span class="text-[10px] font-bold uppercase text-slate-500 block">Gevinst/Tab &amp; Profit Factor</span>
+                <div class="text-xl font-bold text-[#0f241d] mt-1">2,20x</div>
+                <div class="text-[11px] font-semibold text-emerald-800 mt-0.5">54 % win-rate • PF 2,58</div>
+            </div></div>
+            </div>
+            <p class="text-xs text-slate-500 pt-3 border-t border-slate-100 leading-relaxed">Bredere 10-pladsers S&amp;P 500-reference: +87,9 % (+13,6 % CAGR), Max DD -15,5 %, Calmar 0,88 mod SPY Buy &amp; Hold +66,8 % (+10,9 % CAGR, -22,5 % DD). Bemærk: Dagens S&amp;P 500-liste indeholder naturlig index-addition bias.</p>
+        </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+            <h3 class="font-heading text-xl font-bold text-[#0f241d] mb-4">Samlet reference-oversigt (jan. 2022 – dec. 2026 • 0,10 % friktion • 0 % kontantrente)</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="border-b-2 border-slate-200 text-[#0f241d]"><th class="py-3 px-3 font-bold">Model-spor</th><th class="py-3 px-3 font-bold">Univers</th><th class="py-3 px-3 font-bold">Total afkast</th><th class="py-3 px-3 font-bold">CAGR</th><th class="py-3 px-3 font-bold">Max Drawdown</th><th class="py-3 px-3 font-bold">Calmar</th><th class="py-3 px-3 font-bold">Win-rate</th></tr>
+                    </thead>
+                    <tbody><tr class="border-b border-slate-100 bg-emerald-50/50 font-semibold"><td class="py-3 px-3">WTC EUR UCITS ETF (5 pladser • Hybrid)</td><td class="py-3 px-3">30 ETF&#x27;er</td><td class="py-3 px-3">+51,4 %</td><td class="py-3 px-3">+8,7 %</td><td class="py-3 px-3">-10,0 %</td><td class="py-3 px-3">0,87</td><td class="py-3 px-3">39 % inv.</td></tr><tr class="border-b border-slate-100 bg-emerald-50/50 font-semibold"><td class="py-3 px-3">WTC USD S&amp;P 500 (5 pladser • Hybrid)</td><td class="py-3 px-3">503 aktier</td><td class="py-3 px-3">+205,5 %</td><td class="py-3 px-3">+25,3 %</td><td class="py-3 px-3">-19,0 %</td><td class="py-3 px-3">1,33</td><td class="py-3 px-3">54 %</td></tr><tr class="border-b border-slate-100 "><td class="py-3 px-3">WTC USD S&amp;P 500 (10 pladser • Hybrid)</td><td class="py-3 px-3">503 aktier</td><td class="py-3 px-3">+87,9 %</td><td class="py-3 px-3">+13,6 %</td><td class="py-3 px-3">-15,5 %</td><td class="py-3 px-3">0,88</td><td class="py-3 px-3">50 %</td></tr><tr class="border-b border-slate-100 "><td class="py-3 px-3">SPY Buy &amp; Hold (udbyttejusteret)</td><td class="py-3 px-3">Benchmark</td><td class="py-3 px-3">+66,8 %</td><td class="py-3 px-3">+10,9 %</td><td class="py-3 px-3">-22,5 %</td><td class="py-3 px-3">0,49</td><td class="py-3 px-3">—</td></tr></tbody>
+                </table>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-4 leading-relaxed">Forbehold for historisk simulering: Tallene viser regelbaseret simulering på historiske markedsdata (2022–2026) inkl. 0,10 % handelsfriktion og 0 % kontantrente. Historiske eller simulerede afkast er ingen garanti for fremtidige resultater.</p>
+        </div>
+    </section>
+
+    <!-- WHAT WE EXCLUDE -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+            <span class="text-xs font-bold text-[#d97706] uppercase tracking-wider block mb-2">Hvad vores screener bevidst vælger FRA</span>
+            <h2 class="text-3xl font-bold text-[#0f241d]">Indbyggede sikkerhedsnet, der holder dig ude af støjen</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
+            <h3 class="font-heading text-xl font-bold text-[#0f241d] mb-2.5">1. Automatisk Soft Lock i stormvejr</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Hvor almindelige screenere spytter &#x27;købskandidater&#x27; ud selv under et krak, låser WTC automatisk ned for nye setups, når markedsvejret falder til Storm (&lt;= 1/3) eller sektorbredden knækker.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
+            <h3 class="font-heading text-xl font-bold text-[#0f241d] mb-2.5">2. Ingen jagt på overstrakte aktier</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Papirer der allerede er løbet for langt over deres 20-ugers kernetrend (+1,8 ATR loft), eller ligger for tæt på sikkerhedsgrænsen (&lt; 4 % buffer), sorteres automatisk fra.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm">
+            <h3 class="font-heading text-xl font-bold text-[#0f241d] mb-2.5">3. Ingen daglig skærmtid</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Alle beregninger kører udelukkende på fredagens lukkekurser. Hver kandidat leveres med sin præcise ugentlige sikkerhedsgrænse, klar til ét-kliks overførsel til din Portefølje-Vagt.</p>
+        </div></div>
+    </section>
+
+    
+    <section id="pricing" class="py-16 bg-[#f1f5f4] border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-bold text-[#d97706] uppercase tracking-wider block mb-2">Gennemsigtige priser • Start med 30 dages gratis WTC Pro</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-[#0f241d] mb-4">Vælg den pakke, der passer til din portefølje</h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">Alle starter med 30 dages fuld adgang til WTC Pro (intet kreditkort, ingen automatisk binding). Efter 30 dage vælger du selv niveau — fast lav softwarepris uden formueafhængig provision.</p>
+
+                <div class="inline-flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
+                    <button type="button" id="wtcBillAnnual" onclick="setWtcBilling('annual')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#0f241d] text-white cursor-pointer">
+                        Årsabonnement <span class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full text-[10px] ml-1">2 mdr. gratis</span>
+                    </button>
+                    <button type="button" id="wtcBillMonthly" onclick="setWtcBilling('monthly')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 hover:text-[#0f241d] cursor-pointer">
+                        Månedsabonnement
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 mb-8 items-stretch">
+                
+        <div class="rounded-3xl p-7 flex flex-col justify-between border border-slate-200 shadow-sm bg-white">
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <h3 class="font-heading text-2xl font-bold text-[#0f241d]">WTC Core</h3>
+                    <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700">Forsvar</span>
+                </div>
+                <p class="text-xs text-slate-600 mb-5 min-h-[34px]">Beskyt de fonde, ETF&#x27;er, aktier og pensioner, du allerede ejer.</p>
+
+                <div class="mb-5 pb-5 border-b border-slate-100">
+                    <div class="flex items-baseline gap-1.5">
+                        <span class="text-3xl sm:text-4xl font-bold text-[#0f241d] wtc-tier-price"
+                              data-annual="€20"
+                              data-monthly="€24"
+                              data-annual-only="false">€20</span>
+                        <span class="text-xs text-slate-500 wtc-tier-unit"
+                              data-annual="/ md."
+                              data-monthly="/ md."
+                              data-annual-only="false">/ md.</span>
+                    </div>
+                    <div class="text-xs font-semibold text-amber-800 mt-1.5 wtc-tier-sub"
+                         data-annual="€240 / år (~1.790 kr. • Spar €48 / 2 mdr. gratis)"
+                         data-monthly="Betales månedligt. Ingen binding. Inkl. moms.">€240 / år (~1.790 kr. • Spar €48 / 2 mdr. gratis)</div>
+                </div>
+
+                <ul class="space-y-3 text-xs sm:text-sm text-slate-700 mb-7">
+                    <li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Live Fredags Markedsvejr (3 makro-sikkerhedstjek)</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Globalt Sektor- &amp; Regions-Kompas (US &amp; EU UCITS)</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Dansk Skatte-Kompas (VSO, Holding &amp; SKAT Positivliste 2021–2026)</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Ubegrænset Aktie- &amp; ETF-Tjek (X-Ray) + Sikkerhedsgrænse</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Min Portefølje-Vagt &amp; automatisk fredagsmail kl. 23:00</span></li>
+                </ul>
+            </div>
+
+            <div class="space-y-2.5">
+                <a href="https://buy.stripe.com/6oU14f8pFfg4gnS7cUaVa01"
+                   data-cta-id="pricing_core_screener_da"
+                   data-plan-tag="core_annual"
+                   data-annual-href="https://buy.stripe.com/6oU14f8pFfg4gnS7cUaVa01"
+                   data-monthly-href="https://buy.stripe.com/00w7sD49p9VK9Zu9l2aVa02"
+                   data-annual-label="Vælg Core — €240 / år"
+                   data-monthly-label="Vælg Core — €24 / md."
+                   data-stripe-annual="true"
+                   data-stripe-monthly="true"
+                   class="wtc-tier-cta block text-center w-full py-3.5 px-4 rounded-xl font-bold text-sm shadow-sm transition-all bg-[#0f241d] hover:bg-[#17362c] text-white border border-[#d97706]/60">
+                    Vælg Core — €240 / år
+                </a>
+            </div>
+        </div>
+        <div class="rounded-3xl p-7 flex flex-col justify-between border-2 border-[#d97706] shadow-xl bg-white relative">
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <h3 class="font-heading text-2xl font-bold text-[#0f241d]">WTC Pro</h3>
+                    <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#0f241d] text-amber-300">Mest valgte</span>
+                </div>
+                <p class="text-xs text-slate-600 mb-5 min-h-[34px]">Det komplette system: Forsvar + ugentlig trend-screening.</p>
+
+                <div class="mb-5 pb-5 border-b border-slate-100">
+                    <div class="flex items-baseline gap-1.5">
+                        <span class="text-3xl sm:text-4xl font-bold text-[#0f241d] wtc-tier-price"
+                              data-annual="€40"
+                              data-monthly="€48"
+                              data-annual-only="false">€40</span>
+                        <span class="text-xs text-slate-500 wtc-tier-unit"
+                              data-annual="/ md."
+                              data-monthly="/ md."
+                              data-annual-only="false">/ md.</span>
+                    </div>
+                    <div class="text-xs font-semibold text-amber-800 mt-1.5 wtc-tier-sub"
+                         data-annual="€480 / år (~3.580 kr. • Spar €96 / 2 mdr. gratis)"
+                         data-monthly="Betales månedligt. Ingen binding. Inkl. moms.">€480 / år (~3.580 kr. • Spar €96 / 2 mdr. gratis)</div>
+                </div>
+
+                <ul class="space-y-3 text-xs sm:text-sm text-slate-700 mb-7">
+                    <li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Alt inkluderet i WTC Core</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Ugentlig Trend Ignition Screener (~560 S&amp;P 500, UCITS ETF&#x27;er &amp; C25)</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Direkte filter på valuta (EUR/USD/DKK) og depottype (VSO, Holding, ASK)</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Indbygget Soft Lock i stormvejr &amp; volumen-rangering (OBV)</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Fredagens stærkeste kandidater klar med 1 klik i cockpittet</span></li>
+                </ul>
+            </div>
+
+            <div class="space-y-2.5">
+                <a href="https://wealth-trend-compass.streamlit.app/?lp=screener_da&lang=da&cta=pricing_pro_trial_da"
+                   data-cta-id="pricing_pro_screener_da"
+                   data-plan-tag="pro_annual"
+                   data-annual-href="https://wealth-trend-compass.streamlit.app/?lp=screener_da&lang=da&cta=pricing_pro_trial_da"
+                   data-monthly-href="https://wealth-trend-compass.streamlit.app/?lp=screener_da&lang=da&cta=pricing_pro_trial_da"
+                   data-annual-label="Start 30 dages gratis Pro-prøve →"
+                   data-monthly-label="Start 30 dages gratis Pro-prøve →"
+                   data-stripe-annual="false"
+                   data-stripe-monthly="false"
+                   class="wtc-tier-cta block text-center w-full py-3.5 px-4 rounded-xl font-bold text-sm shadow-sm transition-all bg-[#d97706] hover:bg-[#b45309] text-white">
+                    Start 30 dages gratis Pro-prøve →
+                </a>
+            </div>
+        </div>
+        <div class="rounded-3xl p-7 flex flex-col justify-between border border-slate-200 shadow-sm bg-white">
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <h3 class="font-heading text-2xl font-bold text-[#0f241d]">WTC Holding / Family</h3>
+                    <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700">Flere brugere &amp; B2B</span>
+                </div>
+                <p class="text-xs text-slate-600 mb-5 min-h-[34px]">Én samlet firmafaktura til ejer, ægtefælle og revisor.</p>
+
+                <div class="mb-5 pb-5 border-b border-slate-100">
+                    <div class="flex items-baseline gap-1.5">
+                        <span class="text-3xl sm:text-4xl font-bold text-[#0f241d] wtc-tier-price"
+                              data-annual="€74"
+                              data-monthly="€890"
+                              data-annual-only="true">€74</span>
+                        <span class="text-xs text-slate-500 wtc-tier-unit"
+                              data-annual="/ md."
+                              data-monthly="/ år"
+                              data-annual-only="true">/ md.</span>
+                    </div>
+                    <div class="text-xs font-semibold text-amber-800 mt-1.5 wtc-tier-sub"
+                         data-annual="€890 / år (~6.640 kr. • Årlig firmafaktura inkl. moms)"
+                         data-monthly="Kun årlig betaling (én samlet faktura). Inkl. moms.">€890 / år (~6.640 kr. • Årlig firmafaktura inkl. moms)</div>
+                </div>
+
+                <ul class="space-y-3 text-xs sm:text-sm text-slate-700 mb-7">
+                    <li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Alt inkluderet i WTC Pro</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Op til 5 separate logins på én faktura (ejer, ægtefælle, revisor)</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Adskilte depoter til privat, pension, VSO og Holding ApS</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>CSV-eksport af ugentlige signaler til eget arkiv og revisor</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Prioriteret opstarts-sparring på mail med stifteren</span></li>
+                </ul>
+            </div>
+
+            <div class="space-y-2.5">
+                <a href="https://wealth-trend-compass.streamlit.app/?lp=screener_da&lang=da&cta=pricing_family_trial_da"
+                   data-cta-id="pricing_family_screener_da"
+                   data-plan-tag="family_annual"
+                   data-annual-href="https://wealth-trend-compass.streamlit.app/?lp=screener_da&lang=da&cta=pricing_family_trial_da"
+                   data-monthly-href="https://wealth-trend-compass.streamlit.app/?lp=screener_da&lang=da&cta=pricing_family_trial_da"
+                   data-annual-label="Start 30 dages gratis Pro-prøve →"
+                   data-monthly-label="Start 30 dages gratis Pro-prøve →"
+                   data-stripe-annual="false"
+                   data-stripe-monthly="false"
+                   class="wtc-tier-cta block text-center w-full py-3.5 px-4 rounded-xl font-bold text-sm shadow-sm transition-all bg-[#0f241d] hover:bg-[#17362c] text-white border border-[#d97706]/60">
+                    Start 30 dages gratis Pro-prøve →
+                </a>
+            </div>
+        </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-4">
+                <label class="flex items-start gap-3 text-xs text-slate-700 bg-white p-4 rounded-2xl border border-slate-200 cursor-pointer shadow-sm">
+                    <input type="checkbox" id="wtcPricingConsent" onchange="syncWtcPricingButtons()" class="mt-0.5 w-4 h-4 accent-[#0f241d] cursor-pointer shrink-0" />
+                    <span>Jeg bekræfter, at Wealth Trend Compass udelukkende leverer <strong>upersonlige markedsdata og software</strong> (ingen investerings- eller skatterådgivning). Jeg samtykker til øjeblikkelig digital adgang og <strong>fraskriver mig 14 dages fortrydelsesret</strong>.</span>
+                </label>
+                <p class="text-center text-xs font-medium text-slate-600">
+                    CFO-regnestykket: Ved 1 mio. kr. svarer WTC Core (€240/år ≈ 1.790 kr.) til 0,18 % og WTC Pro (€480/år ≈ 3.580 kr.) til 0,36 %. Ved 3 mio. kr. blot 0,06 % / 0,12 %.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="bg-[#0f241d] text-slate-300 py-12 border-t-2 border-[#d97706] text-xs leading-relaxed">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/15">
+                <div class="flex items-center gap-3">
+                    <img src="/WTC_icon_500.jpg" alt="Wealth Trend Compass" class="w-10 h-10 rounded-full" />
+                    <div>
+                        <span class="font-heading font-bold text-lg text-white block leading-none">Wealth Trend Compass</span>
+                        <span class="text-[11px] text-amber-300 font-medium">Ugentligt Markedsvejr &amp; Regelbaseret Trend-Software</span>
+                    </div>
+                </div>
+                <div class="text-xs text-slate-300 md:text-right">
+                    <span class="text-slate-400 uppercase font-bold tracking-wider block text-[10px]">Domæneejer &amp; Selskab (wealthtrendcompass.com)</span>
+                    <span class="block text-white font-medium">HSO Management ApS / VIP Regnskab ApS (CVR: 10098521 &bull; EU VAT: DK10098521)</span>
+                    <span class="block text-slate-300">Skovholmsvej 18, 3300 Frederiksvaerk, Denmark &bull; <a href="mailto:support@wealthtrendcompass.com" class="text-amber-300 hover:underline">support@wealthtrendcompass.com</a></span>
+                </div>
+            </div>
+
+            <div class="py-7 space-y-2.5 text-[11px] text-slate-300/90">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-white">Juridisk ansvarsfraskrivelse &amp; Regulatorisk information</h4>
+                <p>1. Undtagelse fra tilladelseskrav (EU-forordning 2017/565, art. 9 / Finanstilsynet): Wealth Trend Compass er en automatiseret finansiel data- og softwarepublikation, der leverer ensartede, upersonlige markedsstatistikker til abonnenter — aldrig individuel investerings- eller skatterådgivning.</p>
+                <p>2. Reference-papirer &amp; Benchmarks: Omtale af indeks, aktier eller UCITS ETF&#x27;er (f.eks. SPY, SXR8.DE, IUSQ.DE, XEON.DE) fungerer udelukkende som upersonlige model-benchmarks uden hensyn til individuelle forhold.</p>
+                <p>3. Historiske simuleringer &amp; Risiko: Historiske backtests og rullende simuleringer repræsenterer ikke faktisk handel. Historiske afkast er ingen garanti for fremtidige resultater.</p>
+            </div>
+
+            <div class="pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
+                <span>© 2026 Wealth Trend Compass. Alle rettigheder forbeholdes.</span>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="/da/screener.html" class="hover:text-slate-200 underline">Trend Screener</a>
+                    <span>|</span>
+                    <a href="/insights.html" class="hover:text-slate-200 underline">Ugentlig Historik</a>
+                    <span>|</span><a href="/cfo-eftersyn.html?ref=footer_cfo_memo" data-forward-utm="true" data-cta-id="footer_cfo_memo" class="hover:text-slate-200 underline">CFO&rsquo;ens Formue-Eftersyn</a>
+                    <span>|</span>
+                    <button type="button" onclick="openLegalModal('terms')" class="hover:text-slate-200 underline cursor-pointer">Handelsbetingelser</button>
+                    <span>|</span>
+                    <button type="button" onclick="openLegalModal('privacy')" class="hover:text-slate-200 underline cursor-pointer">Privatlivspolitik (GDPR)</button>
+                    <span>|</span>
+                    <button type="button" onclick="openLegalModal('risk')" class="hover:text-slate-200 underline cursor-pointer">Fuld Risikovarsel</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TRIAL / SIGN-IN MODAL -->
+    <div id="wtcTrialModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-slate-200">
+            <button type="button" onclick="closeTrialModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
+            <div class="text-center mb-5">
+                <img src="/WTC_icon_500.jpg" alt="Wealth Trend Compass" class="w-14 h-14 rounded-full mx-auto mb-3 shadow-sm" />
+                <h3 id="wtcModalTitle" class="font-heading text-2xl font-bold text-[#0f241d]">Start 30 dages gratis Pro-prøve</h3>
+                <p id="wtcModalSub" class="text-xs text-slate-600 mt-1.5">Intet kreditkort påkrævet. Indtast din e-mail i cockpittet for øjeblikkelig adgang.</p>
+            </div>
+            <div class="bg-[#faf8f5] p-4 rounded-2xl border border-slate-200 text-xs text-slate-700 space-y-1.5 mb-5">
+                <div class="font-bold text-[#0f241d]">✓ 30 dages fuld WTC Pro-adgang (€0 — inkl. Trend Screener)</div>
+                <div>✓ Live fredags-markedsvejr &amp; Min Portefølje-Vagt</div>
+                <div>✓ Automatisk fredagsmail kl. 23:00</div>
+            </div>
+            <button type="button" id="wtcModalSubmitBtn" onclick="submitTrialModal()" class="w-full py-3.5 bg-[#0f241d] hover:bg-[#17362c] text-white font-bold text-sm rounded-xl border border-[#d97706] shadow-md transition-all cursor-pointer">
+                Åbn Cockpit &amp; Start 30 dages gratis prøve →
+            </button>
+            <div id="wtcModalTypoWrap" class="hidden text-center pt-3">
+                <button type="button" onclick="retryFreeXrayTypo()" class="text-[11px] text-slate-500 hover:text-[#0f241d] underline cursor-pointer">
+                    Skrev du forkert ved første opslag? Ret stavning én gang →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LEGAL MODAL -->
+    <div id="wtcLegalModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200">
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+                <h3 id="wtcLegalTitle" class="font-heading text-xl font-bold text-[#0f241d]">Terms</h3>
+                <button type="button" onclick="closeLegalModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
+            </div>
+            <div id="wtcLegalBody" class="p-6 overflow-y-auto text-xs text-slate-700 space-y-3 leading-relaxed"></div>
+            <div class="p-4 border-t border-slate-100 text-right">
+                <button type="button" onclick="closeLegalModal()" class="px-5 py-2 rounded-xl bg-[#0f241d] text-white font-bold text-xs cursor-pointer">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var WTC_BILLING_MODE = 'annual';
+        var WTC_PENDING_XRAY = '';
+        var WTC_MODAL_CFG = {"title": "Start 30 dages gratis Pro-prøve", "sub": "Intet kreditkort påkrævet. Indtast din e-mail i cockpittet for øjeblikkelig adgang.", "b1": "✓ 30 dages fuld WTC Pro-adgang (€0 — inkl. Trend Screener)", "b2": "✓ Live fredags-markedsvejr & Min Portefølje-Vagt", "b3": "✓ Automatisk fredagsmail kl. 23:00", "btn": "Åbn Cockpit & Start 30 dages gratis prøve →", "typo": "Skrev du forkert ved første opslag? Ret stavning én gang →", "xray_gate_title": "Lås ubegrænsede Aktie- & ETF-Tjek op (30 dage gratis)", "xray_gate_sub_prefix": "Du brugte dit 1 gratis gæste-opslag på ", "xray_gate_sub_suffix": ". Start din 30 dages gratis WTC Pro-prøve med din e-mail (intet kreditkort) for at tjekke "};
+
+        function setWtcBilling(mode) {
+            WTC_BILLING_MODE = mode;
+            var btnA = document.getElementById('wtcBillAnnual');
+            var btnM = document.getElementById('wtcBillMonthly');
+            if (btnA && btnM) {
+                btnA.className = (mode === 'annual')
+                    ? 'px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#0f241d] text-white cursor-pointer'
+                    : 'px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 hover:text-[#0f241d] cursor-pointer';
+                btnM.className = (mode === 'monthly')
+                    ? 'px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#0f241d] text-white cursor-pointer'
+                    : 'px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 hover:text-[#0f241d] cursor-pointer';
+            }
+            document.querySelectorAll('.wtc-tier-price').forEach(function (el) {
+                el.textContent = (mode === 'annual') ? el.dataset.annual : el.dataset.monthly;
+            });
+            document.querySelectorAll('.wtc-tier-unit').forEach(function (el) {
+                el.textContent = (mode === 'annual') ? el.dataset.annual : el.dataset.monthly;
+            });
+            document.querySelectorAll('.wtc-tier-sub').forEach(function (el) {
+                el.textContent = (mode === 'annual') ? el.dataset.annual : el.dataset.monthly;
+            });
+            syncWtcPricingButtons();
+        }
+
+        function syncWtcPricingButtons() {
+            var consentEl = document.getElementById('wtcPricingConsent');
+            var consented = consentEl ? consentEl.checked : false;
+            document.querySelectorAll('.wtc-tier-cta').forEach(function (btn) {
+                var isAnnual = (WTC_BILLING_MODE === 'annual');
+                var href = isAnnual ? btn.dataset.annualHref : btn.dataset.monthlyHref;
+                var label = isAnnual ? btn.dataset.annualLabel : btn.dataset.monthlyLabel;
+                var isStripe = (isAnnual ? btn.dataset.stripeAnnual : btn.dataset.stripeMonthly) === 'true';
+
+                btn.href = href;
+                btn.textContent = label;
+                if (isStripe) {
+                    btn.setAttribute('target', '_blank');
+                    btn.setAttribute('rel', 'noopener noreferrer');
+                    btn.style.opacity = consented ? '1' : '0.45';
+                    btn.style.pointerEvents = consented ? 'auto' : 'none';
+                } else {
+                    btn.removeAttribute('target');
+                    btn.style.opacity = '1';
+                    btn.style.pointerEvents = 'auto';
+                }
+            });
+            if (window.WTC && window.WTC.decorateLinks) {
+                window.WTC.decorateLinks();
+            }
+        }
+
+        function openTrialModal(mode) {
+            var typoWrap = document.getElementById('wtcModalTypoWrap');
+            if (mode !== 'xray_gate') {
+                WTC_PENDING_XRAY = '';
+                document.getElementById('wtcModalTitle').textContent = WTC_MODAL_CFG.title;
+                document.getElementById('wtcModalSub').textContent = WTC_MODAL_CFG.sub;
+                if (typoWrap) typoWrap.classList.add('hidden');
+            } else if (typoWrap) {
+                var used = null;
+                try { used = localStorage.getItem('wtc_free_xray_typo_used'); } catch (e) {}
+                typoWrap.classList.toggle('hidden', Boolean(used));
+            }
+            document.getElementById('wtcTrialModal').classList.remove('hidden');
+        }
+
+        function closeTrialModal() {
+            document.getElementById('wtcTrialModal').classList.add('hidden');
+        }
+
+        function submitTrialModal() {
+            var btn = document.getElementById('wtcModalSubmitBtn');
+            if (btn) btn.disabled = true;
+            var extra = { cta: WTC_PENDING_XRAY ? 'hero_free_xray_second_lookup' : 'modal_trial' };
+            if (WTC_PENDING_XRAY) extra.pending_xray = WTC_PENDING_XRAY;
+            var url = window.WTC ? window.WTC.buildCockpitUrl(extra) : 'https://wealth-trend-compass.streamlit.app/';
+            WTC_PENDING_XRAY = '';
+            closeTrialModal();
+            if (window.WTC && window.WTC.pushEventAndNavigate) {
+                window.WTC.pushEventAndNavigate({
+                    event: 'start_trial_click',
+                    cta_location: extra.cta,
+                    traffic_source: window.WTC.getActiveRef()
+                }, url, false);
+            } else {
+                window.location.href = url;
+            }
+        }
+
+        function triggerQuickXray(symbol) {
+            var inp = document.getElementById('freeXrayInput');
+            if (inp) {
+                inp.value = symbol;
+                handleFreeXrayLookup(new Event('submit'));
+            }
+        }
+
+        function handleFreeXrayLookup(e) {
+            if (e && e.preventDefault) e.preventDefault();
+            var inp = document.getElementById('freeXrayInput');
+            if (!inp) return;
+            var rawVal = inp.value.trim().replace(/[^a-zA-Z0-9.\-^& ]/g, '').replace(/\s+/g, ' ').substring(0, 32);
+            if (!rawVal) { inp.focus(); return; }
+            var cleanQuery = rawVal.indexOf(' ') !== -1 ? rawVal : rawVal.toUpperCase();
+            var prevUsed = null;
+            try { prevUsed = localStorage.getItem('wtc_free_xray_ticker'); } catch (err) {}
+            if (prevUsed && prevUsed.toUpperCase() !== cleanQuery.toUpperCase()) {
+                WTC_PENDING_XRAY = cleanQuery;
+                document.getElementById('wtcModalTitle').textContent = WTC_MODAL_CFG.xray_gate_title;
+                document.getElementById('wtcModalSub').textContent =
+                    WTC_MODAL_CFG.xray_gate_sub_prefix + prevUsed + WTC_MODAL_CFG.xray_gate_sub_suffix + cleanQuery + '.';
+                openTrialModal('xray_gate');
+                return;
+            }
+            try { localStorage.setItem('wtc_free_xray_ticker', cleanQuery); } catch (err) {}
+            var targetUrl = window.WTC
+                ? window.WTC.buildCockpitUrl({ free_xray: cleanQuery, cta: 'hero_free_xray' })
+                : 'https://wealth-trend-compass.streamlit.app/?free_xray=' + encodeURIComponent(cleanQuery);
+
+            if (window.WTC && window.WTC.pushEventAndNavigate) {
+                window.WTC.pushEventAndNavigate({
+                    event: 'free_xray_lookup_submit',
+                    xray_ticker: cleanQuery,
+                    traffic_source: window.WTC.getActiveRef()
+                }, targetUrl, false);
+            } else {
+                window.location.href = targetUrl;
+            }
+        }
+
+        function retryFreeXrayTypo() {
+            var corrected = WTC_PENDING_XRAY;
+            try {
+                localStorage.setItem('wtc_free_xray_typo_used', '1');
+                localStorage.removeItem('wtc_free_xray_ticker');
+            } catch (e) {}
+            WTC_PENDING_XRAY = '';
+            closeTrialModal();
+            if (corrected) {
+                var inp = document.getElementById('freeXrayInput');
+                if (inp) inp.value = corrected;
+                handleFreeXrayLookup(new Event('submit'));
+            }
+        }
+
+        function toggleFaq(idx) {
+            var el = document.getElementById('faq-body-' + idx);
+            var ic = document.getElementById('faq-ic-' + idx);
+            if (!el) return;
+            var hidden = el.classList.contains('hidden');
+            el.classList.toggle('hidden', !hidden);
+            if (ic) ic.textContent = hidden ? '−' : '+';
+        }
+
+        var WTC_LEGAL = {
+            terms: { title: 'Handelsbetingelser', body: '<p>Operated by HSO Management ApS / VIP Regnskab ApS (CVR/VAT: DK10098521), Skovholmsvej 18, 3300 Frederiksvaerk, Denmark. Wealth Trend Compass is an automated financial data and software publication exempt under EU Regulation 2017/565, Article 9.</p>' },
+            privacy: { title: 'Privatlivspolitik (GDPR)', body: '<p>Data Controller: HSO Management ApS / VIP Regnskab ApS (CVR: 10098521). We process only email, name, and subscription metadata via Stripe and Resend for account delivery and weekly Friday briefings.</p>' },
+            risk: { title: 'Fuld Risikovarsel', body: '<p>Investing involves substantial risk of loss. Historical backtests and rolling portfolio simulations do not guarantee future performance.</p>' }
+        };
+
+        function openLegalModal(k) {
+            document.getElementById('wtcLegalTitle').textContent = WTC_LEGAL[k].title;
+            document.getElementById('wtcLegalBody').innerHTML = WTC_LEGAL[k].body;
+            document.getElementById('wtcLegalModal').classList.remove('hidden');
+        }
+        function closeLegalModal() {
+            document.getElementById('wtcLegalModal').classList.add('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            setWtcBilling('annual');
+        });
+    </script>
+</body>
+</html>

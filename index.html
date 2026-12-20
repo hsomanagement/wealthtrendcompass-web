@@ -3,73 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wealth Trend Compass | Financial Weather Intelligence &amp; Macro Risk Barometer</title>
-    <meta name="description" content="Weekly macroeconomic risk barometer and sector rotation compass (US &amp; EU UCITS). Measure corporate credit health, broad sector participation, institutional interest, and trailing weekly safety floors in 2 minutes every Friday. Start your 30-day free Pro trial with no credit card required.">
+    <title>Wealth Trend Compass | Weekly Market Weather &amp; Trend Ignition Screener</title>
+    <meta name="description" content="Calm 5-minute Friday cockpit for serious investors. Protect capital with 3 weekly macro safety checks and spot institutional trends across S&amp;P 500 and global UCITS ETFs. 30-day free Pro trial, no credit card.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://wealthtrendcompass.com/">
-    <link rel="icon" type="image/jpeg" href="WTC_icon_500.jpg">
+    <link rel="alternate" hreflang="en" href="https://wealthtrendcompass.com/">
+    <link rel="alternate" hreflang="da" href="https://wealthtrendcompass.com/da/">
+    <link rel="alternate" hreflang="x-default" href="https://wealthtrendcompass.com/">
+    <link rel="icon" type="image/jpeg" href="/WTC_icon_500.jpg">
 
-    <!-- Open Graph / LinkedIn / Social Sharing Metadata -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://wealthtrendcompass.com/">
-    <meta property="og:title" content="Wealth Trend Compass | Measure the Financial Air Pressure Before the Storm">
-    <meta property="og:description" content="A calm 2-minute Friday check for pensions, ETFs, and life savings. Start your 30-day free Pro Captain trial — no credit card required.">
+    <meta property="og:title" content="Wealth Trend Compass | Weekly Market Weather &amp; Trend Ignition Screener">
+    <meta property="og:description" content="Calm 5-minute Friday cockpit for serious investors. Protect capital with 3 weekly macro safety checks and spot institutional trends across S&amp;P 500 and global UCITS ETFs. 30-day free Pro trial, no credit card.">
     <meta property="og:image" content="https://wealthtrendcompass.com/WTC_logo_final.jpg">
     <meta property="og:site_name" content="Wealth Trend Compass">
 
-    <!-- Structured Data (JSON-LD) for Google SEO & AI Search -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "SoftwareApplication",
-          "name": "Wealth Trend Compass",
-          "url": "https://wealthtrendcompass.com/",
-          "applicationCategory": "BusinessApplication",
-          "applicationSubCategory": "Macroeconomic Telemetry & Quantitative Analytics Software",
-          "operatingSystem": "Web",
-          "description": "Weekly macroeconomic risk barometer and quantitative telemetry radar evaluating broad sector participation, corporate credit health, institutional crash-insurance pricing, and institutional interest (accumulation vs. distribution) across US and EU UCITS ETFs.",
-          "offers": {
-            "@type": "Offer",
-            "price": "0.00",
-            "priceCurrency": "USD",
-            "description": "30-day Free Pro Captain Trial (No credit card required)"
-          }
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Why does a static 60/40 portfolio fail during inflation shocks?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "During inflation and interest rate shocks such as 2022, equities and long-duration treasury bonds correlate positively and fall simultaneously, exposing static 60/40 investors to deep drawdowns and sequence of returns risk."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What are the three core macroeconomic sensors in Wealth Trend Compass?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Wealth Trend Compass evaluates weekly market regimes on confirmed Friday closes using three institutional telemetry checks: Broad Sector Participation, Corporate Debt Health (corporate credit appetite vs. safe government bonds), and Institutional Crash-Insurance Pricing, combined with institutional interest (accumulation vs. distribution) and trailing weekly safety floors."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Does Wealth Trend Compass execute trades or provide financial advice?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No. Wealth Trend Compass is strictly a non-financial educational and quantitative data telemetry SaaS tool. It provides historical backtest data and weekly macroeconomic regime readings for self-directed research."
-              }
-            }
-          ]
-        }
-      ]
-    }
-    </script>
-<!-- Google Tag Manager (GTM-T8B94NW4) + Unified Attribution & Conversion Tracker -->
+    <!-- Google Tag Manager (GTM-T8B94NW4) -->
     <script>
     window.dataLayer = window.dataLayer || [];
     (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -77,441 +27,155 @@
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-T8B94NW4');
-
-    // 1. Capture incoming UTM / ref parameters, persist across pages, and forward to Cockpit & Stripe
-    document.addEventListener('DOMContentLoaded', function() {
-        const currentParams = new URLSearchParams(window.location.search);
-        const currentPage = window.location.pathname.replace('/', '') || 'index.html';
-        const hasGoogleClickId = Boolean(currentParams.get('gclid') || currentParams.get('gad_source') || currentParams.get('gbraid') || currentParams.get('wbraid'));
-        const hasBingClickId = Boolean(currentParams.get('msclkid'));
-        const autoAdSource = hasGoogleClickId ? 'google_ads' : (hasBingClickId ? 'bing_ads' : null);
-        const incomingRef = currentParams.get('utm_source') || currentParams.get('ref') || currentParams.get('source') || autoAdSource;
-
-        if (incomingRef) {
-            const cleanIncoming = incomingRef.replace(/[^a-zA-Z0-9_-]/g, '').substring(0, 40);
-            try { sessionStorage.setItem('wtc_ref_source', cleanIncoming); } catch(e) {}
-        }
-
-        let savedRef = null;
-        try { savedRef = sessionStorage.getItem('wtc_ref_source'); } catch(e) {}
-        const activeRef = incomingRef
-            ? incomingRef.replace(/[^a-zA-Z0-9_-]/g, '').substring(0, 40)
-            : savedRef;
-
-        // Forward traffic source and UTM params to all Streamlit Cockpit links while preserving button-level ?ref=
-        document.querySelectorAll('a[href*="wealth-trend-compass.streamlit.app"], a[data-forward-utm="true"]').forEach(function(anchor) {
-            try {
-                const url = new URL(anchor.href);
-                const existingButtonRef = url.searchParams.get('ref');
-                currentParams.forEach(function(val, key) {
-                    url.searchParams.set(key, val);
-                });
-                if (existingButtonRef) {
-                    url.searchParams.set('cta', existingButtonRef);
-                }
-                if (activeRef) {
-                    url.searchParams.set('ref', activeRef);
-                    if (!url.searchParams.has('utm_source')) {
-                        url.searchParams.set('utm_source', activeRef);
-                    }
-                }
-                anchor.href = url.toString();
-            } catch (err) {}
-        });
-
-        // Forward client_reference_id to all Stripe checkout links
-        if (activeRef) {
-            document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function(anchor) {
-                try {
-                    const url = new URL(anchor.href);
-                    url.searchParams.set('client_reference_id', activeRef);
-                    anchor.href = url.toString();
-                } catch (err) {}
-            });
-        }
-    });
-
-    // 2. Fire GTM conversion events on trial or checkout clicks
-    document.addEventListener('click', function(e) {
-        const link = e.target.closest('a, button');
-        if (!link) return;
-        const href = link.getAttribute('href') || '';
-        const currentPage = window.location.pathname.replace('/', '') || 'index.html';
-        let buttonCta = link.getAttribute('data-cta-id');
-        if (!buttonCta) {
-            try {
-                const parsedUrl = new URL(href);
-                buttonCta = parsedUrl.searchParams.get('cta') || parsedUrl.searchParams.get('ref') || currentPage;
-            } catch(err) {
-                buttonCta = currentPage;
-            }
-        }
-        let savedRef = 'direct';
-        try { savedRef = sessionStorage.getItem('wtc_ref_source') || 'direct'; } catch(e) {}
-
-        if (href.includes('wealth-trend-compass.streamlit.app')) {
-            window.dataLayer.push({
-                'event': 'start_trial_click',
-                'cta_location': buttonCta,
-                'source_page': currentPage,
-                'traffic_source': savedRef
-            });
-        } else if (href.includes('buy.stripe.com')) {
-            window.dataLayer.push({
-                'event': 'begin_stripe_checkout',
-                'plan_url': href,
-                'cta_location': buttonCta,
-                'source_page': currentPage,
-                'traffic_source': savedRef
-            });
-        }
-    });
     </script>
-    <!-- End Google Tag Manager -->
-    <!-- Google Fonts -->
+    <!-- Unified WTC Attribution, UTM Forwarding & eventCallback Tracking -->
+    <script src="/wtc-common.js" defer></script>
+
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Wealth Trend Compass", "url": "https://wealthtrendcompass.com/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "description": "Calm 5-minute Friday cockpit for serious investors. Protect capital with 3 weekly macro safety checks and spot institutional trends across S&P 500 and global UCITS ETFs. 30-day free Pro trial, no credit card.", "offers": {"@type": "Offer", "price": "0.00", "priceCurrency": "EUR"}}</script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        nordic: {
-                            bg: '#FAF8F5',
-                            card: '#FFFFFF',
-                            section: '#F1F5F4',
-                            border: '#E2E8F0',
-                            text: '#475569',
-                            heading: '#0F202D'
-                        },
-                        tealAccent: {
-                            DEFAULT: '#0D9488',
-                            hover: '#0F766E',
-                            light: '#CCFBF1'
-                        },
-                        amberBrass: {
-                            DEFAULT: '#C59B43',
-                            light: '#FEF3C7'
-                        },
-                        coralAlert: {
-                            DEFAULT: '#E11D48',
-                            light: '#FFE4E6'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        serif: ['Fraunces', 'serif']
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         body {
-            background-color: #FAF8F5;
-            color: #475569;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #faf8f5;
+            color: #334155;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
         }
         h1, h2, h3, .font-heading {
-            font-family: 'Fraunces', serif;
+            font-family: 'Fraunces', Georgia, serif;
         }
-        .brass-bezel {
-            background: radial-gradient(circle at 30% 30%, #fef3c7, #C59B43 60%, #78350f 100%);
-            box-shadow: 0 10px 25px -5px rgba(197, 155, 67, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.8);
-        }
-        .dial-face {
-            background: radial-gradient(circle, #ffffff 0%, #faf8f5 100%);
-            box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.15);
-        }
-        .needle-transition {
-            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        /* Prevent iOS Safari auto-zoom on form inputs */
+        input, select, textarea {
+            font-size: 16px !important;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-tealAccent-light selection:text-tealAccent-hover">
+<body class="antialiased selection:bg-amber-100 selection:text-[#0f241d]">
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T8B94NW4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T8B94NW4"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-
-    <!-- TOP NAVIGATION BAR -->
-    <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b-2 border-[#C59B43]/60">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Brand Logo -->
-            <a href="#" class="flex items-center gap-3 group">
-                <img src="WTC_icon_500.jpg" alt="Wealth Trend Compass Icon" class="w-11 h-11 rounded-full shadow-md group-hover:scale-105 transition-transform object-cover" />
+    <div id="wtcLangHintBanner" class="hidden bg-[#0f241d] text-emerald-50 text-xs py-2 px-4 border-b border-[#d97706]/50">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <span>Foretrækker du dansk (inkl. VSO, Holding &amp; SKATs Positivliste 2026)?</span>
+            <div class="flex items-center gap-3">
+                <a href="/da/" class="font-bold text-amber-300 hover:underline">Skift til dansk →</a>
+                <button type="button" onclick="dismissLangHint()" class="text-slate-400 hover:text-white cursor-pointer" aria-label="Dismiss">&times;</button>
+            </div>
+        </div>
+    </div>
+    <header class="sticky top-0 z-40 bg-[#faf8f5]/95 backdrop-blur-md border-b-2 border-[#d97706]/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+            <a href="/" class="flex items-center gap-3 group shrink-0">
+                <img src="/WTC_icon_500.jpg" alt="Wealth Trend Compass" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full shadow-sm object-cover" />
                 <div>
-                    <span class="font-heading text-xl font-bold text-[#0F202D] block leading-tight">WealthTrendCompass</span>
-                    <span class="text-[11px] font-bold text-[#C59B43] tracking-wider uppercase">Pro Captain Cockpit &bull; Market Regime Brief</span>
+                    <span class="font-heading text-lg sm:text-xl font-bold text-[#0f241d] block leading-tight">WealthTrendCompass</span>
+                    <span class="text-[10px] sm:text-[11px] font-bold text-[#d97706] tracking-wider uppercase hidden sm:block">Weekly Market Weather &amp; Trend Screener</span>
                 </div>
             </a>
 
-            <!-- Desktop Nav Links -->
-            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-nordic-text">
-                <a href="#how-it-works" class="hover:text-tealAccent transition-colors">How It Works</a>
-                <a href="#latest-brief" class="hover:text-tealAccent transition-colors font-semibold text-[#0F202D]">Weekly Regime Log</a>
-                <a href="#backtest-teaser" class="hover:text-tealAccent transition-colors">Backtest Proof</a>
-                <a href="#mandate-trap" class="hover:text-tealAccent transition-colors">The Mandate Trap</a>
-                <a href="#instruments" class="hover:text-tealAccent transition-colors">Core Instruments</a>
-                <a href="#simulator" class="hover:text-tealAccent transition-colors">Crash Simulator</a>
-                <a href="#founder" class="hover:text-tealAccent transition-colors">Founder</a>
-                <a href="#pricing" class="hover:text-tealAccent transition-colors">Pricing</a>
-                <a href="insights.html" class="text-tealAccent font-bold hover:underline">Full Track Record &rarr;</a>
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+                <a href="/" class="text-[#0f241d] font-bold transition-colors">Market Weather</a>
+                <a href="/screener.html" class="text-slate-600 hover:text-[#0f241d] transition-colors">Trend Screener</a>
+                <a href="/insights.html" class="text-slate-600 hover:text-[#0f241d] transition-colors">Track Record</a>
+                <a href="#pricing" class="text-slate-600 hover:text-[#0f241d] transition-colors">Pricing</a>
             </nav>
 
-            <!-- Actions -->
-            <div class="flex items-center gap-3">
-                <button onclick="openModal('signin')" class="text-sm font-semibold text-nordic-heading hover:text-tealAccent px-3 py-2 rounded-lg transition-colors">
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="/da/" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-[#0f241d] transition-colors" title="Switch language">
+                    🇩🇰 DA
+                </a>
+                <button type="button" onclick="openTrialModal('signin')" class="hidden sm:inline-block text-sm font-semibold text-[#0f241d] hover:text-[#d97706] px-2.5 py-2 cursor-pointer">
                     Sign In
                 </button>
-                <a href="https://wealth-trend-compass.streamlit.app/?utm_source=landing_nav" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-[#0F202D] hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl font-semibold text-sm border border-[#C59B43] shadow-md transition-all transform hover:-translate-y-0.5">
-                    <span>Start 30-day Free Trial</span>
-                    <svg class="w-4 h-4 text-[#C59B43]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
+                <a href="https://wealth-trend-compass.streamlit.app/?lp=home_en&lang=en&cta=nav_trial_en" data-cta-id="nav_trial_home_en" class="inline-flex items-center gap-1.5 bg-[#0f241d] hover:bg-[#17362c] text-white px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm border border-[#d97706] shadow-sm transition-all whitespace-nowrap">
+                    <span>Start 30-Day Free Trial</span>
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- HERO SECTION WITH MARITIME COCKPIT SIMULATOR -->
-    <section class="py-12 lg:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-10">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberBrass-light text-amber-900 text-xs font-bold uppercase tracking-wider mb-4 border border-amberBrass/30">
-                <svg class="w-4 h-4 text-amber-700" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
-                </svg>
-                Regime Shift Telemetry &bull; 30-day Free Pro Trial
+    <!-- HERO -->
+    <section class="py-10 sm:py-14 lg:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-4xl mx-auto">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider mb-5 border border-amber-300/70">
+                Defense + Offense • 5-Minute Friday Routine • 30-Day Free Pro Trial
             </span>
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-nordic-heading leading-tight mb-6">
-                Measure the Financial Air Pressure Before the Storm Hits Your Retirement.
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0f241d] leading-tight mb-5">
+                Protect Your Capital in Market Storms — And Follow Institutional Trends When Skies Clear.
             </h1>
-            <p class="text-base sm:text-lg text-nordic-text leading-relaxed mb-8">
-                Sleep soundly through market turmoil. A calm 2-minute Friday check gives you institutional macro radar to monitor systemic risk across your life savings—without day-trading, screen watching, or financial jargon.
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl mx-auto mb-7">
+                One calm weekly cockpit built for self-directed investors, pensions, and holding companies. Measure the 3 macro safety checks, monitor trailing weekly safety floors, and scan ~560 liquid stocks &amp; UCITS ETFs every Friday at 23:00 CET.
             </p>
 
-            <!-- Primary Hero CTA Block (30-day No Credit Card Trial) -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-3">
-                <a href="https://wealth-trend-compass.streamlit.app/?utm_source=landing_hero" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#0F202D] hover:bg-slate-800 text-white px-7 py-4 rounded-2xl font-bold text-base border-2 border-[#C59B43] shadow-lg transition-all transform hover:-translate-y-0.5">
-                    <span>🚀 Start 30-day Free Pro Trial (No Credit Card)</span>
-                    <svg class="w-5 h-5 text-[#C59B43]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-3">
+                <a href="https://wealth-trend-compass.streamlit.app/?lp=home_en&lang=en&cta=hero_trial_en" data-cta-id="hero_trial_en" class="w-full sm:w-auto inline-flex items-center justify-center bg-[#d97706] hover:bg-[#b45309] text-white px-7 py-4 rounded-2xl font-bold text-base shadow-lg transition-all">
+                    Start 30-Day Free Pro Trial (No Credit Card)
                 </a>
-                <a href="insights.html" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-4 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 text-nordic-heading font-bold text-sm transition-colors">
-                    📜 View Weekly Regime Track Record
+                <a href="/screener.html" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-4 rounded-2xl border-2 border-[#0f241d] bg-white hover:bg-slate-50 text-[#0f241d] font-bold text-sm transition-colors">
+                    Explore the Trend Screener →
                 </a>
             </div>
-            <p class="text-xs text-slate-500 font-medium">
-                <span class="text-tealAccent font-bold">✓</span> No credit card required &nbsp;&bull;&nbsp;
-                <span class="text-tealAccent font-bold">✓</span> Instant 1-click email activation &nbsp;&bull;&nbsp;
-                <span class="text-tealAccent font-bold">✓</span> Includes Friday 23:00 CET Briefing
-            </p>
+            <p class="text-xs text-slate-500 font-medium">No credit card required • Full WTC Pro access for 30 days • Cancel or walk away with zero auto-billing</p>
 
-            <!-- 1 FREE LIVE X-RAY & SAFETY FLOOR LOOKUP WIDGET -->
-            <div id="hero-free-xray" class="mt-8 max-w-2xl mx-auto bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#C59B43]/80 shadow-lg text-left">
+            <!-- 1 FREE INSTANT X-RAY WIDGET -->
+            <div class="mt-8 max-w-2xl mx-auto bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#d97706]/80 shadow-md text-left">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-[#0F241D] flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span id="freeXrayBadge">1 Free Instant Stock &amp; ETF X-Ray — No Login Required</span>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-[#0f241d] flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        1 Free Instant Stock &amp; ETF X-Ray — No Login Required
                     </span>
-                    <span id="freeXraySubBadge" class="text-[11px] font-semibold text-amber-900 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
-                        Live Weekly Safety Floor + EU/DK Tax Check
+                    <span class="text-[11px] font-semibold text-amber-900 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
+                        Live Weekly Safety Floor &amp; Institutional Interest
                     </span>
                 </div>
-
                 <form onsubmit="handleFreeXrayLookup(event)" class="flex flex-col sm:flex-row gap-2.5">
-                    <input
-                        type="text"
-                        id="freeXrayInput"
-                        maxlength="32"
-                        placeholder="Enter ticker, company, or ISIN (e.g. NVDA, SXR8.DE, SPY, NOVO-B.CO, IE00B5BMR087)..."
-                        class="flex-1 px-4 py-3 rounded-xl border border-slate-300 bg-[#FAF8F5] text-sm font-semibold text-[#0F202D] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488] focus:border-transparent"
-                        required
-                    />
-                    <button
-                        type="submit"
-                        id="freeXrayBtn"
-                        class="px-6 py-3 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white font-bold text-sm shadow-md transition-all shrink-0 cursor-pointer">
-                        Run Free X-Ray &rarr;
+                    <input type="text" id="freeXrayInput" maxlength="32" placeholder="Enter ticker, company, or ISIN (e.g. NVDA, SXR8.DE, SPY, NOVO-B.CO)..." class="flex-1 px-4 py-3 rounded-xl border border-slate-300 bg-[#faf8f5] text-[#0f241d] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0f241d]" required />
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-[#0f241d] hover:bg-[#17362c] text-white font-bold text-sm border border-[#d97706] shrink-0 cursor-pointer">
+                        Run Free X-Ray →
                     </button>
                 </form>
-
                 <div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
                     <span class="font-semibold text-slate-600 mr-1">Try 1 click:</span>
-                    <button type="button" onclick="triggerQuickXray('NVDA')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold text-slate-700 transition-colors cursor-pointer">NVDA</button>
-                    <button type="button" onclick="triggerQuickXray('SXR8.DE')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold text-slate-700 transition-colors cursor-pointer">SXR8.DE (S&amp;P 500 UCITS)</button>
-                    <button type="button" onclick="triggerQuickXray('SPY')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold text-slate-700 transition-colors cursor-pointer">SPY</button>
-                    <button type="button" onclick="triggerQuickXray('NOVO-B.CO')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold text-slate-700 transition-colors cursor-pointer">NOVO-B.CO</button>
-                    <button type="button" onclick="triggerQuickXray('IE00B5BMR087')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold text-slate-700 transition-colors cursor-pointer">ISIN: IE00B5BMR087</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Cockpit Simulator Wrapper -->
-        <div id="how-it-works" class="bg-white rounded-3xl p-6 lg:p-8 shadow-xl border border-slate-200/80">
-            <!-- Phase Controller Buttons -->
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-6 pb-6 border-b border-slate-100">
-                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Select Regime State:</span>
-                <div class="grid grid-cols-2 sm:grid-flex sm:flex flex-wrap gap-2 w-full sm:w-auto">
-                    <button onclick="setWeatherPhase(0)" id="phase-btn-0" class="weather-btn px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-tealAccent text-white border-tealAccent shadow-sm">
-                        <span>☀️</span> High Pressure
-                    </button>
-                    <button onclick="setWeatherPhase(1)" id="phase-btn-1" class="weather-btn px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
-                        <span>⛅</span> Shifting Winds
-                    </button>
-                    <button onclick="setWeatherPhase(2)" id="phase-btn-2" class="weather-btn px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
-                        <span>🌩️</span> Low Pressure
-                    </button>
-                    <button onclick="setWeatherPhase(3)" id="phase-btn-3" class="weather-btn px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
-                        <span>🚨</span> Hurricane Warning
-                    </button>
-                </div>
-            </div>
-
-            <!-- Cockpit Viewport & Gauges Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                <!-- 2D Canvas Sailor Viewport (8 Cols) -->
-                <div class="lg:col-span-8 relative rounded-2xl overflow-hidden bg-slate-900 shadow-inner flex flex-col justify-between min-h-[320px] lg:min-h-[400px]">
-                    <canvas id="cockpitCanvas" class="absolute inset-0 w-full h-full object-cover"></canvas>
-                    
-                    <!-- HUD Overlay Top -->
-                    <div class="relative z-10 p-4 flex justify-between items-start pointer-events-none">
-                        <div class="bg-slate-900/80 backdrop-blur-md px-3 py-1.5 rounded-lg border border-slate-700 text-white text-xs flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span id="hudRegimeText" class="font-bold tracking-wide">STATE: HIGH PRESSURE (FULL SAIL)</span>
-                        </div>
-                        <div id="safeHarborHUD" class="bg-amber-500/90 backdrop-blur-md text-slate-900 px-3 py-1.5 rounded-lg font-bold text-xs flex items-center gap-1.5 shadow-lg hidden">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                            </svg>
-                            <span>SAFE HARBOR WAYPOINT ACTIVE</span>
-                        </div>
-                    </div>
-
-                    <!-- HUD Overlay Bottom -->
-                    <div class="relative z-10 p-4 bg-gradient-to-t from-slate-950/90 to-transparent text-white flex justify-between items-end pointer-events-none">
-                        <div>
-                            <div class="text-[10px] uppercase text-slate-400 font-bold">Cockpit Horizon Telemetry</div>
-                            <div id="hudSubText" class="text-xs sm:text-sm font-medium text-slate-200">Conditions optimal. Equity risk premium favorable.</div>
-                        </div>
-                        <div class="text-right">
-                            <span class="text-[10px] text-slate-400 block font-bold">WIND ANGLE / TILT</span>
-                            <span id="hudTiltText" class="text-sm font-mono text-teal-300">0.0° Level</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Gauges Column (4 Cols) -->
-                <div class="lg:col-span-4 bg-nordic-bg rounded-2xl p-5 border border-slate-200/80 flex flex-col justify-between gap-6">
-                    <!-- Physical Brass Barometer -->
-                    <div class="text-center">
-                        <span class="text-xs font-bold text-nordic-heading uppercase tracking-wider block mb-3">Atmospheric Risk Barometer</span>
-                        <div class="relative w-44 h-44 mx-auto rounded-full brass-bezel p-3 flex items-center justify-center">
-                            <div class="w-full h-full rounded-full dial-face relative flex items-center justify-center p-2">
-                                <span class="absolute top-3 text-[9px] font-bold text-emerald-700 tracking-tighter">HIGH PRESS</span>
-                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[9px] font-bold text-amber-600">SHIFTING</span>
-                                <span class="absolute bottom-3 text-[9px] font-bold text-orange-600">STORMY</span>
-                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[9px] font-bold text-rose-600">HURRICANE</span>
-
-                                <div class="relative w-full h-full flex items-center justify-center">
-                                    <div id="barometerNeedle" class="absolute w-full h-full flex items-center justify-center needle-transition" style="transform: rotate(45deg);">
-                                        <svg class="w-full h-full" viewBox="0 0 100 100">
-                                            <polygon points="50,15 46,50 54,50" fill="#E11D48" />
-                                            <polygon points="50,85 47,50 53,50" fill="#475569" />
-                                            <circle cx="50" cy="50" r="4" fill="#C59B43" />
-                                        </svg>
-                                    </div>
-                                    <div class="w-4 h-4 rounded-full bg-amberBrass shadow-sm border-2 border-white z-10"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Nautical Compass HUD Badge -->
-                    <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm text-center">
-                        <div class="flex items-center justify-center gap-2 mb-1">
-                            <svg class="w-4 h-4 text-amberBrass" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
-                            </svg>
-                            <span class="text-xs font-bold text-nordic-heading uppercase">Navigation Vector</span>
-                        </div>
-                        <div id="gaugeVectorText" class="text-sm font-bold text-tealAccent">
-                            100% Equity Tailwind / Growth Benchmark Posture
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 3 Dynamic Illustrative Regime Posture Cards -->
-            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-nordic-bg rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Account Type 01</span>
-                            <span class="w-2 h-2 rounded-full bg-tealAccent"></span>
-                        </div>
-                        <h4 class="font-heading font-bold text-base text-nordic-heading mb-2">Workplace Pensions &amp; 401(k) / IRA</h4>
-                        <p class="text-xs text-nordic-text mb-4 leading-relaxed">
-                            Employer-managed pension pots, target-date funds, and tax-deferred retirement accounts.
-                        </p>
-                    </div>
-                    <div class="bg-white rounded-xl p-3 border border-slate-200">
-                        <span class="text-[10px] font-bold text-slate-400 block uppercase">Illustrative Regime Posture</span>
-                        <div id="card1Action" class="text-sm font-bold text-tealAccent mt-0.5">
-                            100% Global Equity &amp; Growth Fund Benchmark Alignment
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-nordic-bg rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Account Type 02</span>
-                            <span class="w-2 h-2 rounded-full bg-amberBrass"></span>
-                        </div>
-                        <h4 class="font-heading font-bold text-base text-nordic-heading mb-2">Robo-Advisors &amp; Target-Risk</h4>
-                        <p class="text-xs text-nordic-text mb-4 leading-relaxed">
-                            Automated wealth platforms, balanced index funds, and managed portfolio solutions.
-                        </p>
-                    </div>
-                    <div class="bg-white rounded-xl p-3 border border-slate-200">
-                        <span class="text-[10px] font-bold text-slate-400 block uppercase">Illustrative Regime Posture</span>
-                        <div id="card2Action" class="text-sm font-bold text-tealAccent mt-0.5">
-                            Maximum Growth Tier (Aggressive Equity Allocation Profile)
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-nordic-bg rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Account Type 03</span>
-                            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-                        </div>
-                        <h4 class="font-heading font-bold text-base text-nordic-heading mb-2">Self-Directed ETF Accounts</h4>
-                        <p class="text-xs text-nordic-text mb-4 leading-relaxed">
-                            Personal brokerage accounts tracking broad US &amp; EU equities vs. defensive cash proxies.
-                        </p>
-                    </div>
-                    <div class="bg-white rounded-xl p-3 border border-slate-200">
-                        <span class="text-[10px] font-bold text-slate-400 block uppercase">Illustrative Regime Posture</span>
-                        <div id="card3Action" class="text-sm font-bold text-tealAccent mt-0.5">
-                            Broad Equity Index Proxies (e.g., SPY / SXR8.DE as benchmarks)
-                        </div>
-                    </div>
+                    <button type="button" onclick="triggerQuickXray('SXR8.DE')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-50 font-semibold text-slate-700 cursor-pointer">SXR8.DE</button>
+                    <button type="button" onclick="triggerQuickXray('NVDA')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-50 font-semibold text-slate-700 cursor-pointer">NVDA</button>
+                    <button type="button" onclick="triggerQuickXray('NOVO-B.CO')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-50 font-semibold text-slate-700 cursor-pointer">NOVO-B.CO</button>
+                    <button type="button" onclick="triggerQuickXray('IE00B5BMR087')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-50 font-semibold text-slate-700 cursor-pointer">IE00B5BMR087</button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SEO-INDEXED WEEKLY MARKET REGIME BRIEF (4-WEEK DELAYED ARCHIVE SAMPLE + LIVE GATE) -->
+    <!-- TWO-ENGINE ARCHITECTURE (DEFENSE + TREND SCREENER) -->
+    <section id="two-engines" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+            <span class="text-xs font-bold text-[#d97706] uppercase tracking-wider block mb-2">Complete Two-Engine Architecture</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-[#0f241d] mb-3">Two Disciplines, One 5-Minute Friday Check</h2>
+            <p class="text-sm sm:text-base text-slate-600">Most tools only tell you what to buy—never when to step aside. Wealth Trend Compass combines objective downside defense with rule-based trend discovery.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+            <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 mb-4">ENGINE 01 • DEFENSE</span>
+                    <h3 class="font-heading text-2xl font-bold text-[#0f241d] mb-3">Market Weather &amp; Portfolio Guard</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">Evaluates 3 institutional safety checks every Friday close (Corporate Debt Health, Stock Market Breadth, and Crash Insurance) alongside a one-way trailing Weekly Safety Floor under every holding you own.</p>
+                    <ul class="space-y-2.5 text-sm text-slate-700 mb-6"><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold">&#10003;</span><span>Clear 0/3 to 3/3 Market Weather posture across pensions, bank pools, and ETF accounts</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold">&#10003;</span><span>Trailing Weekly Safety Floor that only ratchets upward during uptrends</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold">&#10003;</span><span>Automated Friday 23:00 CET email briefing on your own watchlist</span></li></ul>
+                </div>
+                <a href="/insights.html#backtest-track-record" class="text-sm font-bold text-[#0f241d] hover:text-[#d97706] transition-colors">View 19-Year Defense Track Record →</a>
+            </div>
+            <div class="bg-white rounded-3xl p-8 border-2 border-[#d97706] shadow-md flex flex-col justify-between">
+                <div>
+                    <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 mb-4">ENGINE 02 • OFFENSE (WTC PRO)</span>
+                    <h3 class="font-heading text-2xl font-bold text-[#0f241d] mb-3">WTC Trend Ignition Screener</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">Scans ~560 liquid instruments (Full S&amp;P 500, Global Accumulating UCITS ETFs, and OMXC25) to surface healthy weekly uptrends backed by institutional accumulation—and automatically locks down during market storms.</p>
+                    <ul class="space-y-2.5 text-sm text-slate-700 mb-6"><li class="flex items-start gap-2.5"><span class="text-[#d97706] font-bold">&#10003;</span><span>Hard weekly quality filter: uptrend, institutional volume (OBV), sector tailwind, and floor margin</span></li><li class="flex items-start gap-2.5"><span class="text-[#d97706] font-bold">&#10003;</span><span>Built-in Soft Lock pauses new ideas when macro weather turns stormy</span></li><li class="flex items-start gap-2.5"><span class="text-[#d97706] font-bold">&#10003;</span><span>2022–2026 S&amp;P 500 test: +205.5% across 107 stocks with zero MAG7 in top 10</span></li></ul>
+                </div>
+                <a href="/screener.html" class="text-sm font-bold text-[#d97706] hover:text-[#b45309] transition-colors">See Screener Methodology &amp; Cases →</a>
+            </div>
+        </div>
+    </section>
+
+    
     <!-- PUBLIC_BRIEF_START -->
     <section id="latest-brief" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div class="bg-white rounded-3xl p-8 lg:p-10 border-2 border-[#C59B43] shadow-lg">
@@ -570,1093 +234,488 @@
     </section>
     <!-- PUBLIC_BRIEF_END -->
 
-    <!-- OPEN DANISH CFO MEMO CALLOUT (No Email Gate — Trust Builder) -->
-    <section id="cfo-eftersyn-callout" class="py-4 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <aside class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#0f241d] border-l-[6px] border-l-[#d97706] shadow-md">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                <div class="space-y-2.5 max-w-4xl">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
-                            &#127465;&#127472; Dansk Fagnotat &bull; Frit tilg&aelig;ngeligt (ingen e-mail)
-                        </span>
-                        <span class="text-xs font-semibold text-slate-500">10 min. l&aelig;setid &bull; 6 sider inkl. direkte PDF</span>
-                    </div>
-                    <h2 class="text-xl sm:text-2xl font-bold text-[#0f241d] leading-snug">
-                        CFO&rsquo;ens Formue-Eftersyn: Hvad banken sj&aelig;ldent forklarer om mandater, 3,5 %-stavnsb&aring;ndet og beskyttelse i stormvejr
-                    </h2>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Vil du forst&aring; regnestykkerne og logikken bag vores 19-&aring;rs model, f&oslash;r du pr&oslash;ver cockpittet? L&aelig;s hele det uvildige fagnotat af tidl. CFO Henrik St&aelig;hr-Olsen til private formueejere, VSO og holdingselskaber (1&ndash;10+ mio. kr.) &mdash; helt uden login eller e-mail.
-                    </p>
-                </div>
-                <div class="shrink-0">
-                    <a href="https://wealthtrendcompass.com/cfo-eftersyn.html?ref=landing_cfo_memo_box"
-                       data-forward-utm="true"
-                       data-cta-id="landing_cfo_memo_box"
-                       class="w-full lg:w-auto inline-flex items-center justify-center gap-2 bg-[#0f241d] hover:bg-[#18382d] text-white px-6 py-3.5 rounded-xl font-bold text-sm border border-[#d97706] shadow-md transition-all transform hover:-translate-y-0.5 whitespace-nowrap">
-                        <span>L&aelig;s hele notatet frit &rarr;</span>
-                    </a>
-                </div>
-            </div>
-        </aside>
-    </section>
-
-    <!-- HISTORICAL BACKTEST TEASER FOR EMAIL TRIAL ACCESS -->
+    <!-- 19-YEAR BACKTEST PROOF -->
     <section id="backtest-teaser" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div class="bg-white rounded-3xl p-8 lg:p-10 border border-slate-200 shadow-lg">
+        <div class="bg-white rounded-3xl p-7 lg:p-10 border border-slate-200 shadow-md">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-6 space-y-5">
-                    <span class="inline-block px-3 py-1 rounded-full bg-tealAccent-light text-teal-900 text-xs font-bold uppercase tracking-wider">
-                        Rule-Based Historical Backtest (2007–2026)
-                    </span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-nordic-heading leading-snug">
-                        Ride the Long-Term Uptrend — Seek Shelter When the Hurricane Hits.
-                    </h2>
-                    <p class="text-sm sm:text-base text-nordic-text leading-relaxed">
-                        Most investors want strong long-term compounding without sitting through a -57% equity crash — so they settle for static <strong>60/40</strong> or <strong>50/50</strong> portfolios that permanently hold back upside. Across our 2007–2026 backtest on an equal-weighted 7-ETF global portfolio (~43% US exposure), <strong>Wealth Trend Compass</strong> delivered <strong>+114.8 pp higher return than 60/40</strong> and <strong>+139.0 pp higher return than 50/50</strong> — with a <em>lower</em> maximum drawdown than both.
-                    </p>
-                    <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-                        <strong>An honest trade-off:</strong> WTC is built for structural compounding and deep storms—not every minor dip. On brief, shallow pullbacks, a static portfolio can finish slightly ahead.
-                    </p>
-
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        <div class="bg-tealAccent-light/50 p-3.5 rounded-2xl border border-tealAccent/30">
-                            <span class="text-[10px] font-bold uppercase text-teal-900 block">WTC Model</span>
-                            <div class="text-lg font-bold text-tealAccent mt-1">+258.0%</div>
-                            <div class="text-[11px] font-semibold text-teal-900 mt-0.5">Max DD: -23.7%</div>
+                <div class="lg:col-span-6 space-y-4">
+                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-900 text-xs font-bold uppercase tracking-wider border border-emerald-200">19-Year Global Defense Backtest (2007–2026)</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-[#0f241d] leading-snug">Ride the Long-Term Uptrend — Seek Shelter When the Hurricane Hits.</h2>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Across our 2007–2026 backtest on an equal-weighted 7-ETF global portfolio (~43% US exposure), Wealth Trend Compass delivered +258.0% total return (+114.8 pp ahead of static 60/40 and +139.0 pp ahead of 50/50) with a lower maximum drawdown (-23.7%) than both.</p>
+                    <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">Honest trade-off: WTC is built for structural compounding and deep storms—not every minor dip. On brief, shallow pullbacks, a static portfolio can finish slightly ahead.</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                        <div class="bg-emerald-50 p-3.5 rounded-2xl border border-emerald-200">
+                            <span class="text-[10px] font-bold uppercase text-emerald-900 block">WTC Model</span>
+                            <div class="text-lg font-bold text-emerald-800 mt-1">+258.0%</div>
+                            <div class="text-[11px] font-semibold text-emerald-900">DD: -23.7%</div>
                         </div>
-                        <div class="bg-nordic-bg p-3.5 rounded-2xl border border-slate-200">
-                            <span class="text-[10px] font-bold uppercase text-slate-400 block">Static 60/40</span>
-                            <div class="text-lg font-bold text-slate-700 mt-1">+143.2%</div>
-                            <div class="text-[11px] font-semibold text-coralAlert mt-0.5">Max DD: -36.1%</div>
+                        <div class="bg-[#faf8f5] p-3.5 rounded-2xl border border-slate-200">
+                            <span class="text-[10px] font-bold uppercase text-slate-500 block">Static 60/40</span>
+                            <div class="text-lg font-bold text-slate-800 mt-1">+143.2%</div>
+                            <div class="text-[11px] font-semibold text-rose-700">DD: -36.1%</div>
                         </div>
-                        <div class="bg-nordic-bg p-3.5 rounded-2xl border border-slate-200">
-                            <span class="text-[10px] font-bold uppercase text-slate-400 block">Static 50/50</span>
-                            <div class="text-lg font-bold text-slate-700 mt-1">+119.0%</div>
-                            <div class="text-[11px] font-semibold text-coralAlert mt-0.5">Max DD: -29.9%</div>
+                        <div class="bg-[#faf8f5] p-3.5 rounded-2xl border border-slate-200">
+                            <span class="text-[10px] font-bold uppercase text-slate-500 block">Static 50/50</span>
+                            <div class="text-lg font-bold text-slate-800 mt-1">+119.0%</div>
+                            <div class="text-[11px] font-semibold text-rose-700">DD: -29.9%</div>
                         </div>
-                        <div class="bg-nordic-bg p-3.5 rounded-2xl border border-slate-200">
-                            <span class="text-[10px] font-bold uppercase text-slate-400 block">100% Equities</span>
-                            <div class="text-lg font-bold text-slate-700 mt-1">+241.6%</div>
-                            <div class="text-[11px] font-semibold text-coralAlert mt-0.5">Max DD: -57.4%</div>
+                        <div class="bg-[#faf8f5] p-3.5 rounded-2xl border border-slate-200">
+                            <span class="text-[10px] font-bold uppercase text-slate-500 block">100% Equity</span>
+                            <div class="text-lg font-bold text-slate-800 mt-1">+241.6%</div>
+                            <div class="text-[11px] font-semibold text-rose-700">DD: -57.4%</div>
                         </div>
                     </div>
-
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                        <a href="https://wealth-trend-compass.streamlit.app/?utm_source=landing_backtest_teaser" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-[#0F202D] hover:bg-slate-800 text-white px-6 py-3.5 rounded-xl font-bold text-sm border border-[#C59B43] shadow-md transition-all">
-                            <span>Enter Cockpit With Email (30-day Free Trial) &rarr;</span>
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <a href="https://wealth-trend-compass.streamlit.app/?lp=home_en&lang=en&cta=backtest_trial_en" data-cta-id="backtest_trial_en" class="inline-flex items-center justify-center bg-[#0f241d] hover:bg-[#17362c] text-white px-6 py-3.5 rounded-xl font-bold text-sm border border-[#d97706]">
+                            Start 30-Day Free Trial →
                         </a>
-                        <a href="insights.html#backtest-track-record" class="inline-flex items-center justify-center px-5 py-3.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-nordic-heading font-bold text-xs sm:text-sm transition-colors">
-                            See Full 60/40, 50/50 &amp; Crisis Breakdown &rarr;
+                        <a href="/insights.html#backtest-track-record" class="inline-flex items-center justify-center px-5 py-3.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[#0f241d] font-bold text-xs sm:text-sm">
+                            Full 2007–2026 Crisis Breakdown →
                         </a>
                     </div>
                 </div>
-
                 <div class="lg:col-span-6">
-                    <div class="bg-[#FAF8F5] rounded-2xl p-3 border border-slate-200 shadow-inner">
-                        <img src="wtc_7_portfolio_2007_2026.png" alt="Wealth Trend Compass 2007 to 2026 7-ETF Global Portfolio Backtest vs 60/40 and 50/50" class="w-full h-auto rounded-xl object-contain" />
-                        <p class="text-[11px] text-slate-500 mt-2.5 px-1">
-                            Equal-weighted 7-ETF global equity benchmark across US, Europe, Japan, Emerging Markets &amp; Global equities with intermediate government bond benchmark, Jan 2007 – Nov 2026: WTC (+258.0% / -23.7% DD) vs. 60/40 (+143.2% / -36.1% DD), 50/50 (+119.0% / -29.9% DD), and 100% equities (+241.6% / -57.4% DD).
-                        </p>
+                    <div class="bg-[#faf8f5] rounded-2xl p-3 border border-slate-200">
+                        <img src="/wtc_7_portfolio_2007_2026.png" alt="Wealth Trend Compass 2007-2026 Backtest" class="w-full h-auto rounded-xl object-contain" />
+                        <p class="text-[11px] text-slate-500 mt-2.5 px-1">Equal-weighted 7-ETF global equity benchmark (Jan 2007 – Nov 2026): WTC (+258.0% / -23.7% DD) vs. 60/40 (+143.2% / -36.1% DD), 50/50 (+119.0% / -29.9% DD), and 100% equities (+241.6% / -57.4% DD).</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- THE PENSION MANDATE TRAP SECTION -->
-    <section id="mandate-trap" class="py-16 bg-nordic-section border-y border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-xs font-bold text-coralAlert uppercase tracking-wider block mb-2">Structural Market Flaw</span>
-                <h2 class="text-3xl sm:text-4xl font-bold text-nordic-heading mb-4">
-                    The Pension Mandate Trap: Why Financial Advisers Can't Step on the Brakes
-                </h2>
-                <p class="text-nordic-text text-base leading-relaxed">
-                    When systemic market crashes hit, institutional pension managers and robo-advisors stand by while portfolios fall by -30% or -40%. It is not lack of skill—it is a legal mandate box.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-                <!-- Institutional Supertanker -->
-                <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm relative overflow-hidden flex flex-col justify-between">
-                    <div class="absolute top-0 right-0 bg-rose-100 text-coralAlert text-xs font-bold px-4 py-1.5 rounded-bl-2xl">
-                        HANDS TIED BY MANDATE
-                    </div>
-                    <div>
-                        <div class="w-12 h-12 rounded-2xl bg-rose-50 flex items-center justify-center text-coralAlert mb-6">
-                            🚢
-                        </div>
-                        <h3 class="font-heading text-2xl font-bold text-nordic-heading mb-4">
-                            The Institutional Supertanker
-                        </h3>
-                        <p class="text-sm text-nordic-text leading-relaxed mb-6">
-                            Institutional funds are legally obligated by prospectus rules to stay 80% to 100% invested in equities at all times according to the static risk questionnaire you filled out years ago.
-                        </p>
-                        <ul class="space-y-3 text-sm text-nordic-text mb-6">
-                            <li class="flex items-start gap-3">
-                                <span class="text-coralAlert font-bold">✕</span>
-                                <span>Cannot move to cash even when credit spreads blow out and volatility spikes.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="text-coralAlert font-bold">✕</span>
-                                <span>Forced to rebalance <em>into</em> falling assets during historic systemic meltdowns.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="text-coralAlert font-bold">✕</span>
-                                <span>Historically takes 5–7 years just to recover lost capital back to break-even.</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="bg-rose-50 rounded-2xl p-4 border border-rose-100 text-xs text-rose-900 font-medium">
-                        Impact: Retirement timelines can be delayed by years while continuing to incur annual asset management fees.
-                    </div>
-                </div>
-
-                <!-- Your Personal Speedboat -->
-                <div class="bg-white rounded-3xl p-8 border-2 border-tealAccent shadow-lg relative overflow-hidden flex flex-col justify-between">
-                    <div class="absolute top-0 right-0 bg-tealAccent text-white text-xs font-bold px-4 py-1.5 rounded-bl-2xl">
-                        30-SECOND REGIME CHECK
-                    </div>
-                    <div>
-                        <div class="w-12 h-12 rounded-2xl bg-tealAccent-light flex items-center justify-center text-tealAccent mb-6">
-                            🚤
-                        </div>
-                        <h3 class="font-heading text-2xl font-bold text-nordic-heading mb-4">
-                            Your Personal Speedboat
-                        </h3>
-                        <p class="text-sm text-nordic-text leading-relaxed mb-6">
-                            With Wealth Trend Compass, you remain in complete control of your own decisions. When atmospheric pressure drops, our macro telemetry gives you the objective data needed to evaluate defensive adjustments in your existing accounts.
-                        </p>
-                        <ul class="space-y-3 text-sm text-nordic-text mb-6">
-                            <li class="flex items-start gap-3">
-                                <span class="text-tealAccent font-bold">✓</span>
-                                <span>Monitor when institutional liquidity shifts from broad equities toward Stable Value or Short-Term Money Market benchmarks.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="text-tealAccent font-bold">✓</span>
-                                <span>Aim to mitigate severe systemic drawdowns while tracking short-term sovereign cash yields during high-stress regimes.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="text-tealAccent font-bold">✓</span>
-                                <span>Identify when the barometer signals Clear Skies and institutional capital rotates back into high-tailwind equity sectors.</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="bg-tealAccent-light/60 rounded-2xl p-4 border border-tealAccent/20 text-xs text-teal-900 font-semibold">
-                        Objective: Navigate systemic market cycles systematically without flying blind through 30%+ portfolio drawdowns.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- DUAL CORE INSTRUMENTS SECTION -->
-    <section id="instruments" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-14">
-            <span class="text-xs font-bold text-tealAccent uppercase tracking-wider block mb-2">Scientific Precision</span>
-            <h2 class="text-3xl sm:text-4xl font-bold text-nordic-heading mb-4">
-                Dual Institutional Weather Instruments
-            </h2>
-            <p class="text-nordic-text text-base leading-relaxed">
-                We monitor the institutional plumbing under the surface so you don't have to read financial news or analyze complex charts.
-            </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center gap-3 mb-6">
-                        <div class="w-10 h-10 rounded-xl bg-amberBrass-light flex items-center justify-center text-amber-900 font-bold">
-                            01
-                        </div>
-                        <div>
-                            <h3 class="font-heading text-xl font-bold text-nordic-heading">The Financial Risk Barometer</h3>
-                            <span class="text-xs text-slate-400 font-semibold">Macro Credit &amp; Volatility Sensors</span>
-                        </div>
-                    </div>
-                    <p class="text-sm text-nordic-text leading-relaxed mb-6">
-                        Measures systemic liquidity and atmospheric pressure across 3 underlying institutional precursor sensors:
-                    </p>
-                    <div class="space-y-4">
-                        <div class="p-4 rounded-2xl bg-nordic-bg border border-slate-200/80">
-                            <div class="flex justify-between items-center mb-1">
-                                <span class="text-xs font-bold text-nordic-heading">Corporate Debt Health (Credit vs. Safe Bonds)</span>
-                                <span class="text-xs font-semibold text-emerald-600">Tight / Calm</span>
-                            </div>
-                            <p class="text-xs text-nordic-text">Tracks high-yield corporate credit stress vs. treasury benchmarks before broad equity slides.</p>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-nordic-bg border border-slate-200/80">
-                            <div class="flex justify-between items-center mb-1">
-                                <span class="text-xs font-bold text-nordic-heading">Market Breadth</span>
-                                <span class="text-xs font-semibold text-emerald-600">Broad Participation</span>
-                            </div>
-                            <p class="text-xs text-nordic-text">Evaluates whether market advances are supported across sectors or concentrated in a few mega-caps.</p>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-nordic-bg border border-slate-200/80">
-                            <div class="flex justify-between items-center mb-1">
-                                <span class="text-xs font-bold text-nordic-heading">Big Investor Crash Insurance</span>
-                                <span class="text-xs font-semibold text-emerald-600">Calm / Normal</span>
-                            </div>
-                            <p class="text-xs text-nordic-text">Detects when large institutional funds pay an acute premium for immediate 1-month crash protection.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center gap-3 mb-6">
-                        <div class="w-10 h-10 rounded-xl bg-tealAccent-light flex items-center justify-center text-tealAccent font-bold">
-                            02
-                        </div>
-                        <div>
-                            <h3 class="font-heading text-xl font-bold text-nordic-heading">The Sector &amp; Geography Compass</h3>
-                            <span class="text-xs text-slate-400 font-semibold">Tailwind Sector Telemetry</span>
-                        </div>
-                    </div>
-                    <p class="text-sm text-nordic-text leading-relaxed mb-6">
-                        Observes where institutional capital is flowing across global regions and industry sectors during uptrends, and tracks defensive money-market benchmarks during bear regimes:
-                    </p>
-                    <div class="space-y-4">
-                        <div class="p-4 rounded-2xl bg-nordic-bg border border-slate-200/80">
-                            <div class="flex justify-between items-center mb-1">
-                                <span class="text-xs font-bold text-nordic-heading">Tailwind Equity Sectors</span>
-                                <span class="text-xs font-semibold text-tealAccent">Positive Momentum</span>
-                            </div>
-                            <p class="text-xs text-nordic-text">Highlights sector benchmarks in a confirmed weekly uptrend supported by institutional interest (net accumulation rather than distribution).</p>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-nordic-bg border border-slate-200/80">
-                            <div class="flex justify-between items-center mb-1">
-                                <span class="text-xs font-bold text-nordic-heading">Headwind Risk Sectors</span>
-                                <span class="text-xs font-semibold text-amber-600">Broken Floor</span>
-                            </div>
-                            <p class="text-xs text-nordic-text">Identifies weakening segments breaking below their trailing Weekly Safety Floor.</p>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-nordic-bg border border-slate-200/80">
-                            <div class="flex justify-between items-center mb-1">
-                                <span class="text-xs font-bold text-nordic-heading">Safe Harbor Benchmark Proxies</span>
-                                <span class="text-xs font-semibold text-slate-700">SGOV / SHY / XEON.DE</span>
-                            </div>
-                            <p class="text-xs text-nordic-text">Tracks short-duration sovereign and overnight money market benchmarks during high-stress regimes.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- INTERACTIVE DRAWDOWN & COMPOUNDING SIMULATOR -->
-    <section id="simulator" class="py-16 bg-nordic-section border-t border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-xs font-bold text-tealAccent uppercase tracking-wider block mb-2">Interactive Math</span>
-                <h2 class="text-3xl sm:text-4xl font-bold text-nordic-heading mb-4">
-                    Drawdown Math &amp; Hypothetical Regime Simulator
-                </h2>
-                <p class="text-nordic-text text-base leading-relaxed">
-                    Explore the mathematical impact of mitigating severe market drawdowns across multiple hypothetical market cycles.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
-                    <h3 class="font-heading text-xl font-bold text-nordic-heading pb-4 border-b border-slate-100">
-                        Hypothetical Parameters
-                    </h3>
-
-                    <div>
-                        <div class="flex justify-between items-center mb-2">
-                            <label for="sliderPortfolio" class="text-xs font-bold text-nordic-heading uppercase">Starting Capital</label>
-                            <span id="valPortfolio" class="text-sm font-bold text-tealAccent">$250,000</span>
-                        </div>
-                        <input type="range" id="sliderPortfolio" min="50000" max="1000000" step="25000" value="250000" class="w-full accent-tealAccent bg-slate-200 rounded-lg h-2 cursor-pointer">
-                        <div class="flex justify-between text-[10px] text-slate-400 mt-1">
-                            <span>$50,000</span>
-                            <span>$1,000,000</span>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between items-center mb-2">
-                            <label for="sliderHorizon" class="text-xs font-bold text-nordic-heading uppercase">Time Horizon</label>
-                            <span id="valHorizon" class="text-sm font-bold text-tealAccent">18 Years</span>
-                        </div>
-                        <input type="range" id="sliderHorizon" min="10" max="25" step="1" value="18" class="w-full accent-tealAccent bg-slate-200 rounded-lg h-2 cursor-pointer">
-                        <div class="flex justify-between text-[10px] text-slate-400 mt-1">
-                            <span>10 Years</span>
-                            <span>25 Years</span>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between items-center mb-2">
-                            <label for="sliderCrash" class="text-xs font-bold text-nordic-heading uppercase">Hypothetical Crash Severity</label>
-                            <span id="valCrash" class="text-sm font-bold text-coralAlert">-30%</span>
-                        </div>
-                        <input type="range" id="sliderCrash" min="20" max="50" step="5" value="30" class="w-full accent-coralAlert bg-slate-200 rounded-lg h-2 cursor-pointer">
-                        <div class="flex justify-between text-[10px] text-slate-400 mt-1">
-                            <span>-20%</span>
-                            <span>-50%</span>
-                        </div>
-                    </div>
-
-                    <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200/80">
-                        <span class="text-[10px] font-bold text-amber-800 uppercase block mb-1">The Asymmetric Loss Math</span>
-                        <div class="text-xs text-amber-900 leading-relaxed">
-                            A <span id="mathCrashPct" class="font-bold text-coralAlert">-30%</span> market drop mathematically requires a 
-                            <span id="mathRecoveryPct" class="font-bold text-emerald-700">+42.9%</span> subsequent gain just to break even.
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between min-h-[460px]">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                        <div>
-                            <h3 class="font-heading text-xl font-bold text-nordic-heading">Hypothetical Model Illustration</h3>
-                            <span class="text-xs text-slate-400 font-medium">3-Cycle Mathematical Comparison</span>
-                        </div>
-                        <div class="flex items-center gap-4 text-xs font-semibold">
-                            <div class="flex items-center gap-1.5">
-                                <span class="w-3 h-3 rounded-full bg-slate-400"></span>
-                                <span class="text-slate-600">Static Buy &amp; Hold</span>
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="w-3 h-3 rounded-full bg-tealAccent"></span>
-                                <span class="text-tealAccent">Simulated Drawdown Mitigation</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="relative w-full h-64 sm:h-72 bg-slate-50 rounded-2xl p-4 border border-slate-100">
-                        <canvas id="chartCanvas" class="w-full h-full"></canvas>
-                    </div>
-
-                    <div class="mt-6 grid grid-cols-2 gap-4">
-                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/60">
-                            <span class="text-[10px] font-bold text-slate-400 uppercase block">Static Buy &amp; Hold Model</span>
-                            <span id="resUnprotected" class="text-lg sm:text-xl font-bold text-slate-700 block mt-1">$448,200</span>
-                        </div>
-                        <div class="bg-tealAccent-light/50 p-4 rounded-2xl border border-tealAccent/30">
-                            <span class="text-[10px] font-bold text-teal-800 uppercase block">Hypothetical Mitigated Model</span>
-                            <span id="resProtected" class="text-lg sm:text-xl font-bold text-tealAccent block mt-1">$812,500</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-6 bg-white/80 rounded-2xl p-4 sm:p-5 border border-slate-200/90 text-[11px] text-slate-500 leading-relaxed">
-                <strong class="text-slate-700">Hypothetical Performance Disclaimer (CFTC Rule 4.41 / SEC Standard):</strong>
-                The results shown in the Crash Simulator are hypothetical and generated by applying mathematical drawdown assumptions to illustrative market cycles. Hypothetical or simulated performance results have certain inherent limitations. Unlike an actual performance record, simulated results do not represent actual trading.
-            </div>
-        </div>
-    </section>
-
-    <!-- FOUNDER'S NOTE SECTION (HENRIK STÆHR-OLSEN) -->
-    <section id="founder" class="py-14 bg-[#FAF8F5] border-t border-slate-200/80">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-[#0F241D] text-white rounded-3xl border-2 border-[#C59B43] shadow-xl p-7 sm:p-10">
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-                    <div class="md:col-span-3 flex flex-col items-center text-center">
-                        <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1 bg-gradient-to-br from-amber-200 via-[#C59B43] to-amber-800 shadow-lg">
-                            <img src="henrik-founder.jpg"
-                                 alt="Henrik Stæhr-Olsen, Founder of Wealth Trend Compass"
-                                 class="w-full h-full rounded-full object-cover bg-[#FAF8F5]" />
-                        </div>
-                        <div class="mt-3">
-                            <div class="font-heading font-bold text-base text-white">Henrik Stæhr-Olsen</div>
-                            <div class="text-[11px] font-semibold text-amber-200">Founder &bull; Former CFO, Giga A/S</div>
-                        </div>
-                    </div>
-
-                    <div class="md:col-span-9 space-y-3.5">
-                        <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-white/10 text-amber-200 px-3 py-1 rounded-full border border-[#C59B43]/50">
-                            Why I Built Wealth Trend Compass
-                        </span>
-                        <blockquote class="text-sm sm:text-[15px] text-emerald-50/95 leading-relaxed space-y-3">
-                            <p>
-                                &ldquo;Joining Giga A/S as CFO in 1999, I helped lead the company&rsquo;s 10 billion DKK (~$1.25B) acquisition by Intel in 2000. Shortly after, during the dot-com downturn, I experienced firsthand how a bank-managed portfolio rides a severe market drop all the way down—with no objective risk warnings and no capital-preservation plan.
-                            </p>
-                            <p>
-                                After years in Private Banking receiving mediocre stock suggestions and zero structured guidance before major corrections, I cancelled the agreement and built my own rule-based risk framework. Historical backtests from 2008 to today demonstrate a clear discipline: consistently executing on weekly structural criteria and treating cash as an active position during market storms avoids the deepest drawdowns—and outperforms static allocations across most comparisons.
-                            </p>
-                            <p>
-                                When several friends asked if I could make the same weekly framework available for their own portfolios, it became Wealth Trend Compass.&rdquo;
-                            </p>
-                        </blockquote>
-                        <div class="pt-2.5 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-emerald-200/80">
-                            <span class="font-semibold text-white">&mdash; Henrik Stæhr-Olsen, Founder of Wealth Trend Compass &amp; Former CFO, Giga A/S</span>
-                            <span>Historical backtests are no guarantee of future performance.</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- TRANSPARENT PRICING SECTION -->
-    <section id="pricing" class="py-16 bg-nordic-section border-t border-slate-200/80">
+    <!-- MANDATE TRAP -->
+    <section id="mandate-trap" class="py-14 bg-[#f1f5f4] border-y border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-10">
-                <span class="text-xs font-bold text-tealAccent uppercase tracking-wider block mb-2">Transparent Membership &bull; 30-day Free Pro Trial</span>
-                <h2 class="text-3xl sm:text-4xl font-bold text-nordic-heading mb-4">
-                    Start With 30 Days of Full Pro Telemetry — No Credit Card Required
-                </h2>
-                <p class="text-nordic-text text-base leading-relaxed mb-6">
-                    Test the complete Pro Captain cockpit and Friday email alerts free for 30 days with just your email. No automatic charges. After 30 days, upgrade to Pro Captain (€240/year — 2 months free) or continue on Free Crew.
-                </p>
+                <span class="text-xs font-bold text-rose-700 uppercase tracking-wider block mb-2">Structural Market Flaw</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-[#0f241d] mb-3">The Mandate Trap: Why Bank Funds Can&#x27;t Step on the Brakes</h2>
+                <p class="text-sm sm:text-base text-slate-600">Institutional funds and pension pools are legally bound by prospectus mandates to stay invested through -30% to -50% drawdowns—while charging 1.2%–2.0% every year.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+                <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm relative">
+                    <span class="inline-block text-[11px] font-bold uppercase px-3 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200 mb-4">HANDS TIED BY MANDATE</span>
+                    <h3 class="font-heading text-2xl font-bold text-[#0f241d] mb-3">The Institutional Supertanker</h3>
+                    <p class="text-sm text-slate-600 mb-5">Active bank funds and high-growth pension pools must remain 80%–100% invested in equities regardless of widening credit spreads or collapsing breadth.</p>
+                    <ul class="space-y-2.5 text-sm text-slate-700"><li class="flex items-start gap-2.5"><span class="text-rose-600 font-bold">&#10005;</span><span>Cannot move to 100% cash even when systemic crash sensors flash red</span></li><li class="flex items-start gap-2.5"><span class="text-rose-600 font-bold">&#10005;</span><span>Charges ongoing percentage fees on your total wealth every single year</span></li><li class="flex items-start gap-2.5"><span class="text-rose-600 font-bold">&#10005;</span><span>A -33% drop requires a +50% gain just to get back to break-even</span></li></ul>
+                </div>
+                <div class="bg-white rounded-3xl p-8 border-2 border-[#0f241d] shadow-md relative">
+                    <span class="inline-block text-[11px] font-bold uppercase px-3 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 mb-4">5-MINUTE FRIDAY CHECK</span>
+                    <h3 class="font-heading text-2xl font-bold text-[#0f241d] mb-3">Your Self-Directed Speedboat</h3>
+                    <p class="text-sm text-slate-600 mb-5">Your money always stays in your own brokerage, pension, or corporate account. You get institutional weekly telemetry for a flat software fee.</p>
+                    <ul class="space-y-2.5 text-sm text-slate-700"><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold">&#10003;</span><span>Clear Friday evening readings across macro risk, sectors, and individual holdings</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold">&#10003;</span><span>Zero assets-under-management fees—flat annual software pricing</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold">&#10003;</span><span>Objective trailing safety floors remove guesswork and emotion</span></li></ul>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                <div class="inline-flex items-center gap-3 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
-                    <button id="toggleMonthly" onclick="setBilling('monthly')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-tealAccent text-white">
+    <!-- FOUNDER NOTE -->
+    <section id="founder" class="py-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div class="bg-[#0f241d] text-white rounded-3xl border-2 border-[#d97706] shadow-xl p-7 sm:p-10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-3 flex flex-col items-center text-center">
+                    <div class="w-32 h-32 rounded-full p-1 bg-gradient-to-br from-amber-200 via-[#d97706] to-amber-900 shadow-lg">
+                        <img src="/henrik-founder.jpg" alt="Henrik Stæhr-Olsen" class="w-full h-full rounded-full object-cover" />
+                    </div>
+                    <div class="mt-3">
+                        <div class="font-heading font-bold text-base text-white">Henrik Stæhr-Olsen</div>
+                        <div class="text-[11px] font-semibold text-amber-200">Founder • Former CFO, Giga A/S</div>
+                    </div>
+                </div>
+                <div class="md:col-span-9 space-y-3 text-sm sm:text-[15px] text-emerald-50/95 leading-relaxed">
+                    <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-white/10 text-amber-200 px-3 py-1 rounded-full border border-[#d97706]/50">Why I Built Wealth Trend Compass</span>
+                    <p>&quot;Joining Giga A/S as CFO in 1999, I helped lead the company&#x27;s 10 billion DKK (~$1.25B) acquisition by Intel in 2000. Shortly after, during the dot-com downturn, I experienced firsthand how a bank-managed portfolio rides a severe market drop all the way down—with no objective risk warnings and no capital-preservation plan.&quot;</p>
+                    <p>&quot;After years in Private Banking receiving mediocre stock suggestions and zero structured guidance before major corrections, I cancelled the agreement and built my own rule-based weekly framework. Treating cash as an active position during market storms—and rotating only into structurally supported uptrends—eliminated the deepest drawdowns.&quot;</p>
+                    <p>&quot;When friends and fellow executives asked if they could use the same weekly cockpit for their own portfolios, Wealth Trend Compass was born.&quot;</p>
+                    <div class="pt-2.5 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-emerald-200/80">
+                        <span class="font-semibold text-white">— Henrik Stæhr-Olsen, Founder of Wealth Trend Compass &amp; Former CFO, Giga A/S</span>
+                        <span>Historical backtests are no guarantee of future performance.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="pricing" class="py-16 bg-[#f1f5f4] border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-bold text-[#d97706] uppercase tracking-wider block mb-2">Transparent Membership • Start With 30 Days of WTC Pro Free</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-[#0f241d] mb-4">Choose the Plan That Matches Your Portfolio</h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">Every new member starts with 30 days of full WTC Pro access (no credit card, zero auto-billing). After 30 days, pick the tier that fits your capital—flat software pricing with 0% AUM fees.</p>
+
+                <div class="inline-flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
+                    <button type="button" id="wtcBillAnnual" onclick="setWtcBilling('annual')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#0f241d] text-white cursor-pointer">
+                        Annual Billing <span class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full text-[10px] ml-1">2 Months Free</span>
+                    </button>
+                    <button type="button" id="wtcBillMonthly" onclick="setWtcBilling('monthly')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 hover:text-[#0f241d] cursor-pointer">
                         Monthly Billing
                     </button>
-                    <button id="toggleAnnual" onclick="setBilling('annual')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all text-nordic-text hover:text-nordic-heading">
-                        Annual Billing <span class="bg-amberBrass-light text-amber-900 px-2 py-0.5 rounded-full text-[10px] ml-1">2 Months Free</span>
-                    </button>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-12">
-                <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-center mb-4">
-                            <h3 class="font-heading text-2xl font-bold text-nordic-heading">30-day Pro Trial &amp; Free Crew</h3>
-                            <span class="px-3 py-1 bg-tealAccent-light text-teal-800 rounded-full text-xs font-bold">No Credit Card</span>
-                        </div>
-                        <div class="text-3xl font-bold text-nordic-heading mb-1">
-                            €0 <span class="text-xs font-normal text-slate-400">/ 30-day full Pro trial, then Free Crew</span>
-                        </div>
-                        <span class="text-[11px] text-slate-400 block mb-6">Instant 1-click activation inside the Cockpit using only your email.</span>
-                        <ul class="space-y-3 text-xs text-nordic-text mb-8">
-                            <li class="flex items-center gap-2">
-                                <span class="text-tealAccent font-bold">✓</span>
-                                <span><strong>Days 1–30: Full Pro Captain Access</strong> (Live Barometer, all 11 Sectors &amp; Friday Email Briefing)</span>
-                            </li>
-                            <li class="flex items-center gap-2">
-                                <span class="text-tealAccent font-bold">✓</span>
-                                <span><strong>Zero Auto-Billing:</strong> No credit card required to start</span>
-                            </li>
-                            <li class="flex items-center gap-2">
-                                <span class="text-tealAccent font-bold">✓</span>
-                                <span><strong>Day 31+ (Free Crew):</strong> Top 3 benchmark rows &amp; 3 Ticker X-Ray lookups per session forever</span>
-                            </li>
-                        </ul>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 mb-8 items-stretch">
+                
+        <div class="rounded-3xl p-7 flex flex-col justify-between border border-slate-200 shadow-sm bg-white">
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <h3 class="font-heading text-2xl font-bold text-[#0f241d]">WTC Core</h3>
+                    <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700">Defense</span>
+                </div>
+                <p class="text-xs text-slate-600 mb-5 min-h-[34px]">Protect the pensions, funds &amp; ETFs you already own.</p>
+
+                <div class="mb-5 pb-5 border-b border-slate-100">
+                    <div class="flex items-baseline gap-1.5">
+                        <span class="text-3xl sm:text-4xl font-bold text-[#0f241d] wtc-tier-price"
+                              data-annual="€20"
+                              data-monthly="€24"
+                              data-annual-only="false">€20</span>
+                        <span class="text-xs text-slate-500 wtc-tier-unit"
+                              data-annual="/ md."
+                              data-monthly="/ mo"
+                              data-annual-only="false">/ mo</span>
                     </div>
-                    <a href="https://wealth-trend-compass.streamlit.app/?utm_source=landing_pricing_trial" target="_blank" rel="noopener" class="block text-center w-full py-3.5 rounded-xl bg-[#0F202D] hover:bg-slate-800 font-bold text-sm text-white border border-[#C59B43] shadow-sm transition-colors">
-                        🚀 Start 30-day Free Pro Trial (No Credit Card)
-                    </a>
+                    <div class="text-xs font-semibold text-amber-800 mt-1.5 wtc-tier-sub"
+                         data-annual="€240 / year (Save €48 — 2 months free)"
+                         data-monthly="Billed monthly. Cancel anytime. VAT incl.">€240 / year (Save €48 — 2 months free)</div>
                 </div>
 
-                <div class="bg-white rounded-3xl p-8 border-2 border-[#C59B43] shadow-xl relative flex flex-col justify-between">
-                    <div class="absolute top-0 right-0 bg-[#0F202D] text-[#C59B43] text-[10px] font-bold uppercase tracking-wider px-4 py-1.5 rounded-bl-2xl">
-                        FULL TELEMETRY ACCESS
-                    </div>
-                    <div>
-                        <div class="flex justify-between items-center mb-4">
-                            <h3 class="font-heading text-2xl font-bold text-nordic-heading">Pro Captain</h3>
-                            <span class="px-3 py-1 bg-amberBrass-light text-amber-900 rounded-full text-xs font-bold">Full Radar</span>
-                        </div>
-                        <div class="text-3xl font-bold text-nordic-heading mb-1">
-                            <span id="proPriceText">€24</span> <span id="proPeriodText" class="text-xs font-normal text-slate-400">/ month</span>
-                        </div>
-                        <span id="proBillingSubtext" class="text-[11px] text-slate-400 block mb-6">Billed monthly. Cancel anytime. VAT included.</span>
+                <ul class="space-y-3 text-xs sm:text-sm text-slate-700 mb-7">
+                    <li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Live Friday Risk Barometer (3 Macro Safety Checks)</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Global Sector &amp; Regional Compass (US &amp; EU UCITS)</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Unlimited Stock &amp; ETF X-Ray + Trailing Safety Floors</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Portfolio Watchlist &amp; Automated Friday 23:00 CET Briefing</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Danish Tax Compass &amp; SKAT Positivliste 2021–2026</span></li>
+                </ul>
+            </div>
 
-                        <ul class="space-y-3 text-xs text-nordic-text mb-6">
-                            <li class="flex items-center gap-2">
-                                <span class="text-tealAccent font-bold">✓</span>
-                                <span>Uninterrupted Live Friday 2-Minute Risk Barometer Telemetry</span>
-                            </li>
-                            <li class="flex items-center gap-2">
-                                <span class="text-tealAccent font-bold">✓</span>
-                                <span>Full Sector &amp; Regional Geography Compass (US &amp; EU UCITS)</span>
-                            </li>
-                            <li class="flex items-center gap-2">
-                                <span class="text-tealAccent font-bold">✓</span>
-                                <span>Unlimited Stock, ETF &amp; Fund X-Ray Lookups + Automated Friday Email Alerts</span>
-                            </li>
-                            <li class="flex items-center gap-2">
-                                <span class="text-tealAccent font-bold">✓</span>
-                                <span>Protected by 6-Digit Email Security Verification (Passwordless)</span>
-                            </li>
-                        </ul>
-
-                        <label class="flex items-start gap-2.5 text-[11px] text-nordic-text bg-slate-50 p-3 rounded-xl border border-slate-200 mb-4 cursor-pointer">
-                            <input type="checkbox" id="terms-consent-checkbox"
-                                   onchange="
-                                     const btn = document.getElementById('stripe-checkout-btn');
-                                     btn.style.opacity = this.checked ? '1' : '0.4';
-                                     btn.style.pointerEvents = this.checked ? 'auto' : 'none';
-                                   "
-                                   class="mt-0.5 cursor-pointer accent-tealAccent" />
-                            <span>
-                                I confirm that Wealth Trend Compass provides <strong>non-personalized macroeconomic telemetry only</strong> (no investment advice). I consent to immediate digital access and <strong>waive my 14-day EU right of withdrawal</strong> (no refunds).
-                            </span>
-                        </label>
-                    </div>
-
-                    <a id="stripe-checkout-btn"
-                       href="https://buy.stripe.com/00w7sD49p9VK9Zu9l2aVa02"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       style="opacity: 0.4; pointer-events: none;"
-                       class="block text-center w-full py-3.5 rounded-xl bg-tealAccent hover:bg-tealAccent-hover text-white font-bold text-sm shadow-md shadow-tealAccent/20 transition-all">
-                        Subscribe Monthly — €24 / month
-                    </a>
-
-                    <script>
-                    (function() {
-                        const priceEl = document.getElementById('proPriceText');
-                        const btnEl = document.getElementById('stripe-checkout-btn');
-                        const btnMonthlyToggle = document.getElementById('toggleMonthly');
-                        const btnAnnualToggle = document.getElementById('toggleAnnual');
-
-                        function syncStripeButton() {
-                            if (!priceEl || !btnEl) return;
-                            const isAnnual = priceEl.textContent.trim().includes('20');
-                            const params = new URLSearchParams(window.location.search);
-                            const refSource = params.get('ref') || params.get('utm_source') || 'landing_pricing';
-                            const cleanRef = refSource.replace(/[^a-zA-Z0-9_-]/g, '').substring(0, 40);
-                            if (isAnnual) {
-                                btnEl.href = 'https://buy.stripe.com/6oU14f8pFfg4gnS7cUaVa01?client_reference_id=' + cleanRef + '_annual';
-                                btnEl.textContent = 'Subscribe Annually — €240 / year (2 Months Free)';
-                            } else {
-                                btnEl.href = 'https://buy.stripe.com/00w7sD49p9VK9Zu9l2aVa02?client_reference_id=' + cleanRef + '_monthly';
-                                btnEl.textContent = 'Subscribe Monthly — €24 / month';
-                            }
-                        }
-
-                        if (btnMonthlyToggle) btnMonthlyToggle.addEventListener('click', () => setTimeout(syncStripeButton, 10));
-                        if (btnAnnualToggle) btnAnnualToggle.addEventListener('click', () => setTimeout(syncStripeButton, 10));
-                    })();
-                    </script>
+            <div class="space-y-2.5">
+                <a href="https://buy.stripe.com/6oU14f8pFfg4gnS7cUaVa01"
+                   data-cta-id="pricing_core_home_en"
+                   data-plan-tag="core_annual"
+                   data-annual-href="https://buy.stripe.com/6oU14f8pFfg4gnS7cUaVa01"
+                   data-monthly-href="https://buy.stripe.com/00w7sD49p9VK9Zu9l2aVa02"
+                   data-annual-label="Subscribe Core — €240 / year"
+                   data-monthly-label="Subscribe Core — €24 / month"
+                   data-stripe-annual="true"
+                   data-stripe-monthly="true"
+                   class="wtc-tier-cta block text-center w-full py-3.5 px-4 rounded-xl font-bold text-sm shadow-sm transition-all bg-[#0f241d] hover:bg-[#17362c] text-white border border-[#d97706]/60">
+                    Subscribe Core — €240 / year
+                </a>
+            </div>
+        </div>
+        <div class="rounded-3xl p-7 flex flex-col justify-between border-2 border-[#d97706] shadow-xl bg-white relative">
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <h3 class="font-heading text-2xl font-bold text-[#0f241d]">WTC Pro</h3>
+                    <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#0f241d] text-amber-300">Most Popular</span>
                 </div>
+                <p class="text-xs text-slate-600 mb-5 min-h-[34px]">Complete system: Downside defense + weekly trend discovery.</p>
+
+                <div class="mb-5 pb-5 border-b border-slate-100">
+                    <div class="flex items-baseline gap-1.5">
+                        <span class="text-3xl sm:text-4xl font-bold text-[#0f241d] wtc-tier-price"
+                              data-annual="€40"
+                              data-monthly="€48"
+                              data-annual-only="false">€40</span>
+                        <span class="text-xs text-slate-500 wtc-tier-unit"
+                              data-annual="/ md."
+                              data-monthly="/ mo"
+                              data-annual-only="false">/ mo</span>
+                    </div>
+                    <div class="text-xs font-semibold text-amber-800 mt-1.5 wtc-tier-sub"
+                         data-annual="€480 / year (Save €96 — 2 months free)"
+                         data-monthly="Billed monthly. Cancel anytime. VAT incl.">€480 / year (Save €96 — 2 months free)</div>
+                </div>
+
+                <ul class="space-y-3 text-xs sm:text-sm text-slate-700 mb-7">
+                    <li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Everything included in WTC Core</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Weekly Trend Ignition Screener (~560 S&amp;P 500, UCITS ETFs &amp; OMXC25)</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Currency &amp; Account Filters (USD, EUR, DKK, VSO/Holding, ASK)</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Built-in Macro Soft Lock &amp; Institutional Volume Ranking (OBV)</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Friday Top-Candidates Highlighted Directly in Cockpit</span></li>
+                </ul>
+            </div>
+
+            <div class="space-y-2.5">
+                <a href="https://wealth-trend-compass.streamlit.app/?lp=home_en&lang=en&cta=pricing_pro_trial_en"
+                   data-cta-id="pricing_pro_home_en"
+                   data-plan-tag="pro_annual"
+                   data-annual-href="https://wealth-trend-compass.streamlit.app/?lp=home_en&lang=en&cta=pricing_pro_trial_en"
+                   data-monthly-href="https://wealth-trend-compass.streamlit.app/?lp=home_en&lang=en&cta=pricing_pro_trial_en"
+                   data-annual-label="Start 30-Day Free Pro Trial →"
+                   data-monthly-label="Start 30-Day Free Pro Trial →"
+                   data-stripe-annual="false"
+                   data-stripe-monthly="false"
+                   class="wtc-tier-cta block text-center w-full py-3.5 px-4 rounded-xl font-bold text-sm shadow-sm transition-all bg-[#d97706] hover:bg-[#b45309] text-white">
+                    Start 30-Day Free Pro Trial →
+                </a>
+            </div>
+        </div>
+        <div class="rounded-3xl p-7 flex flex-col justify-between border border-slate-200 shadow-sm bg-white">
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <h3 class="font-heading text-2xl font-bold text-[#0f241d]">WTC Holding / Family</h3>
+                    <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700">Multi-User &amp; B2B</span>
+                </div>
+                <p class="text-xs text-slate-600 mb-5 min-h-[34px]">One corporate invoice for owners, spouses &amp; advisors.</p>
+
+                <div class="mb-5 pb-5 border-b border-slate-100">
+                    <div class="flex items-baseline gap-1.5">
+                        <span class="text-3xl sm:text-4xl font-bold text-[#0f241d] wtc-tier-price"
+                              data-annual="€74"
+                              data-monthly="€890"
+                              data-annual-only="true">€74</span>
+                        <span class="text-xs text-slate-500 wtc-tier-unit"
+                              data-annual="/ md."
+                              data-monthly="/ yr"
+                              data-annual-only="true">/ mo</span>
+                    </div>
+                    <div class="text-xs font-semibold text-amber-800 mt-1.5 wtc-tier-sub"
+                         data-annual="€890 / year (Annual corporate billing • VAT incl.)"
+                         data-monthly="Annual billing only (one corporate invoice). VAT incl.">€890 / year (Annual corporate billing • VAT incl.)</div>
+                </div>
+
+                <ul class="space-y-3 text-xs sm:text-sm text-slate-700 mb-7">
+                    <li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Everything included in WTC Pro</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Up to 5 Separate Logins on One Invoice (Owner, Spouse, CPA/Advisor)</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Separate Watchlists for Personal, Pension, VSO &amp; Holding Accounts</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>CSV Archive Export of Weekly Signals for Year-End Documentation</span></li><li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold mt-0.5">&#10003;</span><span>Priority Email Onboarding Support from Founder</span></li>
+                </ul>
+            </div>
+
+            <div class="space-y-2.5">
+                <a href="https://wealth-trend-compass.streamlit.app/?lp=home_en&lang=en&cta=pricing_family_trial_en"
+                   data-cta-id="pricing_family_home_en"
+                   data-plan-tag="family_annual"
+                   data-annual-href="https://wealth-trend-compass.streamlit.app/?lp=home_en&lang=en&cta=pricing_family_trial_en"
+                   data-monthly-href="https://wealth-trend-compass.streamlit.app/?lp=home_en&lang=en&cta=pricing_family_trial_en"
+                   data-annual-label="Start 30-Day Free Pro Trial →"
+                   data-monthly-label="Start 30-Day Free Pro Trial →"
+                   data-stripe-annual="false"
+                   data-stripe-monthly="false"
+                   class="wtc-tier-cta block text-center w-full py-3.5 px-4 rounded-xl font-bold text-sm shadow-sm transition-all bg-[#0f241d] hover:bg-[#17362c] text-white border border-[#d97706]/60">
+                    Start 30-Day Free Pro Trial →
+                </a>
+            </div>
+        </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-4">
+                <label class="flex items-start gap-3 text-xs text-slate-700 bg-white p-4 rounded-2xl border border-slate-200 cursor-pointer shadow-sm">
+                    <input type="checkbox" id="wtcPricingConsent" onchange="syncWtcPricingButtons()" class="mt-0.5 w-4 h-4 accent-[#0f241d] cursor-pointer shrink-0" />
+                    <span>I confirm that Wealth Trend Compass provides <strong>non-personalized macroeconomic data &amp; software only</strong> (no investment advice). I consent to immediate digital access and <strong>waive my 14-day EU right of withdrawal</strong>.</span>
+                </label>
+                <p class="text-center text-xs font-medium text-slate-600">
+                    CFO Perspective: On a €150,000 portfolio, WTC Pro (€480/yr) equals just 0.32%/yr—less than a quarter of a typical active bank fund.
+                </p>
             </div>
         </div>
     </section>
 
-    <!-- SKEPTIC'S & SEO FAQ ACCORDION -->
-    <section id="faq" class="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
-            <span class="text-xs font-bold text-tealAccent uppercase tracking-wider block mb-2">Common Questions</span>
-            <h2 class="text-3xl font-bold text-nordic-heading mb-4">Frequently Asked Questions</h2>
-            <p class="text-nordic-text text-sm">Everything you need to know about our financial weather telemetry.</p>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-14 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+            <span class="text-xs font-bold text-[#d97706] uppercase tracking-wider block mb-2">Common Questions</span>
+            <h2 class="text-3xl font-bold text-[#0f241d]">Frequently Asked Questions</h2>
         </div>
-
-        <div class="space-y-4">
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <button onclick="toggleFAQ(1)" class="w-full p-5 text-left flex justify-between items-center font-bold text-nordic-heading text-base focus:outline-none">
-                    <span>How does the 30-day free Pro trial work without a credit card?</span>
-                    <span id="faq-icon-1" class="text-tealAccent text-xl transition-transform">+</span>
-                </button>
-                <div id="faq-content-1" class="hidden p-5 pt-0 text-xs sm:text-sm text-nordic-text leading-relaxed border-t border-slate-100">
-                    Simply open the Cockpit and enter your email address in the left sidebar. You immediately unlock 30 days of full Pro Captain telemetry (including the Live Risk Barometer, all 11 Sectors, unlimited X-Ray lookups, and our Friday 23:00 CET email briefing). No credit card is required, and you will never be auto-charged.
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <button onclick="toggleFAQ(2)" class="w-full p-5 text-left flex justify-between items-center font-bold text-nordic-heading text-base focus:outline-none">
-                    <span>How much time does a weekly check take?</span>
-                    <span id="faq-icon-2" class="text-tealAccent text-xl transition-transform">+</span>
-                </button>
-                <div id="faq-content-2" class="hidden p-5 pt-0 text-xs sm:text-sm text-nordic-text leading-relaxed border-t border-slate-100">
-                    Around 2 minutes at the end of the week. You check the cockpit barometer and sector tables (or read your Friday night email summary).
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <button onclick="toggleFAQ(3)" class="w-full p-5 text-left flex justify-between items-center font-bold text-nordic-heading text-base focus:outline-none">
-                    <span>Do you manage my money, provide personalized advice, or connect to my bank?</span>
-                    <span id="faq-icon-3" class="text-tealAccent text-xl transition-transform">+</span>
-                </button>
-                <div id="faq-content-3" class="hidden p-5 pt-0 text-xs sm:text-sm text-nordic-text leading-relaxed border-t border-slate-100">
-                    No. Wealth Trend Compass is an automated financial data publisher and macroeconomic observation tool—not a financial adviser or asset manager.
-                </div>
+        <div class="space-y-3.5">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <button type="button" onclick="toggleFaq(1)" class="w-full p-5 text-left flex justify-between items-center font-bold text-[#0f241d] text-sm sm:text-base cursor-pointer">
+                <span>How does the 30-day free Pro trial work without a credit card?</span>
+                <span id="faq-ic-1" class="text-[#d97706] text-xl font-bold ml-4">+</span>
+            </button>
+            <div id="faq-body-1" class="hidden px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                Open the Cockpit and enter your email address. You immediately unlock 30 days of full WTC Pro access—including the Live Risk Barometer, Trend Ignition Screener, Portfolio Watchlist, and Friday 23:00 CET email briefing. No credit card is required and you are never auto-charged.
             </div>
         </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <button type="button" onclick="toggleFaq(2)" class="w-full p-5 text-left flex justify-between items-center font-bold text-[#0f241d] text-sm sm:text-base cursor-pointer">
+                <span>What is the difference between WTC Core and WTC Pro?</span>
+                <span id="faq-ic-2" class="text-[#d97706] text-xl font-bold ml-4">+</span>
+            </button>
+            <div id="faq-body-2" class="hidden px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                WTC Core (€240/yr) is built for defense: Market Weather, Sector Compass, Stock &amp; ETF X-Ray, and Portfolio Watchlist alerts for holdings you already own. WTC Pro (€480/yr) adds the weekly Trend Ignition Screener (~560 liquid S&amp;P 500 stocks, global UCITS ETFs, and OMXC25) to systematically surface new uptrends when macro weather is supportive.
+            </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <button type="button" onclick="toggleFaq(3)" class="w-full p-5 text-left flex justify-between items-center font-bold text-[#0f241d] text-sm sm:text-base cursor-pointer">
+                <span>Do you manage my money, provide investment advice, or connect to my bank?</span>
+                <span id="faq-ic-3" class="text-[#d97706] text-xl font-bold ml-4">+</span>
+            </button>
+            <div id="faq-body-3" class="hidden px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                No. Wealth Trend Compass is strictly an automated financial data and software publication (exempt under EU Regulation 2017/565, Article 9). Your capital always stays in your own brokerage or pension account, and all decisions remain yours.
+            </div>
+        </div></div>
     </section>
 
-    <!-- COMPREHENSIVE LEGAL & REGULATORY FOOTER -->
-    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 text-xs leading-relaxed">
+    <footer class="bg-[#0f241d] text-slate-300 py-12 border-t-2 border-[#d97706] text-xs leading-relaxed">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-800">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/15">
                 <div class="flex items-center gap-3">
-                    <img src="WTC_icon_500.jpg" alt="Wealth Trend Compass" class="w-10 h-10 rounded-full" />
+                    <img src="/WTC_icon_500.jpg" alt="Wealth Trend Compass" class="w-10 h-10 rounded-full" />
                     <div>
                         <span class="font-heading font-bold text-lg text-white block leading-none">Wealth Trend Compass</span>
-                        <span class="text-[11px] text-[#C59B43] font-medium">Quantitative Macroeconomic Telemetry &amp; Market Regime Analytics</span>
+                        <span class="text-[11px] text-amber-300 font-medium">Weekly Macroeconomic Telemetry &amp; Trend Discovery Software</span>
                     </div>
                 </div>
                 <div class="text-xs text-slate-300 md:text-right">
-                    <span class="text-slate-500 uppercase font-bold tracking-wider block text-[10px]">Domain Owner &amp; Registered Entity (wealthtrendcompass.com)</span>
-                    <span class="block text-slate-300 font-medium">HSO Management ApS / VIP Regnskab ApS (CVR: 10098521 &bull; EU VAT: DK10098521)</span>
-                    <span class="block text-slate-400">Skovholmsvej 18, 3300 Frederiksvaerk, Denmark &bull; <a href="mailto:support@wealthtrendcompass.com" class="text-teal-400 hover:underline transition-colors">support@wealthtrendcompass.com</a></span>
+                    <span class="text-slate-400 uppercase font-bold tracking-wider block text-[10px]">Domain Owner &amp; Registered Entity (wealthtrendcompass.com)</span>
+                    <span class="block text-white font-medium">HSO Management ApS / VIP Regnskab ApS (CVR: 10098521 &bull; EU VAT: DK10098521)</span>
+                    <span class="block text-slate-300">Skovholmsvej 18, 3300 Frederiksvaerk, Denmark &bull; <a href="mailto:support@wealthtrendcompass.com" class="text-amber-300 hover:underline">support@wealthtrendcompass.com</a></span>
                 </div>
             </div>
 
-            <div class="py-8 space-y-3 text-[11px] text-slate-400">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-200">Legal Disclaimer &amp; Regulatory Exemption Notice</h4>
-                <p>
-                    <strong class="text-slate-200">1. Statutory Licensing Exemption (Finanstilsynet / Danish FSA):</strong>
-                    Wealth Trend Compass (&ldquo;the Platform&rdquo;) is an automated financial data publisher providing uniform, impersonal market statistics to the public. Pursuant to <strong class="text-slate-200">Commission Delegated Regulation (EU) 2017/565, Article 9</strong>, general financial publications and impersonal data distributions issued exclusively to the public/subscribers are statutorily exempt from licensing and registration with the Danish Financial Supervisory Authority (<em>Finanstilsynet</em>).
-                </p>
-                <p>
-                    <strong class="text-slate-200">2. Reference Tickers &amp; Model Benchmarks:</strong>
-                    References to specific broad-market or money-market ETFs (such as SPY, SXR8.DE, IUSQ.DE, SGOV, SHY, and XEON.DE) serve solely as public asset-class benchmarks without regard to individual financial circumstances.
-                </p>
-                <p>
-                    <strong class="text-slate-200">3. Hypothetical Performance &amp; Risk Assumption:</strong>
-                    Historical regime backtests and crash simulations do not represent actual trading. <strong class="text-slate-300">Past performance is no guarantee of future results.</strong>
-                </p>
+            <div class="py-7 space-y-2.5 text-[11px] text-slate-300/90">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-white">Legal Disclaimer &amp; Regulatory Exemption Notice</h4>
+                <p>1. Statutory Licensing Exemption (EU Regulation 2017/565, Article 9 / Finanstilsynet): Wealth Trend Compass is an automated financial data and software publication providing uniform, impersonal market statistics to subscribers—not personalized investment or tax advice.</p>
+                <p>2. Reference Tickers &amp; Benchmarks: References to broad indices, stocks, or UCITS ETFs (such as SPY, SXR8.DE, IUSQ.DE, XEON.DE) serve solely as impersonal model benchmarks without regard to individual financial circumstances.</p>
+                <p>3. Hypothetical Performance &amp; Risk Assumption: Historical backtests and rolling portfolio simulations do not represent actual trading. Past performance is no guarantee of future results.</p>
             </div>
 
-            <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
-                <span>&copy; 2026 Wealth Trend Compass. All rights reserved.</span>
-                <div class="flex items-center gap-4 shrink-0">
-                    <a href="insights.html" class="hover:text-slate-300 underline">Weekly Regime Archive</a>
+            <div class="pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
+                <span>© 2026 Wealth Trend Compass. All rights reserved.</span>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="/screener.html" class="hover:text-slate-200 underline">Trend Screener</a>
                     <span>|</span>
-                    <a href="https://wealthtrendcompass.com/cfo-eftersyn.html?ref=footer_cfo_memo" data-forward-utm="true" data-cta-id="footer_cfo_memo" class="hover:text-slate-300 underline">CFO&rsquo;ens Formue-Eftersyn (DA)</a>
+                    <a href="/insights.html" class="hover:text-slate-200 underline">Weekly Regime Archive</a>
+                    
                     <span>|</span>
-                    <button type="button" onclick="openLegalModal('terms')" class="hover:text-slate-300 underline cursor-pointer">Terms of Service</button>
+                    <button type="button" onclick="openLegalModal('terms')" class="hover:text-slate-200 underline cursor-pointer">Terms of Service</button>
                     <span>|</span>
-                    <button type="button" onclick="openLegalModal('privacy')" class="hover:text-slate-300 underline cursor-pointer">Privacy Policy (GDPR)</button>
+                    <button type="button" onclick="openLegalModal('privacy')" class="hover:text-slate-200 underline cursor-pointer">Privacy Policy (GDPR)</button>
                     <span>|</span>
-                    <button type="button" onclick="openLegalModal('risk')" class="hover:text-slate-300 underline cursor-pointer">Full Risk Disclosure</button>
+                    <button type="button" onclick="openLegalModal('risk')" class="hover:text-slate-200 underline cursor-pointer">Full Risk Disclosure</button>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- INTERACTIVE SIGN-IN / 30-day FREE TRIAL MODAL -->
-    <div id="modalOverlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-slate-100">
-            <button type="button" onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl font-bold">✕</button>
-            <div class="text-center mb-6">
-                <img src="WTC_icon_500.jpg" alt="Wealth Trend Compass" class="w-14 h-14 rounded-full mx-auto mb-3 shadow-md" />
-                <h3 id="modalTitle" class="font-heading text-2xl font-bold text-nordic-heading">Start 30-day Free Pro Trial</h3>
-                <p id="modalSub" class="text-xs text-nordic-text mt-1">No credit card required. Enter your email inside the Cockpit sidebar for instant 1-click access.</p>
+    <!-- TRIAL / SIGN-IN MODAL -->
+    <div id="wtcTrialModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-slate-200">
+            <button type="button" onclick="closeTrialModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
+            <div class="text-center mb-5">
+                <img src="/WTC_icon_500.jpg" alt="Wealth Trend Compass" class="w-14 h-14 rounded-full mx-auto mb-3 shadow-sm" />
+                <h3 id="wtcModalTitle" class="font-heading text-2xl font-bold text-[#0f241d]">Start 30-Day Free Pro Trial</h3>
+                <p id="wtcModalSub" class="text-xs text-slate-600 mt-1.5">No credit card required. Enter your email inside the Cockpit for instant 1-click access.</p>
             </div>
-            <form onsubmit="handleModalSubmit(event)" class="space-y-4">
-                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs text-nordic-text space-y-1.5">
-                    <div class="font-bold text-nordic-heading">✓ 30 Days Full Pro Captain Telemetry (€0)</div>
-                    <div>✓ Live Friday Risk Barometer &amp; All 11 Sectors</div>
-                    <div>✓ Automated Friday 23:00 CET Email Briefing</div>
-                </div>
-                <button type="submit" id="modalSubmitBtn" class="w-full py-3.5 bg-[#0F202D] hover:bg-slate-800 text-white font-bold text-sm rounded-xl border border-[#C59B43] shadow-md transition-all cursor-pointer">
-                    🚀 Open Cockpit &amp; Start 30-day Free Trial
+            <div class="bg-[#faf8f5] p-4 rounded-2xl border border-slate-200 text-xs text-slate-700 space-y-1.5 mb-5">
+                <div class="font-bold text-[#0f241d]">✓ 30 Days Full WTC Pro Access (€0 — includes Trend Screener)</div>
+                <div>✓ Live Friday Market Weather &amp; Portfolio Watchlist</div>
+                <div>✓ Automated Friday 23:00 CET Email Briefing</div>
+            </div>
+            <button type="button" id="wtcModalSubmitBtn" onclick="submitTrialModal()" class="w-full py-3.5 bg-[#0f241d] hover:bg-[#17362c] text-white font-bold text-sm rounded-xl border border-[#d97706] shadow-md transition-all cursor-pointer">
+                Open Cockpit &amp; Start 30-Day Free Trial →
+            </button>
+            <div id="wtcModalTypoWrap" class="hidden text-center pt-3">
+                <button type="button" onclick="retryFreeXrayTypo()" class="text-[11px] text-slate-500 hover:text-[#0f241d] underline cursor-pointer">
+                    Had a typo / no match on your first input? Fix spelling once →
                 </button>
-                <div id="modalTypoResetWrap" class="hidden text-center pt-1">
-                    <button type="button" onclick="retryAfterHomepageTypo()" id="modalTypoResetBtn" class="text-[11px] text-slate-500 hover:text-tealAccent underline cursor-pointer">
-                        Had a typo / no match on your first input? Fix spelling once &rarr;
-                    </button>
-                </div>
-            </form>
+            </div>
         </div>
     </div>
 
-    <!-- LEGAL DOCUMENTS MODAL -->
-    <div id="legalModalOverlay" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl relative border border-slate-200">
+    <!-- LEGAL MODAL -->
+    <div id="wtcLegalModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200">
             <div class="p-6 border-b border-slate-100 flex items-center justify-between">
-                <h3 id="legalModalTitle" class="font-heading text-xl font-bold text-nordic-heading">Terms of Service</h3>
-                <button type="button" onclick="closeLegalModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">✕</button>
+                <h3 id="wtcLegalTitle" class="font-heading text-xl font-bold text-[#0f241d]">Terms</h3>
+                <button type="button" onclick="closeLegalModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
             </div>
-            <div id="legalModalBody" class="p-6 overflow-y-auto text-xs text-nordic-text space-y-4 leading-relaxed"></div>
+            <div id="wtcLegalBody" class="p-6 overflow-y-auto text-xs text-slate-700 space-y-3 leading-relaxed"></div>
             <div class="p-4 border-t border-slate-100 text-right">
-                <button type="button" onclick="closeLegalModal()" class="px-5 py-2 rounded-xl bg-tealAccent text-white font-bold text-xs">Close Window</button>
+                <button type="button" onclick="closeLegalModal()" class="px-5 py-2 rounded-xl bg-[#0f241d] text-white font-bold text-xs cursor-pointer">OK</button>
             </div>
         </div>
     </div>
 
-    <!-- JAVASCRIPT LOGIC -->
     <script>
-        let currentWeatherPhase = 0;
-        let currentBilling = 'monthly';
+        var WTC_BILLING_MODE = 'annual';
+        var WTC_PENDING_XRAY = '';
+        var WTC_MODAL_CFG = {"title": "Start 30-Day Free Pro Trial", "sub": "No credit card required. Enter your email inside the Cockpit for instant 1-click access.", "b1": "✓ 30 Days Full WTC Pro Access (€0 — includes Trend Screener)", "b2": "✓ Live Friday Market Weather & Portfolio Watchlist", "b3": "✓ Automated Friday 23:00 CET Email Briefing", "btn": "Open Cockpit & Start 30-Day Free Trial →", "typo": "Had a typo / no match on your first input? Fix spelling once →", "xray_gate_title": "Unlock Unlimited Stock & ETF X-Rays (30 Days Free)", "xray_gate_sub_prefix": "You used your 1 free guest lookup on ", "xray_gate_sub_suffix": ". Start your 30-day free WTC Pro trial with your email (no credit card) to inspect "};
 
-        const phaseData = [
-            {
-                name: "STATE: HIGH PRESSURE (FULL SAIL)",
-                sub: "Conditions optimal. Credit spreads tight. Supportive equity risk posture.",
-                tilt: "0.0° Level",
-                angle: 45,
-                vector: "100% Equity Tailwind / Growth Benchmark Posture",
-                safeHarbor: false,
-                card1: "100% Global Equity & Growth Fund Benchmark Alignment",
-                card2: "Maximum Growth Tier (Aggressive Equity Allocation Profile)",
-                card3: "Broad Equity Index Proxies (e.g., SPY / SXR8.DE as benchmarks)"
-            },
-            {
-                name: "STATE: SHIFTING WINDS (CAUTION / REEF SAILS)",
-                sub: "Early atmospheric divergence detected. Moderated cyclical benchmark posture.",
-                tilt: "5.5° Heel",
-                angle: 115,
-                vector: "70/30 Balanced Tilt / Reduced Cyclical Exposure",
-                safeHarbor: false,
-                card1: "Balanced Growth / Moderated Equity Benchmark Posture",
-                card2: "Moderate Risk Tier (Balanced Equity-to-Fixed-Income Ratio)",
-                card3: "Core Equity Proxies + Partial Short-Term Treasury Buffer"
-            },
-            {
-                name: "STATE: STORMY / LOW PRESSURE (DEFENSIVE)",
-                sub: "Low-pressure system active. Credit spreads widening. Defensive preservation posture.",
-                tilt: "14.0° Heavy Heel",
-                angle: 200,
-                vector: "30% Defensive Equity / 70% Safe Harbor Cash Proxies",
-                safeHarbor: true,
-                card1: "Capital Preservation / Stable Value & Low-Volatility Alignment",
-                card2: "Conservative Tier (Minimum Equity / Defensive Bond Profile)",
-                card3: "Short-Term Money Market / Treasury Proxies (e.g., SGOV / XEON.DE as benchmarks)"
-            },
-            {
-                name: "STATE: HURRICANE WARNING (FULL SAFE HARBOR)",
-                sub: "Systemic storm active! Maximum capital preservation mode (0% equity beta benchmark).",
-                tilt: "22.5° Severe Heel",
-                angle: 290,
-                vector: "100% Safe Harbor / Systemic Capital Preservation Mode",
-                safeHarbor: true,
-                card1: "100% Money Market / Stable Value Benchmark Posture",
-                card2: "Ultra-Conservative / Cash-Equivalent Preservation Tier",
-                card3: "100% Short-Duration Sovereign / Cash Proxies (0% Equity Beta)"
+        function setWtcBilling(mode) {
+            WTC_BILLING_MODE = mode;
+            var btnA = document.getElementById('wtcBillAnnual');
+            var btnM = document.getElementById('wtcBillMonthly');
+            if (btnA && btnM) {
+                btnA.className = (mode === 'annual')
+                    ? 'px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#0f241d] text-white cursor-pointer'
+                    : 'px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 hover:text-[#0f241d] cursor-pointer';
+                btnM.className = (mode === 'monthly')
+                    ? 'px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#0f241d] text-white cursor-pointer'
+                    : 'px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 hover:text-[#0f241d] cursor-pointer';
             }
-        ];
-
-        const cockpitCanvas = document.getElementById('cockpitCanvas');
-        const ctx = cockpitCanvas ? cockpitCanvas.getContext('2d') : null;
-        let waveOffset = 0;
-        let rainParticles = [];
-
-        for (let i = 0; i < 80; i++) {
-            rainParticles.push({
-                x: Math.random() * 800,
-                y: Math.random() * 500,
-                length: Math.random() * 15 + 10,
-                speed: Math.random() * 10 + 10
+            document.querySelectorAll('.wtc-tier-price').forEach(function (el) {
+                el.textContent = (mode === 'annual') ? el.dataset.annual : el.dataset.monthly;
             });
-        }
-
-        function resizeCockpitCanvas() {
-            if (!cockpitCanvas) return;
-            cockpitCanvas.width = cockpitCanvas.parentElement.clientWidth;
-            cockpitCanvas.height = cockpitCanvas.parentElement.clientHeight;
-        }
-        window.addEventListener('resize', resizeCockpitCanvas);
-        resizeCockpitCanvas();
-
-        function drawCockpit() {
-            if (!ctx) return;
-            const width = cockpitCanvas.width;
-            const height = cockpitCanvas.height;
-
-            ctx.clearRect(0, 0, width, height);
-
-            const phase = currentWeatherPhase;
-
-            ctx.save();
-            ctx.translate(width / 2, height / 2);
-            ctx.rotate(Math.sin(Date.now() * 0.0015) * 0.03 + (phase === 3 ? Math.sin(Date.now() * 0.005) * 0.04 : 0));
-            ctx.translate(-width / 2, -height / 2);
-
-            // 1. Sky Gradient
-            let skyGradient = ctx.createLinearGradient(0, 0, 0, height * 0.55);
-            if (phase === 0) {
-                skyGradient.addColorStop(0, '#38bdf8');
-                skyGradient.addColorStop(1, '#e0f2fe');
-            } else if (phase === 1) {
-                skyGradient.addColorStop(0, '#64748b');
-                skyGradient.addColorStop(1, '#cbd5e1');
-            } else if (phase === 2) {
-                skyGradient.addColorStop(0, '#334155');
-                skyGradient.addColorStop(1, '#64748b');
-            } else {
-                skyGradient.addColorStop(0, '#0f172a');
-                skyGradient.addColorStop(1, '#1e293b');
-            }
-            ctx.fillStyle = skyGradient;
-            ctx.fillRect(0, 0, width, height * 0.55);
-
-            // 2. Sun (Phase 0) or Lightning Flash (Phase 3)
-            if (phase === 0) {
-                ctx.beginPath();
-                ctx.arc(width * 0.75, height * 0.2, 35, 0, Math.PI * 2);
-                ctx.fillStyle = '#fef08a';
-                ctx.shadowColor = '#fde047';
-                ctx.shadowBlur = 20;
-                ctx.fill();
-                ctx.shadowBlur = 0;
-            } else if (phase === 3 && Math.random() < 0.04) {
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-                ctx.fillRect(0, 0, width, height * 0.55);
-            }
-
-            // 3. Sea Gradient & Waves
-            let seaGradient = ctx.createLinearGradient(0, height * 0.55, 0, height);
-            if (phase === 0) {
-                seaGradient.addColorStop(0, '#0284c7');
-                seaGradient.addColorStop(1, '#075985');
-            } else if (phase === 1) {
-                seaGradient.addColorStop(0, '#0369a1');
-                seaGradient.addColorStop(1, '#0c4a6e');
-            } else {
-                seaGradient.addColorStop(0, '#1e3a5f');
-                seaGradient.addColorStop(1, '#0f172a');
-            }
-            ctx.fillStyle = seaGradient;
-            ctx.fillRect(0, height * 0.55, width, height * 0.45);
-
-            waveOffset += (phase === 0 ? 0.03 : phase === 1 ? 0.06 : 0.12);
-            ctx.beginPath();
-            ctx.moveTo(0, height * 0.55);
-            for (let x = 0; x <= width; x += 20) {
-                let waveY = Math.sin(x * 0.015 + waveOffset) * (phase === 0 ? 6 : phase === 1 ? 12 : 24) + height * 0.55;
-                ctx.lineTo(x, waveY);
-            }
-            ctx.lineTo(width, height);
-            ctx.lineTo(0, height);
-            ctx.fillStyle = seaGradient;
-            ctx.fill();
-
-            // 4. Whitecaps, Rain & Safe Harbor Waypoint Beacon (Phases 2 & 3)
-            if (phase >= 2) {
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                for (let x = 10; x < width; x += 40) {
-                    let capY = Math.sin(x * 0.015 + waveOffset) * 20 + height * 0.55;
-                    ctx.moveTo(x, capY);
-                    ctx.lineTo(x + 15, capY - 3);
-                }
-                ctx.stroke();
-
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
-                ctx.lineWidth = 1.5;
-                ctx.beginPath();
-                rainParticles.forEach(p => {
-                    p.y += p.speed;
-                    p.x -= 2;
-                    if (p.y > height) {
-                        p.y = -20;
-                        p.x = Math.random() * width;
-                    }
-                    ctx.moveTo(p.x, p.y);
-                    ctx.lineTo(p.x - 5, p.y + p.length);
-                });
-                ctx.stroke();
-
-                const wpX = width * 0.2;
-                const wpY = height * 0.45;
-                ctx.fillStyle = '#C59B43';
-                ctx.beginPath();
-                ctx.arc(wpX, wpY, 8, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.strokeStyle = '#fef3c7';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.arc(wpX, wpY, 14 + Math.sin(Date.now() * 0.008) * 4, 0, Math.PI * 2);
-                ctx.stroke();
-
-                ctx.fillStyle = '#ffffff';
-                ctx.font = 'bold 10px sans-serif';
-                ctx.fillText('SAFE HARBOR WAYPOINT', wpX + 18, wpY + 4);
-            }
-
-            // 5. Cockpit Helm Arc
-            ctx.strokeStyle = 'rgba(226, 232, 240, 0.35)';
-            ctx.lineWidth = 6;
-            ctx.beginPath();
-            ctx.arc(width / 2, height * 1.3, height * 0.9, Math.PI, 0, false);
-            ctx.stroke();
-
-            ctx.restore();
-            requestAnimationFrame(drawCockpit);
-        }
-
-        function setWeatherPhase(index) {
-            currentWeatherPhase = index;
-            const data = phaseData[index];
-            document.querySelectorAll('.weather-btn').forEach((btn, i) => {
-                btn.className = (i === index)
-                    ? "weather-btn px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-tealAccent text-white border-tealAccent shadow-sm"
-                    : "weather-btn px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100";
+            document.querySelectorAll('.wtc-tier-unit').forEach(function (el) {
+                el.textContent = (mode === 'annual') ? el.dataset.annual : el.dataset.monthly;
             });
-            document.getElementById('hudRegimeText').innerText = data.name;
-            document.getElementById('hudSubText').innerText = data.sub;
-            document.getElementById('hudTiltText').innerText = data.tilt;
-            const safeHarborHUD = document.getElementById('safeHarborHUD');
-            if (data.safeHarbor) safeHarborHUD.classList.remove('hidden');
-            else safeHarborHUD.classList.add('hidden');
-            const barometerNeedle = document.getElementById('barometerNeedle');
-            if (barometerNeedle) barometerNeedle.style.transform = `rotate(${data.angle}deg)`;
-            document.getElementById('gaugeVectorText').innerText = data.vector;
-            document.getElementById('card1Action').innerText = data.card1;
-            document.getElementById('card2Action').innerText = data.card2;
-            document.getElementById('card3Action').innerText = data.card3;
+            document.querySelectorAll('.wtc-tier-sub').forEach(function (el) {
+                el.textContent = (mode === 'annual') ? el.dataset.annual : el.dataset.monthly;
+            });
+            syncWtcPricingButtons();
         }
 
-        const sliderPortfolio = document.getElementById('sliderPortfolio');
-        const sliderHorizon = document.getElementById('sliderHorizon');
-        const sliderCrash = document.getElementById('sliderCrash');
-        const chartCanvas = document.getElementById('chartCanvas');
-        const chartCtx = chartCanvas ? chartCanvas.getContext('2d') : null;
+        function syncWtcPricingButtons() {
+            var consentEl = document.getElementById('wtcPricingConsent');
+            var consented = consentEl ? consentEl.checked : false;
+            document.querySelectorAll('.wtc-tier-cta').forEach(function (btn) {
+                var isAnnual = (WTC_BILLING_MODE === 'annual');
+                var href = isAnnual ? btn.dataset.annualHref : btn.dataset.monthlyHref;
+                var label = isAnnual ? btn.dataset.annualLabel : btn.dataset.monthlyLabel;
+                var isStripe = (isAnnual ? btn.dataset.stripeAnnual : btn.dataset.stripeMonthly) === 'true';
 
-        function updateSimulator() {
-            const P = parseFloat(sliderPortfolio.value);
-            const N = parseInt(sliderHorizon.value);
-            const crashPct = parseInt(sliderCrash.value) / 100;
-            document.getElementById('valPortfolio').innerText = '$' + P.toLocaleString();
-            document.getElementById('valHorizon').innerText = N + ' Years';
-            document.getElementById('valCrash').innerText = '-' + (crashPct * 100) + '%';
-            const breakEvenGain = ((1 / (1 - crashPct)) - 1) * 100;
-            document.getElementById('mathCrashPct').innerText = '-' + (crashPct * 100) + '%';
-            document.getElementById('mathRecoveryPct').innerText = '+' + breakEvenGain.toFixed(1) + '%';
-
-            let unprotectedPoints = [P];
-            let protectedPoints = [P];
-            let unprotCurrent = P;
-            let protCurrent = P;
-            for (let year = 1; year <= N; year++) {
-                if (year % 6 === 0) {
-                    unprotCurrent *= (1 - crashPct);
-                    protCurrent *= 0.96;
+                btn.href = href;
+                btn.textContent = label;
+                if (isStripe) {
+                    btn.setAttribute('target', '_blank');
+                    btn.setAttribute('rel', 'noopener noreferrer');
+                    btn.style.opacity = consented ? '1' : '0.45';
+                    btn.style.pointerEvents = consented ? 'auto' : 'none';
                 } else {
-                    unprotCurrent *= 1.08;
-                    protCurrent *= 1.08;
+                    btn.removeAttribute('target');
+                    btn.style.opacity = '1';
+                    btn.style.pointerEvents = 'auto';
                 }
-                unprotectedPoints.push(unprotCurrent);
-                protectedPoints.push(protCurrent);
-            }
-            document.getElementById('resUnprotected').innerText = '$' + Math.round(unprotCurrent).toLocaleString();
-            document.getElementById('resProtected').innerText = '$' + Math.round(protCurrent).toLocaleString();
-            drawChart(unprotectedPoints, protectedPoints, N);
-        }
-
-        function drawChart(unprotected, protectedData, years) {
-            if (!chartCtx || !chartCanvas) return;
-            chartCanvas.width = chartCanvas.parentElement.clientWidth;
-            chartCanvas.height = chartCanvas.parentElement.clientHeight;
-            const w = chartCanvas.width;
-            const h = chartCanvas.height;
-            chartCtx.clearRect(0, 0, w, h);
-            const padding = 40;
-            const maxVal = Math.max(...unprotected, ...protectedData) * 1.1;
-            const getX = (idx) => padding + (idx / years) * (w - padding * 2);
-            const getY = (val) => h - padding - (val / maxVal) * (h - padding * 2);
-
-            chartCtx.strokeStyle = '#94a3b8';
-            chartCtx.lineWidth = 3;
-            chartCtx.beginPath();
-            unprotected.forEach((val, i) => { if (i === 0) chartCtx.moveTo(getX(i), getY(val)); else chartCtx.lineTo(getX(i), getY(val)); });
-            chartCtx.stroke();
-
-            chartCtx.strokeStyle = '#0d9488';
-            chartCtx.lineWidth = 4;
-            chartCtx.beginPath();
-            protectedData.forEach((val, i) => { if (i === 0) chartCtx.moveTo(getX(i), getY(val)); else chartCtx.lineTo(getX(i), getY(val)); });
-            chartCtx.stroke();
-        }
-
-        if (sliderPortfolio && sliderHorizon && sliderCrash) {
-            sliderPortfolio.addEventListener('input', updateSimulator);
-            sliderHorizon.addEventListener('input', updateSimulator);
-            sliderCrash.addEventListener('input', updateSimulator);
-        }
-
-        function setBilling(type) {
-            currentBilling = type;
-            const btnMonthly = document.getElementById('toggleMonthly');
-            const btnAnnual = document.getElementById('toggleAnnual');
-            const priceText = document.getElementById('proPriceText');
-            const subtext = document.getElementById('proBillingSubtext');
-            if (type === 'annual') {
-                btnAnnual.className = "px-4 py-2 rounded-xl text-xs font-bold transition-all bg-tealAccent text-white";
-                btnMonthly.className = "px-4 py-2 rounded-xl text-xs font-bold transition-all text-nordic-text hover:text-nordic-heading";
-                priceText.innerText = "€20";
-                subtext.innerText = "Billed annually (€240/yr - Save 2 Months Free). VAT included.";
-            } else {
-                btnMonthly.className = "px-4 py-2 rounded-xl text-xs font-bold transition-all bg-tealAccent text-white";
-                btnAnnual.className = "px-4 py-2 rounded-xl text-xs font-bold transition-all text-nordic-text hover:text-nordic-heading";
-                priceText.innerText = "€24";
-                subtext.innerText = "Billed monthly. Cancel anytime. VAT included.";
+            });
+            if (window.WTC && window.WTC.decorateLinks) {
+                window.WTC.decorateLinks();
             }
         }
 
-        function toggleFAQ(id) {
-            const content = document.getElementById(`faq-content-${id}`);
-            const icon = document.getElementById(`faq-icon-${id}`);
-            if (content.classList.contains('hidden')) {
-                content.classList.remove('hidden');
-                icon.innerText = '−';
-            } else {
-                content.classList.add('hidden');
-                icon.innerText = '+';
-            }
-        }
-
-        window._pendingXrayTicker = '';
-
-        function openModal(mode) {
-            const typoWrap = document.getElementById('modalTypoResetWrap');
+        function openTrialModal(mode) {
+            var typoWrap = document.getElementById('wtcModalTypoWrap');
             if (mode !== 'xray_gate') {
-                window._pendingXrayTicker = '';
-                const mTitle = document.getElementById('modalTitle');
-                const mSub = document.getElementById('modalSub');
-                if (mTitle) mTitle.innerText = 'Start 30-day Free Pro Trial';
-                if (mSub) mSub.innerText = 'No credit card required. Enter your email inside the Cockpit for instant 1-click access.';
+                WTC_PENDING_XRAY = '';
+                document.getElementById('wtcModalTitle').textContent = WTC_MODAL_CFG.title;
+                document.getElementById('wtcModalSub').textContent = WTC_MODAL_CFG.sub;
                 if (typoWrap) typoWrap.classList.add('hidden');
             } else if (typoWrap) {
-                let typoUsed = null;
-                try { typoUsed = localStorage.getItem('wtc_free_xray_typo_used'); } catch (err) {}
-                if (!typoUsed) {
-                    typoWrap.classList.remove('hidden');
-                } else {
-                    typoWrap.classList.add('hidden');
-                }
+                var used = null;
+                try { used = localStorage.getItem('wtc_free_xray_typo_used'); } catch (e) {}
+                typoWrap.classList.toggle('hidden', Boolean(used));
             }
-            document.getElementById('modalOverlay').classList.remove('hidden');
+            document.getElementById('wtcTrialModal').classList.remove('hidden');
         }
 
-        function retryAfterHomepageTypo() {
-            const corrected = window._pendingXrayTicker;
-            try {
-                localStorage.setItem('wtc_free_xray_typo_used', '1');
-                localStorage.removeItem('wtc_free_xray_ticker');
-            } catch (err) {}
-            window._pendingXrayTicker = '';
-            closeModal();
-            if (corrected) {
-                const inp = document.getElementById('freeXrayInput');
-                if (inp) inp.value = corrected;
-                handleFreeXrayLookup(new Event('submit'));
-            }
+        function closeTrialModal() {
+            document.getElementById('wtcTrialModal').classList.add('hidden');
         }
-        function closeModal() {
-            document.getElementById('modalOverlay').classList.add('hidden');
-        }
-        function handleModalSubmit(e) {
-            e.preventDefault();
-            closeModal();
-            const params = new URLSearchParams(window.location.search);
-            let savedRef = null;
-            try { savedRef = sessionStorage.getItem('wtc_ref_source'); } catch (err) {}
-            const ref = params.get('ref') || params.get('utm_source') || savedRef || 'landing_modal';
-            const targetUrl = new URL('https://wealth-trend-compass.streamlit.app/');
-            params.forEach((val, key) => targetUrl.searchParams.set(key, val));
-            targetUrl.searchParams.set('ref', ref);
-            if (!targetUrl.searchParams.has('utm_source')) {
-                targetUrl.searchParams.set('utm_source', ref);
+
+        function submitTrialModal() {
+            var btn = document.getElementById('wtcModalSubmitBtn');
+            if (btn) btn.disabled = true;
+            var extra = { cta: WTC_PENDING_XRAY ? 'hero_free_xray_second_lookup' : 'modal_trial' };
+            if (WTC_PENDING_XRAY) extra.pending_xray = WTC_PENDING_XRAY;
+            var url = window.WTC ? window.WTC.buildCockpitUrl(extra) : 'https://wealth-trend-compass.streamlit.app/';
+            WTC_PENDING_XRAY = '';
+            closeTrialModal();
+            if (window.WTC && window.WTC.pushEventAndNavigate) {
+                window.WTC.pushEventAndNavigate({
+                    event: 'start_trial_click',
+                    cta_location: extra.cta,
+                    traffic_source: window.WTC.getActiveRef()
+                }, url, false);
+            } else {
+                window.location.href = url;
             }
-            if (window._pendingXrayTicker) {
-                targetUrl.searchParams.set('pending_xray', window._pendingXrayTicker);
-                targetUrl.searchParams.set('cta', 'hero_free_xray_second_lookup');
-                window._pendingXrayTicker = '';
-            }
-            window.open(targetUrl.toString(), "_blank", "noopener");
         }
 
         function triggerQuickXray(symbol) {
-            const inp = document.getElementById('freeXrayInput');
+            var inp = document.getElementById('freeXrayInput');
             if (inp) {
                 inp.value = symbol;
                 handleFreeXrayLookup(new Event('submit'));
@@ -1665,88 +724,78 @@
 
         function handleFreeXrayLookup(e) {
             if (e && e.preventDefault) e.preventDefault();
-            const inp = document.getElementById('freeXrayInput');
+            var inp = document.getElementById('freeXrayInput');
             if (!inp) return;
-
-            const rawVal = inp.value.trim().replace(/[^a-zA-Z0-9.\-^& ]/g, '').replace(/\s+/g, ' ').substring(0, 32);
-            if (!rawVal) {
-                inp.focus();
-                return;
-            }
-            const cleanQuery = rawVal.includes(' ') ? rawVal : rawVal.toUpperCase();
-            const normKey = cleanQuery.toUpperCase();
-
-            let prevUsed = null;
+            var rawVal = inp.value.trim().replace(/[^a-zA-Z0-9.\-^& ]/g, '').replace(/\s+/g, ' ').substring(0, 32);
+            if (!rawVal) { inp.focus(); return; }
+            var cleanQuery = rawVal.indexOf(' ') !== -1 ? rawVal : rawVal.toUpperCase();
+            var prevUsed = null;
             try { prevUsed = localStorage.getItem('wtc_free_xray_ticker'); } catch (err) {}
-
-            if (prevUsed && prevUsed.toUpperCase() !== normKey) {
-                window._pendingXrayTicker = cleanQuery;
-                const mTitle = document.getElementById('modalTitle');
-                const mSub = document.getElementById('modalSub');
-                if (mTitle) mTitle.innerText = 'Unlock Unlimited Stock & ETF X-Rays (30 Days Free)';
-                if (mSub) mSub.innerText = 'You used your 1 free guest lookup on ' + prevUsed + '. Start your 30-day free Pro Captain trial with your email (no credit card) to inspect ' + cleanQuery + ' and track its Weekly Safety Floor.';
-                openModal('xray_gate');
+            if (prevUsed && prevUsed.toUpperCase() !== cleanQuery.toUpperCase()) {
+                WTC_PENDING_XRAY = cleanQuery;
+                document.getElementById('wtcModalTitle').textContent = WTC_MODAL_CFG.xray_gate_title;
+                document.getElementById('wtcModalSub').textContent =
+                    WTC_MODAL_CFG.xray_gate_sub_prefix + prevUsed + WTC_MODAL_CFG.xray_gate_sub_suffix + cleanQuery + '.';
+                openTrialModal('xray_gate');
                 return;
             }
-
             try { localStorage.setItem('wtc_free_xray_ticker', cleanQuery); } catch (err) {}
+            var targetUrl = window.WTC
+                ? window.WTC.buildCockpitUrl({ free_xray: cleanQuery, cta: 'hero_free_xray' })
+                : 'https://wealth-trend-compass.streamlit.app/?free_xray=' + encodeURIComponent(cleanQuery);
 
-            const currentParams = new URLSearchParams(window.location.search);
-            let savedRef = null;
-            try { savedRef = sessionStorage.getItem('wtc_ref_source'); } catch (err) {}
-            const activeSource = currentParams.get('utm_source') || currentParams.get('ref') || savedRef || 'landing_free_xray';
-
-            const isDanishHint = (
-                normKey.endsWith('.CO') ||
-                normKey.startsWith('DK00') ||
-                (navigator.language && navigator.language.toLowerCase().startsWith('da'))
-            );
-
-            const targetUrl = new URL('https://wealth-trend-compass.streamlit.app/');
-            currentParams.forEach((val, key) => targetUrl.searchParams.set(key, val));
-            targetUrl.searchParams.set('free_xray', cleanQuery);
-            targetUrl.searchParams.set('cta', 'hero_free_xray');
-            if (!targetUrl.searchParams.has('utm_source')) {
-                targetUrl.searchParams.set('utm_source', activeSource);
+            if (window.WTC && window.WTC.pushEventAndNavigate) {
+                window.WTC.pushEventAndNavigate({
+                    event: 'free_xray_lookup_submit',
+                    xray_ticker: cleanQuery,
+                    traffic_source: window.WTC.getActiveRef()
+                }, targetUrl, false);
+            } else {
+                window.location.href = targetUrl;
             }
-            if (isDanishHint && !targetUrl.searchParams.has('lang')) {
-                targetUrl.searchParams.set('lang', 'da');
-            }
-
-            window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push({
-                'event': 'free_xray_lookup_submit',
-                'xray_ticker': cleanQuery,
-                'traffic_source': activeSource
-            });
-
-            window.open(targetUrl.toString(), '_blank', 'noopener');
         }
 
-        const legalTexts = {
-            terms: { title: "Terms of Service", html: `<p>Operated by HSO Management ApS / VIP Regnskab ApS (CVR/VAT: DK10098521), Skovholmsvej 18, 3300 Frederiksvaerk, Denmark. Wealth Trend Compass is an automated financial data publisher exempt under EU Regulation 2017/565 Art. 9.</p>` },
-            privacy: { title: "Privacy Policy (GDPR)", html: `<p>Data Controller: HSO Management ApS / VIP Regnskab ApS (CVR: 10098521). We process only email, name, and subscription metadata via Stripe and Resend.</p>` },
-            risk: { title: "Full Risk Disclosure", html: `<p>Investing involves substantial risk of loss. Past performance and hypothetical simulations do not guarantee future results.</p>` }
+        function retryFreeXrayTypo() {
+            var corrected = WTC_PENDING_XRAY;
+            try {
+                localStorage.setItem('wtc_free_xray_typo_used', '1');
+                localStorage.removeItem('wtc_free_xray_ticker');
+            } catch (e) {}
+            WTC_PENDING_XRAY = '';
+            closeTrialModal();
+            if (corrected) {
+                var inp = document.getElementById('freeXrayInput');
+                if (inp) inp.value = corrected;
+                handleFreeXrayLookup(new Event('submit'));
+            }
+        }
+
+        function toggleFaq(idx) {
+            var el = document.getElementById('faq-body-' + idx);
+            var ic = document.getElementById('faq-ic-' + idx);
+            if (!el) return;
+            var hidden = el.classList.contains('hidden');
+            el.classList.toggle('hidden', !hidden);
+            if (ic) ic.textContent = hidden ? '−' : '+';
+        }
+
+        var WTC_LEGAL = {
+            terms: { title: 'Terms of Service', body: '<p>Operated by HSO Management ApS / VIP Regnskab ApS (CVR/VAT: DK10098521), Skovholmsvej 18, 3300 Frederiksvaerk, Denmark. Wealth Trend Compass is an automated financial data and software publication exempt under EU Regulation 2017/565, Article 9.</p>' },
+            privacy: { title: 'Privacy Policy (GDPR)', body: '<p>Data Controller: HSO Management ApS / VIP Regnskab ApS (CVR: 10098521). We process only email, name, and subscription metadata via Stripe and Resend for account delivery and weekly Friday briefings.</p>' },
+            risk: { title: 'Full Risk Disclosure', body: '<p>Investing involves substantial risk of loss. Historical backtests and rolling portfolio simulations do not guarantee future performance.</p>' }
         };
 
-        function openLegalModal(type) {
-            const modal = document.getElementById('legalModalOverlay');
-            document.getElementById('legalModalTitle').innerText = legalTexts[type].title;
-            document.getElementById('legalModalBody').innerHTML = legalTexts[type].html;
-            modal.classList.remove('hidden');
+        function openLegalModal(k) {
+            document.getElementById('wtcLegalTitle').textContent = WTC_LEGAL[k].title;
+            document.getElementById('wtcLegalBody').innerHTML = WTC_LEGAL[k].body;
+            document.getElementById('wtcLegalModal').classList.remove('hidden');
         }
         function closeLegalModal() {
-            document.getElementById('legalModalOverlay').classList.add('hidden');
+            document.getElementById('wtcLegalModal').classList.add('hidden');
         }
 
-        window.addEventListener('load', () => {
-            resizeCockpitCanvas();
-            drawCockpit();
-            setWeatherPhase(2);
-            setBilling('annual');
-            const btnAnnualEl = document.getElementById('toggleAnnual');
-            if (btnAnnualEl) btnAnnualEl.click();
-            if (typeof updateSimulator === 'function' && sliderPortfolio) updateSimulator();
+        document.addEventListener('DOMContentLoaded', function () {
+            setWtcBilling('annual');
         });
     </script>
 </body>

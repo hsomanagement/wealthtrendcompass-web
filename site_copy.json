@@ -1,0 +1,749 @@
+{
+  "en": {
+    "lang": "en",
+    "locale_prefix": "",
+    "other_lang_label": "🇩🇰 DA",
+    "other_lang_home": "/da/",
+    "other_lang_screener": "/da/screener.html",
+    "home_href": "/",
+    "screener_href": "/screener.html",
+    "insights_href": "/insights.html",
+    "nav": {
+      "brand_sub": "Weekly Market Weather & Trend Screener",
+      "home": "Market Weather",
+      "screener": "Trend Screener",
+      "insights": "Track Record",
+      "pricing": "Pricing",
+      "signin": "Sign In",
+      "cta": "Start 30-Day Free Trial"
+    },
+    "lang_hint": {
+      "show": true,
+      "text": "Foretrækker du dansk (inkl. VSO, Holding & SKATs Positivliste 2026)?",
+      "cta": "Skift til dansk →",
+      "href": "/da/"
+    },
+    "home": {
+      "meta_title": "Wealth Trend Compass | Weekly Market Weather & Trend Ignition Screener",
+      "meta_desc": "Calm 5-minute Friday cockpit for serious investors. Protect capital with 3 weekly macro safety checks and spot institutional trends across S&P 500 and global UCITS ETFs. 30-day free Pro trial, no credit card.",
+      "canonical": "https://wealthtrendcompass.com/",
+      "hero_badge": "Defense + Offense • 5-Minute Friday Routine • 30-Day Free Pro Trial",
+      "hero_h1": "Protect Your Capital in Market Storms — And Follow Institutional Trends When Skies Clear.",
+      "hero_sub": "One calm weekly cockpit built for self-directed investors, pensions, and holding companies. Measure the 3 macro safety checks, monitor trailing weekly safety floors, and scan ~560 liquid stocks & UCITS ETFs every Friday at 23:00 CET.",
+      "hero_cta_primary": "Start 30-Day Free Pro Trial (No Credit Card)",
+      "hero_cta_secondary": "Explore the Trend Screener →",
+      "hero_trust": "No credit card required • Full WTC Pro access for 30 days • Cancel or walk away with zero auto-billing",
+      "xray_badge": "1 Free Instant Stock & ETF X-Ray — No Login Required",
+      "xray_sub_badge": "Live Weekly Safety Floor & Institutional Interest",
+      "xray_placeholder": "Enter ticker, company, or ISIN (e.g. NVDA, SXR8.DE, SPY, NOVO-B.CO)...",
+      "xray_btn": "Run Free X-Ray →",
+      "xray_try": "Try 1 click:",
+      "pillars_kicker": "Complete Two-Engine Architecture",
+      "pillars_h2": "Two Disciplines, One 5-Minute Friday Check",
+      "pillars_sub": "Most tools only tell you what to buy—never when to step aside. Wealth Trend Compass combines objective downside defense with rule-based trend discovery.",
+      "pillar_1_tag": "ENGINE 01 • DEFENSE",
+      "pillar_1_title": "Market Weather & Portfolio Guard",
+      "pillar_1_body": "Evaluates 3 institutional safety checks every Friday close (Corporate Debt Health, Stock Market Breadth, and Crash Insurance) alongside a one-way trailing Weekly Safety Floor under every holding you own.",
+      "pillar_1_bullets": [
+        "Clear 0/3 to 3/3 Market Weather posture across pensions, bank pools, and ETF accounts",
+        "Trailing Weekly Safety Floor that only ratchets upward during uptrends",
+        "Automated Friday 23:00 CET email briefing on your own watchlist"
+      ],
+      "pillar_1_link_text": "View 19-Year Defense Track Record →",
+      "pillar_1_link_href": "/insights.html#backtest-track-record",
+      "pillar_2_tag": "ENGINE 02 • OFFENSE (WTC PRO)",
+      "pillar_2_title": "WTC Trend Ignition Screener",
+      "pillar_2_body": "Scans ~560 liquid instruments (Full S&P 500, Global Accumulating UCITS ETFs, and OMXC25) to surface healthy weekly uptrends backed by institutional accumulation—and automatically locks down during market storms.",
+      "pillar_2_bullets": [
+        "Hard weekly quality filter: uptrend, institutional volume (OBV), sector tailwind, and floor margin",
+        "Built-in Soft Lock pauses new ideas when macro weather turns stormy",
+        "2022–2026 S&P 500 test: +205.5% across 107 stocks with zero MAG7 in top 10"
+      ],
+      "pillar_2_link_text": "See Screener Methodology & Cases →",
+      "pillar_2_link_href": "/screener.html",
+      "cfo_memo_show": false,
+      "backtest_badge": "19-Year Global Defense Backtest (2007–2026)",
+      "backtest_h2": "Ride the Long-Term Uptrend — Seek Shelter When the Hurricane Hits.",
+      "backtest_p1": "Across our 2007–2026 backtest on an equal-weighted 7-ETF global portfolio (~43% US exposure), Wealth Trend Compass delivered +258.0% total return (+114.8 pp ahead of static 60/40 and +139.0 pp ahead of 50/50) with a lower maximum drawdown (-23.7%) than both.",
+      "backtest_p2": "Honest trade-off: WTC is built for structural compounding and deep storms—not every minor dip. On brief, shallow pullbacks, a static portfolio can finish slightly ahead.",
+      "backtest_cta_primary": "Start 30-Day Free Trial →",
+      "backtest_cta_secondary": "Full 2007–2026 Crisis Breakdown →",
+      "backtest_caption": "Equal-weighted 7-ETF global equity benchmark (Jan 2007 – Nov 2026): WTC (+258.0% / -23.7% DD) vs. 60/40 (+143.2% / -36.1% DD), 50/50 (+119.0% / -29.9% DD), and 100% equities (+241.6% / -57.4% DD).",
+      "mandate_kicker": "Structural Market Flaw",
+      "mandate_h2": "The Mandate Trap: Why Bank Funds Can't Step on the Brakes",
+      "mandate_sub": "Institutional funds and pension pools are legally bound by prospectus mandates to stay invested through -30% to -50% drawdowns—while charging 1.2%–2.0% every year.",
+      "mandate_left_badge": "HANDS TIED BY MANDATE",
+      "mandate_left_title": "The Institutional Supertanker",
+      "mandate_left_body": "Active bank funds and high-growth pension pools must remain 80%–100% invested in equities regardless of widening credit spreads or collapsing breadth.",
+      "mandate_left_bullets": [
+        "Cannot move to 100% cash even when systemic crash sensors flash red",
+        "Charges ongoing percentage fees on your total wealth every single year",
+        "A -33% drop requires a +50% gain just to get back to break-even"
+      ],
+      "mandate_right_badge": "5-MINUTE FRIDAY CHECK",
+      "mandate_right_title": "Your Self-Directed Speedboat",
+      "mandate_right_body": "Your money always stays in your own brokerage, pension, or corporate account. You get institutional weekly telemetry for a flat software fee.",
+      "mandate_right_bullets": [
+        "Clear Friday evening readings across macro risk, sectors, and individual holdings",
+        "Zero assets-under-management fees—flat annual software pricing",
+        "Objective trailing safety floors remove guesswork and emotion"
+      ],
+      "founder_badge": "Why I Built Wealth Trend Compass",
+      "founder_role": "Founder • Former CFO, Giga A/S",
+      "founder_p1": "\"Joining Giga A/S as CFO in 1999, I helped lead the company's 10 billion DKK (~$1.25B) acquisition by Intel in 2000. Shortly after, during the dot-com downturn, I experienced firsthand how a bank-managed portfolio rides a severe market drop all the way down—with no objective risk warnings and no capital-preservation plan.\"",
+      "founder_p2": "\"After years in Private Banking receiving mediocre stock suggestions and zero structured guidance before major corrections, I cancelled the agreement and built my own rule-based weekly framework. Treating cash as an active position during market storms—and rotating only into structurally supported uptrends—eliminated the deepest drawdowns.\"",
+      "founder_p3": "\"When friends and fellow executives asked if they could use the same weekly cockpit for their own portfolios, Wealth Trend Compass was born.\"",
+      "founder_sig": "— Henrik Stæhr-Olsen, Founder of Wealth Trend Compass & Former CFO, Giga A/S",
+      "founder_note": "Historical backtests are no guarantee of future performance.",
+      "faq_kicker": "Common Questions",
+      "faq_h2": "Frequently Asked Questions",
+      "faqs": [
+        {
+          "q": "How does the 30-day free Pro trial work without a credit card?",
+          "a": "Open the Cockpit and enter your email address. You immediately unlock 30 days of full WTC Pro access—including the Live Risk Barometer, Trend Ignition Screener, Portfolio Watchlist, and Friday 23:00 CET email briefing. No credit card is required and you are never auto-charged."
+        },
+        {
+          "q": "What is the difference between WTC Core and WTC Pro?",
+          "a": "WTC Core (€240/yr) is built for defense: Market Weather, Sector Compass, Stock & ETF X-Ray, and Portfolio Watchlist alerts for holdings you already own. WTC Pro (€480/yr) adds the weekly Trend Ignition Screener (~560 liquid S&P 500 stocks, global UCITS ETFs, and OMXC25) to systematically surface new uptrends when macro weather is supportive."
+        },
+        {
+          "q": "Do you manage my money, provide investment advice, or connect to my bank?",
+          "a": "No. Wealth Trend Compass is strictly an automated financial data and software publication (exempt under EU Regulation 2017/565, Article 9). Your capital always stays in your own brokerage or pension account, and all decisions remain yours."
+        }
+      ]
+    },
+    "screener": {
+      "meta_title": "WTC Trend Ignition Screener | Weekly Institutional Trend Discovery",
+      "meta_desc": "Rule-based weekly trend screener across ~560 liquid S&P 500 stocks, global accumulating UCITS ETFs, and OMXC25. Built-in macro Soft Lock and trailing weekly safety floors. 30-day free trial.",
+      "canonical": "https://wealthtrendcompass.com/screener.html",
+      "hero_badge": "WTC Pro • Weekly Trend Ignition Screener • Friday Close Only",
+      "hero_h1": "Know What to Buy When the Skies Clear — Without Chasing Headlines.",
+      "hero_sub": "Every Friday at 23:00 CET, our rule-based engine scans ~560 liquid stocks and global UCITS ETFs to highlight structurally sound uptrends backed by institutional volume—and locks itself down automatically when market weather turns stormy.",
+      "hero_cta_primary": "Try Trend Screener Free for 30 Days →",
+      "hero_cta_secondary": "See 2022–2026 Reference Cases ↓",
+      "hero_trust": "Included in your 30-day free WTC Pro trial • No credit card • ~5 minutes every Friday",
+      "univ_kicker": "Curated Liquid Universe (~560 Instruments)",
+      "univ_h2": "Less Noise. Only Liquid, Institutional-Grade Markets.",
+      "univ_sub": "We deliberately exclude illiquid small-caps and choppy mid-cap noise. Every instrument is filterable by currency (USD, EUR, DKK) to avoid unnecessary FX fees.",
+      "univ_cards": [
+        {
+          "tag": "USD • ~500 STOCKS",
+          "title": "Full S&P 500",
+          "body": "Broad US sector rotation across all 11 GICS sectors. Aligned 1:1 with our US macro weather and institutional sector breadth model."
+        },
+        {
+          "tag": "EUR • ~30–35 ETFs",
+          "title": "Global Accumulating UCITS ETFs",
+          "body": "Covers US, World, Europe, Japan/Asia, and key sectors—all traded in EUR with zero dividend leakage. Built for European & Nordic corporate/holding accounts."
+        },
+        {
+          "tag": "DKK • 25 STOCKS",
+          "title": "OMXC25 (Denmark)",
+          "body": "Complete Danish large-cap index for Nordic investors seeking home-market exposure in DKK with zero FX conversion cost."
+        }
+      ],
+      "cases_kicker": "Rolling Portfolio Reference Cases (2022–2026)",
+      "cases_h2": "Two Documented Tracks — Zero MAG7 Dependency",
+      "cases_sub": "Simulated weekly on Monday Open execution with 0.10% trading friction per leg, 0% interest on cash, Hybrid macro defense, and max 2 positions per sector (Jan 2022 – Dec 2026).",
+      "case_a": {
+        "badge": "CASE A • LOW-DRAWDOWN CAPITAL PRESERVATION",
+        "title": "Global Accumulating UCITS ETFs (EUR • 5 Slots • Hybrid)",
+        "desc": "Designed for corporate, holding, and conservative accounts trading in EUR. Automatically rotates across US, Global, Europe, Asia, and sector ETFs without FX conversion.",
+        "kpis": [
+          {
+            "label": "Total Return (2022–2026)",
+            "val": "+51.4%",
+            "sub": "+8.7% CAGR"
+          },
+          {
+            "label": "Max Drawdown",
+            "val": "-10.0%",
+            "sub": "vs. SPY -22.5%"
+          },
+          {
+            "label": "Calmar Ratio",
+            "val": "0.87",
+            "sub": "vs. SPY 0.49"
+          },
+          {
+            "label": "Avg. Equity Exposure",
+            "val": "39%",
+            "sub": "61% in cash (0% yield)"
+          }
+        ],
+        "note": "Average equity exposure: 39.1% (60.9% parked safely in cash during choppy regimes, modeled at 0% cash yield). Cuts max drawdown by more than half vs. SPY (-10.0% vs. -22.5%)."
+      },
+      "case_b": {
+        "badge": "CASE B • BROAD SECTOR ROTATION (NO MAG7 IN TOP 10)",
+        "title": "Full S&P 500 Universe (USD • 5 Slots • Hybrid)",
+        "desc": "Proves the model does not rely on a lucky mega-cap tech bet. Returns came from 107 unique companies across Energy, Industrials, Tech, Healthcare, and Communications—with zero Magnificent Seven stocks in the top 10 winners.",
+        "kpis": [
+          {
+            "label": "Total Return (2022–2026)",
+            "val": "+205.5%",
+            "sub": "+25.3% CAGR"
+          },
+          {
+            "label": "Max Drawdown",
+            "val": "-19.0%",
+            "sub": "vs. SPY -22.5%"
+          },
+          {
+            "label": "Calmar Ratio",
+            "val": "1.33",
+            "sub": "vs. SPY 0.49"
+          },
+          {
+            "label": "Payoff & Profit Factor",
+            "val": "2.20x",
+            "sub": "54% win-rate • PF 2.58"
+          }
+        ],
+        "note": "Broader 10-slot S&P 500 benchmark: +87.9% (+13.6% CAGR), Max DD -15.5%, Calmar 0.88 vs. SPY Buy & Hold +66.8% (+10.9% CAGR, -22.5% DD). Note: Current S&P 500 constituents carry natural index-addition bias."
+      },
+      "compare_title": "Side-by-Side Reference Summary (Jan 2022 – Dec 2026 • 0.10% Friction • 0% Cash Yield)",
+      "compare_headers": [
+        "Model Track",
+        "Universe",
+        "Total Return",
+        "CAGR",
+        "Max Drawdown",
+        "Calmar",
+        "Win-Rate"
+      ],
+      "compare_rows": [
+        [
+          "WTC EUR UCITS ETF (5 slots • Hybrid)",
+          "30 ETFs",
+          "+51.4%",
+          "+8.7%",
+          "-10.0%",
+          "0.87",
+          "39% inv."
+        ],
+        [
+          "WTC USD S&P 500 (5 slots • Hybrid)",
+          "503 stocks",
+          "+205.5%",
+          "+25.3%",
+          "-19.0%",
+          "1.33",
+          "54%"
+        ],
+        [
+          "WTC USD S&P 500 (10 slots • Hybrid)",
+          "503 stocks",
+          "+87.9%",
+          "+13.6%",
+          "-15.5%",
+          "0.88",
+          "50%"
+        ],
+        [
+          "SPY Buy & Hold (Dividend-adjusted)",
+          "Benchmark",
+          "+66.8%",
+          "+10.9%",
+          "-22.5%",
+          "0.49",
+          "—"
+        ]
+      ],
+      "compare_disclaimer": "Hypothetical backtest notice: Simulated portfolio results reflect historical rules applied to past market data (2022–2026) with 0.10% friction and 0% cash interest. Past or simulated performance does not guarantee future results.",
+      "exclude_kicker": "What Our Screener Deliberately Rejects",
+      "exclude_h2": "Built-In Guardrails That Keep You Out of Trouble",
+      "exclude_items": [
+        {
+          "title": "1. Automatic Soft Lock in Market Storms",
+          "body": "Unlike generic screeners that keep showing 'buy setups' during a crash, WTC automatically locks new entries when Market Weather drops to Stormy (<= 1/3) or sector breadth deteriorates rapidly."
+        },
+        {
+          "title": "2. No Overextended Chasing",
+          "body": "Stocks stretched too far above their 20-week core trend (+1.8 ATR ceiling) or sitting too close to their safety floor (< 4% buffer) are automatically filtered out."
+        },
+        {
+          "title": "3. No Daily Screen Addiction",
+          "body": "All calculations run strictly on confirmed Friday closes. Every candidate already comes with an exact Weekly Safety Floor ready to monitor in your Portfolio Watchlist."
+        }
+      ]
+    },
+    "pricing": {
+      "kicker": "Transparent Membership • Start With 30 Days of WTC Pro Free",
+      "h2": "Choose the Plan That Matches Your Portfolio",
+      "sub": "Every new member starts with 30 days of full WTC Pro access (no credit card, zero auto-billing). After 30 days, pick the tier that fits your capital—flat software pricing with 0% AUM fees.",
+      "toggle_annual": "Annual Billing",
+      "toggle_annual_badge": "2 Months Free",
+      "toggle_monthly": "Monthly Billing",
+      "cfo_note": "CFO Perspective: On a €150,000 portfolio, WTC Pro (€480/yr) equals just 0.32%/yr—less than a quarter of a typical active bank fund.",
+      "consent_html": "I confirm that Wealth Trend Compass provides <strong>non-personalized macroeconomic data &amp; software only</strong> (no investment advice). I consent to immediate digital access and <strong>waive my 14-day EU right of withdrawal</strong>.",
+      "tiers": [
+        {
+          "key": "core",
+          "name": "WTC Core",
+          "badge": "Defense",
+          "tagline": "Protect the pensions, funds & ETFs you already own.",
+          "price_annual_mo": "€20",
+          "price_annual_total": "€240 / year (Save €48 — 2 months free)",
+          "price_monthly": "€24",
+          "price_monthly_sub": "Billed monthly. Cancel anytime. VAT incl.",
+          "featured": false,
+          "features": [
+            "Live Friday Risk Barometer (3 Macro Safety Checks)",
+            "Global Sector & Regional Compass (US & EU UCITS)",
+            "Unlimited Stock & ETF X-Ray + Trailing Safety Floors",
+            "Portfolio Watchlist & Automated Friday 23:00 CET Briefing",
+            "Danish Tax Compass & SKAT Positivliste 2021–2026"
+          ],
+          "cta_annual": "Subscribe Core — €240 / year",
+          "cta_monthly": "Subscribe Core — €24 / month",
+          "trial_cta": "Start 30-Day Free Trial →"
+        },
+        {
+          "key": "pro",
+          "name": "WTC Pro",
+          "badge": "Most Popular",
+          "tagline": "Complete system: Downside defense + weekly trend discovery.",
+          "price_annual_mo": "€40",
+          "price_annual_total": "€480 / year (Save €96 — 2 months free)",
+          "price_monthly": "€48",
+          "price_monthly_sub": "Billed monthly. Cancel anytime. VAT incl.",
+          "featured": true,
+          "features": [
+            "Everything included in WTC Core",
+            "Weekly Trend Ignition Screener (~560 S&P 500, UCITS ETFs & OMXC25)",
+            "Currency & Account Filters (USD, EUR, DKK, VSO/Holding, ASK)",
+            "Built-in Macro Soft Lock & Institutional Volume Ranking (OBV)",
+            "Friday Top-Candidates Highlighted Directly in Cockpit"
+          ],
+          "cta_annual": "Subscribe Pro — €480 / year",
+          "cta_monthly": "Subscribe Pro — €48 / month",
+          "trial_cta": "Start 30-Day Free Pro Trial →"
+        },
+        {
+          "key": "family",
+          "name": "WTC Holding / Family",
+          "badge": "Multi-User & B2B",
+          "tagline": "One corporate invoice for owners, spouses & advisors.",
+          "price_annual_mo": "€74",
+          "price_annual_total": "€890 / year (Annual corporate billing • VAT incl.)",
+          "price_monthly": "€890",
+          "price_monthly_sub": "Annual billing only (one corporate invoice). VAT incl.",
+          "annual_only": true,
+          "featured": false,
+          "features": [
+            "Everything included in WTC Pro",
+            "Up to 5 Separate Logins on One Invoice (Owner, Spouse, CPA/Advisor)",
+            "Separate Watchlists for Personal, Pension, VSO & Holding Accounts",
+            "CSV Archive Export of Weekly Signals for Year-End Documentation",
+            "Priority Email Onboarding Support from Founder"
+          ],
+          "cta_annual": "Subscribe Holding / Family — €890 / year",
+          "cta_monthly": "Subscribe Holding / Family — €890 / year",
+          "trial_cta": "Start 30-Day Free Pro Trial →"
+        }
+      ]
+    },
+    "footer": {
+      "tagline": "Weekly Macroeconomic Telemetry & Trend Discovery Software",
+      "owner_label": "Domain Owner & Registered Entity (wealthtrendcompass.com)",
+      "legal_title": "Legal Disclaimer & Regulatory Exemption Notice",
+      "legal_p1": "1. Statutory Licensing Exemption (EU Regulation 2017/565, Article 9 / Finanstilsynet): Wealth Trend Compass is an automated financial data and software publication providing uniform, impersonal market statistics to subscribers—not personalized investment or tax advice.",
+      "legal_p2": "2. Reference Tickers & Benchmarks: References to broad indices, stocks, or UCITS ETFs (such as SPY, SXR8.DE, IUSQ.DE, XEON.DE) serve solely as impersonal model benchmarks without regard to individual financial circumstances.",
+      "legal_p3": "3. Hypothetical Performance & Risk Assumption: Historical backtests and rolling portfolio simulations do not represent actual trading. Past performance is no guarantee of future results.",
+      "copyright": "© 2026 Wealth Trend Compass. All rights reserved.",
+      "link_archive": "Weekly Regime Archive",
+      "link_screener": "Trend Screener",
+      "link_terms": "Terms of Service",
+      "link_privacy": "Privacy Policy (GDPR)",
+      "link_risk": "Full Risk Disclosure"
+    },
+    "modal": {
+      "title": "Start 30-Day Free Pro Trial",
+      "sub": "No credit card required. Enter your email inside the Cockpit for instant 1-click access.",
+      "b1": "✓ 30 Days Full WTC Pro Access (€0 — includes Trend Screener)",
+      "b2": "✓ Live Friday Market Weather & Portfolio Watchlist",
+      "b3": "✓ Automated Friday 23:00 CET Email Briefing",
+      "btn": "Open Cockpit & Start 30-Day Free Trial →",
+      "typo": "Had a typo / no match on your first input? Fix spelling once →",
+      "xray_gate_title": "Unlock Unlimited Stock & ETF X-Rays (30 Days Free)",
+      "xray_gate_sub_prefix": "You used your 1 free guest lookup on ",
+      "xray_gate_sub_suffix": ". Start your 30-day free WTC Pro trial with your email (no credit card) to inspect "
+    }
+  },
+  "da": {
+    "lang": "da",
+    "locale_prefix": "/da",
+    "other_lang_label": "🇬🇧 EN",
+    "other_lang_home": "/",
+    "other_lang_screener": "/screener.html",
+    "home_href": "/da/",
+    "screener_href": "/da/screener.html",
+    "insights_href": "/insights.html",
+    "nav": {
+      "brand_sub": "Ugentligt Markedsvejr & Trend Screener",
+      "home": "Markedsvejr",
+      "screener": "Trend Screener",
+      "insights": "Historik",
+      "pricing": "Priser",
+      "signin": "Log ind",
+      "cta": "30 dages gratis prøve"
+    },
+    "lang_hint": {
+      "show": false,
+      "text": "",
+      "cta": "",
+      "href": ""
+    },
+    "home": {
+      "meta_title": "Wealth Trend Compass | Ugentligt Markedsvejr, Sikkerhedsgrænse & Trend Screener",
+      "meta_desc": "Roligt 5-minutters fredags-cockpit til private formuer, pension, VSO og Holding ApS. Beskyt kapitalen i stormvejr og find stærke trends i S&P 500, globale UCITS ETF'er og OMXC25. 30 dages gratis prøve uden kreditkort.",
+      "canonical": "https://wealthtrendcompass.com/da/",
+      "hero_badge": "Forsvar + Angreb • 5 Minutter om Fredagen • 30 Dages Gratis Prøve",
+      "hero_h1": "Beskyt din formue i stormvejr — og følg de stærke trends, når himlen er klar.",
+      "hero_sub": "Ét roligt ugentligt cockpit til frie midler, pension, ASK, VSO og Holding ApS. Tjek de 3 makro-sikkerhedstjek, overvåg sikkerhedsgrænsen på dine egne papirer, og scan ~560 likvide aktier og UCITS ETF'er hver fredag kl. 23:00.",
+      "hero_cta_primary": "Start 30 dages gratis Pro-prøve (intet kreditkort)",
+      "hero_cta_secondary": "Se Trend Screeneren →",
+      "hero_trust": "Intet kreditkort påkrævet • Fuld WTC Pro-adgang i 30 dage • Ingen automatisk binding",
+      "xray_badge": "1 Gratis Live Aktie- & ETF-Tjek — Intet Login Påkrævet",
+      "xray_sub_badge": "Ugentlig Sikkerhedsgrænse + SKAT Positivliste 2026",
+      "xray_placeholder": "Indtast ticker, selskab eller ISIN (f.eks. NOVO-B.CO, SXR8.DE, NVDA, IE00B5BMR087)...",
+      "xray_btn": "Kør gratis tjek →",
+      "xray_try": "Prøv med 1 klik:",
+      "pillars_kicker": "Komplet To-Motor Arkitektur",
+      "pillars_h2": "To discipliner samlet i ét 5-minutters fredagstjek",
+      "pillars_sub": "De fleste værktøjer fortæller kun, hvad du skal købe — aldrig hvornår du skal træde på bremsen. Wealth Trend Compass samler objektiv kapitalbevaring og regelbaseret trend-screening ét sted.",
+      "pillar_1_tag": "MOTOR 01 • FORSVAR",
+      "pillar_1_title": "Markedsvejr, Skatte-Kompas & Portefølje-Vagt",
+      "pillar_1_body": "Måler 3 institutionelle sikkerhedstjek hver fredag efter børsluk (Kreditmarked, Markedsbredde og Krak-forsikring) samt en ugentlig sikkerhedsgrænse under hvert papir i din portefølje — inkl. dansk VSO-, Holding- og ASK-filter.",
+      "pillar_1_bullets": [
+        "Klart 0/3 til 3/3 Markedsvejr til pension, bankpuljer, frie midler, VSO og Holding",
+        "Ugentlig sikkerhedsgrænse, der kun flytter sig opad i en optrend",
+        "Automatisk fredagsmail kl. 23:00 med status på dine egne papirer"
+      ],
+      "pillar_1_link_text": "Se 19-års forsvars-historik (2007–2026) →",
+      "pillar_1_link_href": "/insights.html#backtest-track-record",
+      "pillar_2_tag": "MOTOR 02 • ANGREB (WTC PRO)",
+      "pillar_2_title": "WTC Trend Ignition Screener",
+      "pillar_2_body": "Scanner ~560 likvide papirer (fuld S&P 500, globale akkumulerende UCITS ETF'er og OMXC25) for sunde optrends med institutionelt opkøb — og låser automatisk for nye setups, når markedsvejret slår om i storm.",
+      "pillar_2_bullets": [
+        "Hårde ugentlige krav: optrend, store investorers volumen (OBV), sektor-medvind og gulv-margin",
+        "Indbygget Soft Lock lukker for nye køb i stormvejr og faldende sektorbredde",
+        "S&P 500-test (2022–2026): +205,5 % på tværs af 107 selskaber — 0 MAG7 i top 10"
+      ],
+      "pillar_2_link_text": "Se screener-metode & reference-cases →",
+      "pillar_2_link_href": "/da/screener.html",
+      "cfo_memo_show": true,
+      "cfo_memo_badge": "🇩🇰 Dansk Fagnotat • Frit tilgængeligt (ingen e-mail)",
+      "cfo_memo_meta": "10 min. læsetid • 6 sider inkl. direkte PDF",
+      "cfo_memo_h2": "CFO’ens Formue-Eftersyn: Hvad banken sjældent forklarer om mandater, 3,5 %-stavnsbåndet og beskyttelse i stormvejr",
+      "cfo_memo_body": "Vil du forstå regnestykkerne og logikken bag vores 19-års model, før du prøver cockpittet? Læs hele det uvildige fagnotat af tidl. CFO Henrik Stæhr-Olsen til private formueejere, VSO og holdingselskaber (1–10+ mio. kr.) — helt uden login.",
+      "cfo_memo_cta": "Læs hele notatet frit →",
+      "backtest_badge": "19-års global forsvars-backtest (2007–2026)",
+      "backtest_h2": "Rid med på opturen — søg i havn, når orkanen rammer.",
+      "backtest_p1": "På tværs af vores 2007–2026 backtest på en ligevægtet 7-ETF global portefølje (~43 % USA) leverede Wealth Trend Compass +258,0 % i samlet afkast (+114,8 procentpoint over statisk 60/40 og +139,0 procentpoint over 50/50) med en lavere maksimal nedtur (-23,7 %) end begge.",
+      "backtest_p2": "Ærligt forbehold: WTC er bygget til langsigtet rentes-rente og dybe storme — ikke hvert lille dyk. Ved korte, overfladiske korrektioner kan en statisk portefølje slutte en smule foran.",
+      "backtest_cta_primary": "Start 30 dages gratis prøve →",
+      "backtest_cta_secondary": "Se hele 2007–2026 krise-gennemgangen →",
+      "backtest_caption": "Ligevægtet 7-ETF globalt aktiebenchmark (jan. 2007 – nov. 2026): WTC (+258,0 % / -23,7 % DD) mod 60/40 (+143,2 % / -36,1 % DD), 50/50 (+119,0 % / -29,9 % DD) og 100 % aktier (+241,6 % / -57,4 % DD).",
+      "mandate_kicker": "Strukturel fejl i markedet",
+      "mandate_h2": "Mandat-fælden: Hvorfor bankens fonde ikke må træde på bremsen",
+      "mandate_sub": "Aktive bankfonde og højrisiko-pensionspuljer er juridisk bundet til at blive i aktier under fald på -30 % til -50 % — mens de trækker 1,2–2,0 % i løbende omkostninger hvert år.",
+      "mandate_left_badge": "BUNDET AF MANDATET",
+      "mandate_left_title": "Bankens supertanker",
+      "mandate_left_body": "Investeringsforeninger og puljer med høj aktieandel må ikke gå i 100 % kontant, selv når kreditspænd udvider sig og markedsbredden kollapser.",
+      "mandate_left_bullets": [
+        "Må ikke træde på bremsen, selv når alle 3 makrosensorer blinker rødt",
+        "Koster typisk ~35.000 kr. pr. mio. kr. inkl. skjult ind-/udgangstold ved skift",
+        "Et fald på -33 % kræver +50 % afkast bare for at komme tilbage i nul"
+      ],
+      "mandate_right_badge": "5-MINUTTERS FREDAGSTJEK",
+      "mandate_right_title": "Din egen speedbåd",
+      "mandate_right_body": "Dine penge bliver altid stående på dit eget depot (Nordnet, Saxo, egen bank, VSO eller Holding). Du betaler kun en fast lav softwarepris — 0 kr. i formueafhængig provision.",
+      "mandate_right_bullets": [
+        "Klare fredagsaflæsninger på makrovejr, sektorer, skat og egne papirer",
+        "Fast årspris: 0,18–0,36 % ved 1 mio. kr. og kun 0,06–0,12 % ved 3 mio. kr.",
+        "Objektiv ugentlig sikkerhedsgrænse fjerner mavefornemmelser og paniksalg"
+      ],
+      "founder_badge": "Hvorfor jeg byggede Wealth Trend Compass",
+      "founder_role": "Stifter • Tidl. CFO i Giga A/S",
+      "founder_p1": "\"Da jeg kom til Giga A/S som CFO i 1999, var jeg med til at gennemføre salget til Intel for 10 mia. kr. i 2000. Kort efter — under dot-com-nedturen — oplevede jeg på egen krop, hvordan en bankforvaltet portefølje kører med hele vejen ned uden advarsler og uden en objektiv bremsepedal.\"",
+      "founder_p2": "\"Efter en årrække i Private Banking med middelmådige aktieforslag og nul struktureret varsling før større korrektioner opsagde jeg aftalen og byggede mit eget regelbaserede ugesystem. At behandle kontant som en aktiv position i stormvejr — og kun købe sunde optrends — skar de dybeste nedture fra.\"",
+      "founder_p3": "\"Da flere venner og erhvervsfolk spurgte, om de kunne få adgang til det samme ugentlige cockpit til deres egne depoter, blev Wealth Trend Compass til.\"",
+      "founder_sig": "— Henrik Stæhr-Olsen, Stifter af Wealth Trend Compass & tidl. CFO i Giga A/S",
+      "founder_note": "Historiske backtests er ingen garanti for fremtidige afkast.",
+      "faq_kicker": "Ofte stillede spørgsmål",
+      "faq_h2": "Spørgsmål & Svar",
+      "faqs": [
+        {
+          "q": "Hvordan virker de 30 dages gratis Pro-prøve uden kreditkort?",
+          "a": "Åbn cockpittet og indtast din e-mailadresse. Du får straks 30 dages fuld adgang til hele WTC Pro — inkl. live Markedsvejr, Trend Screeneren, Dansk Skatte-Kompas (Positivlisten 2026 / VSO), Portefølje-Vagten og fredagsmail kl. 23:00. Intet kreditkort og ingen automatisk opkrævning."
+        },
+        {
+          "q": "Hvad er forskellen på WTC Core og WTC Pro?",
+          "a": "WTC Core (€240/år) er dit forsvar: Markedsvejr, Sektor-Kompas, Dansk Skatte-Kompas, ubegrænset Aktie-/ETF-Tjek og Portefølje-Vagt til de papirer, du allerede ejer. WTC Pro (€480/år) tilføjer den ugentlige Trend Ignition Screener (~560 likvide S&P 500-aktier, globale UCITS ETF'er og OMXC25), så du også systematisk ser, hvad der er sundt at købe, når vejret er grønt."
+        },
+        {
+          "q": "Forvalter I mine penge eller yder I individuel rådgivning?",
+          "a": "Nej. Wealth Trend Compass er udelukkende en automatiseret finansiel data- og softwarepublikation (undtaget tilladelseskrav jf. EU-forordning 2017/565, art. 9). Dine penge forbliver altid på dit eget depot, og alle beslutninger er dine egne."
+        }
+      ]
+    },
+    "screener": {
+      "meta_title": "WTC Trend Ignition Screener | Ugentlig Trend-Screening til Aktier, VSO & Holding",
+      "meta_desc": "Regelbaseret ugentlig screener på ~560 likvide S&P 500-aktier, globale akkumulerende UCITS ETF'er (VSO/Holding/ASK) og OMXC25. Indbygget Soft Lock i stormvejr. 30 dages gratis prøve.",
+      "canonical": "https://wealthtrendcompass.com/da/screener.html",
+      "hero_badge": "WTC Pro • Ugentlig Trend Ignition Screener • Kun Fredagsluk",
+      "hero_h1": "Vid hvad der er sundt at købe, når vejret er grønt — uden at jagte overskrifter.",
+      "hero_sub": "Hver fredag kl. 23:00 scanner vores regelbaserede motor ~560 likvide aktier og globale UCITS ETF'er for sunde optrends med institutionelt opkøb — og låser automatisk for nye køb, når markedsvejret slår om i storm.",
+      "hero_cta_primary": "Prøv Trend Screeneren gratis i 30 dage →",
+      "hero_cta_secondary": "Se 2022–2026 reference-cases ↓",
+      "hero_trust": "Inkluderet i 30 dages gratis WTC Pro-prøve • Intet kreditkort • ~5 minutter hver fredag",
+      "univ_kicker": "Skarpt, Likvidt Univers (~560 Papirer)",
+      "univ_h2": "Mindre støj. Kun likvide markeder, du nemt handler i eget depot.",
+      "univ_sub": "Vi har bevidst valgt støjende small-caps og brede europæiske enkeltaktier fra. Alt kan filtreres på ren valuta (EUR, USD, DKK) og dansk depottype (VSO, Holding, ASK).",
+      "univ_cards": [
+        {
+          "tag": "USD • ~500 AKTIER",
+          "title": "Fuld S&P 500",
+          "body": "Bred amerikansk sektorrotation på tværs af alle 11 sektorer. Matcher 1:1 med WTC's amerikanske makrovejr og sektorbredde."
+        },
+        {
+          "tag": "EUR • ~30–35 ETF'er",
+          "title": "Globale Akkumulerende UCITS ETF'er",
+          "body": "Dækker USA, Verden, Europa, Japan/Asien og sektorer — alt handlet i EUR uden udbytteudlodning. Skræddersyet til VSO, Holding ApS og ASK."
+        },
+        {
+          "tag": "DKK • 25 AKTIER",
+          "title": "OMXC25 (Danmark)",
+          "body": "Hele det danske C25-indeks til dig, der ønsker eksponering mod hjemmemarkedet i danske kroner uden vekselgebyr."
+        }
+      ],
+      "cases_kicker": "Rullende Reference-Cases (2022–2026)",
+      "cases_h2": "To dokumenterede spor — uden afhængighed af MAG7",
+      "cases_sub": "Simuleret ugentligt med eksekvering mandag Open, 0,10 % handelsfriktion pr. handel, 0 % rente på kontant, Hybrid makro-forsvar og maks. 2 positioner pr. sektor (jan. 2022 – dec. 2026).",
+      "case_a": {
+        "badge": "CASE A • VSO, HOLDING & ROLIG KAPITALBEVARING",
+        "title": "Globale Akkumulerende UCITS ETF'er (EUR • 5 pladser • Hybrid)",
+        "desc": "Bygget til VSO, Holding ApS og rolige depoter i EUR. Roterer automatisk mellem USA, Verden, Europa, Asien og sektorer med kun ~9 handler om året og nul udbytte-rod.",
+        "kpis": [
+          {
+            "label": "Samlet afkast (2022–2026)",
+            "val": "+51,4 %",
+            "sub": "+8,7 % pr. år (CAGR)"
+          },
+          {
+            "label": "Max Drawdown",
+            "val": "-10,0 %",
+            "sub": "mod SPY -22,5 %"
+          },
+          {
+            "label": "Calmar Ratio",
+            "val": "0,87",
+            "sub": "mod SPY 0,49"
+          },
+          {
+            "label": "Snit Investeringsgrad",
+            "val": "39 %",
+            "sub": "61 % i kontant (0 % rente)"
+          }
+        ],
+        "note": "Gennemsnitlig investeringsgrad: 39,1 % (60,9 % i ren kontant ved 0 % rente). Halverer den maksimale nedtur ifht. SPY (-10,0 % mod -22,5 %)."
+      },
+      "case_b": {
+        "badge": "CASE B • BRED AKTIE-ROTATION (0 MAG7 I TOP 10)",
+        "title": "Fuld S&P 500 (USD • 5 pladser • Hybrid)",
+        "desc": "Modbeviser at strategien bare rider på et heldigt tech-bet. Afkastet kom fra 107 unikke selskaber på tværs af Energi, Industri, Tech, Sundhed og Kommunikation — uden én eneste MAG7-aktie i top 10.",
+        "kpis": [
+          {
+            "label": "Samlet afkast (2022–2026)",
+            "val": "+205,5 %",
+            "sub": "+25,3 % pr. år (CAGR)"
+          },
+          {
+            "label": "Max Drawdown",
+            "val": "-19,0 %",
+            "sub": "mod SPY -22,5 %"
+          },
+          {
+            "label": "Calmar Ratio",
+            "val": "1,33",
+            "sub": "mod SPY 0,49"
+          },
+          {
+            "label": "Gevinst/Tab & Profit Factor",
+            "val": "2,20x",
+            "sub": "54 % win-rate • PF 2,58"
+          }
+        ],
+        "note": "Bredere 10-pladsers S&P 500-reference: +87,9 % (+13,6 % CAGR), Max DD -15,5 %, Calmar 0,88 mod SPY Buy & Hold +66,8 % (+10,9 % CAGR, -22,5 % DD). Bemærk: Dagens S&P 500-liste indeholder naturlig index-addition bias."
+      },
+      "compare_title": "Samlet reference-oversigt (jan. 2022 – dec. 2026 • 0,10 % friktion • 0 % kontantrente)",
+      "compare_headers": [
+        "Model-spor",
+        "Univers",
+        "Total afkast",
+        "CAGR",
+        "Max Drawdown",
+        "Calmar",
+        "Win-rate"
+      ],
+      "compare_rows": [
+        [
+          "WTC EUR UCITS ETF (5 pladser • Hybrid)",
+          "30 ETF'er",
+          "+51,4 %",
+          "+8,7 %",
+          "-10,0 %",
+          "0,87",
+          "39 % inv."
+        ],
+        [
+          "WTC USD S&P 500 (5 pladser • Hybrid)",
+          "503 aktier",
+          "+205,5 %",
+          "+25,3 %",
+          "-19,0 %",
+          "1,33",
+          "54 %"
+        ],
+        [
+          "WTC USD S&P 500 (10 pladser • Hybrid)",
+          "503 aktier",
+          "+87,9 %",
+          "+13,6 %",
+          "-15,5 %",
+          "0,88",
+          "50 %"
+        ],
+        [
+          "SPY Buy & Hold (udbyttejusteret)",
+          "Benchmark",
+          "+66,8 %",
+          "+10,9 %",
+          "-22,5 %",
+          "0,49",
+          "—"
+        ]
+      ],
+      "compare_disclaimer": "Forbehold for historisk simulering: Tallene viser regelbaseret simulering på historiske markedsdata (2022–2026) inkl. 0,10 % handelsfriktion og 0 % kontantrente. Historiske eller simulerede afkast er ingen garanti for fremtidige resultater.",
+      "exclude_kicker": "Hvad vores screener bevidst vælger FRA",
+      "exclude_h2": "Indbyggede sikkerhedsnet, der holder dig ude af støjen",
+      "exclude_items": [
+        {
+          "title": "1. Automatisk Soft Lock i stormvejr",
+          "body": "Hvor almindelige screenere spytter 'købskandidater' ud selv under et krak, låser WTC automatisk ned for nye setups, når markedsvejret falder til Storm (<= 1/3) eller sektorbredden knækker."
+        },
+        {
+          "title": "2. Ingen jagt på overstrakte aktier",
+          "body": "Papirer der allerede er løbet for langt over deres 20-ugers kernetrend (+1,8 ATR loft), eller ligger for tæt på sikkerhedsgrænsen (< 4 % buffer), sorteres automatisk fra."
+        },
+        {
+          "title": "3. Ingen daglig skærmtid",
+          "body": "Alle beregninger kører udelukkende på fredagens lukkekurser. Hver kandidat leveres med sin præcise ugentlige sikkerhedsgrænse, klar til ét-kliks overførsel til din Portefølje-Vagt."
+        }
+      ]
+    },
+    "pricing": {
+      "kicker": "Gennemsigtige priser • Start med 30 dages gratis WTC Pro",
+      "h2": "Vælg den pakke, der passer til din portefølje",
+      "sub": "Alle starter med 30 dages fuld adgang til WTC Pro (intet kreditkort, ingen automatisk binding). Efter 30 dage vælger du selv niveau — fast lav softwarepris uden formueafhængig provision.",
+      "toggle_annual": "Årsabonnement",
+      "toggle_annual_badge": "2 mdr. gratis",
+      "toggle_monthly": "Månedsabonnement",
+      "cfo_note": "CFO-regnestykket: Ved 1 mio. kr. svarer WTC Core (€240/år ≈ 1.790 kr.) til 0,18 % og WTC Pro (€480/år ≈ 3.580 kr.) til 0,36 %. Ved 3 mio. kr. blot 0,06 % / 0,12 %.",
+      "consent_html": "Jeg bekræfter, at Wealth Trend Compass udelukkende leverer <strong>upersonlige markedsdata og software</strong> (ingen investerings- eller skatterådgivning). Jeg samtykker til øjeblikkelig digital adgang og <strong>fraskriver mig 14 dages fortrydelsesret</strong>.",
+      "tiers": [
+        {
+          "key": "core",
+          "name": "WTC Core",
+          "badge": "Forsvar",
+          "tagline": "Beskyt de fonde, ETF'er, aktier og pensioner, du allerede ejer.",
+          "price_annual_mo": "€20",
+          "price_annual_total": "€240 / år (~1.790 kr. • Spar €48 / 2 mdr. gratis)",
+          "price_monthly": "€24",
+          "price_monthly_sub": "Betales månedligt. Ingen binding. Inkl. moms.",
+          "featured": false,
+          "features": [
+            "Live Fredags Markedsvejr (3 makro-sikkerhedstjek)",
+            "Globalt Sektor- & Regions-Kompas (US & EU UCITS)",
+            "Dansk Skatte-Kompas (VSO, Holding & SKAT Positivliste 2021–2026)",
+            "Ubegrænset Aktie- & ETF-Tjek (X-Ray) + Sikkerhedsgrænse",
+            "Min Portefølje-Vagt & automatisk fredagsmail kl. 23:00"
+          ],
+          "cta_annual": "Vælg Core — €240 / år",
+          "cta_monthly": "Vælg Core — €24 / md.",
+          "trial_cta": "Start 30 dages gratis prøve →"
+        },
+        {
+          "key": "pro",
+          "name": "WTC Pro",
+          "badge": "Mest valgte",
+          "tagline": "Det komplette system: Forsvar + ugentlig trend-screening.",
+          "price_annual_mo": "€40",
+          "price_annual_total": "€480 / år (~3.580 kr. • Spar €96 / 2 mdr. gratis)",
+          "price_monthly": "€48",
+          "price_monthly_sub": "Betales månedligt. Ingen binding. Inkl. moms.",
+          "featured": true,
+          "features": [
+            "Alt inkluderet i WTC Core",
+            "Ugentlig Trend Ignition Screener (~560 S&P 500, UCITS ETF'er & C25)",
+            "Direkte filter på valuta (EUR/USD/DKK) og depottype (VSO, Holding, ASK)",
+            "Indbygget Soft Lock i stormvejr & volumen-rangering (OBV)",
+            "Fredagens stærkeste kandidater klar med 1 klik i cockpittet"
+          ],
+          "cta_annual": "Vælg Pro — €480 / år",
+          "cta_monthly": "Vælg Pro — €48 / md.",
+          "trial_cta": "Start 30 dages gratis Pro-prøve →"
+        },
+        {
+          "key": "family",
+          "name": "WTC Holding / Family",
+          "badge": "Flere brugere & B2B",
+          "tagline": "Én samlet firmafaktura til ejer, ægtefælle og revisor.",
+          "price_annual_mo": "€74",
+          "price_annual_total": "€890 / år (~6.640 kr. • Årlig firmafaktura inkl. moms)",
+          "price_monthly": "€890",
+          "price_monthly_sub": "Kun årlig betaling (én samlet faktura). Inkl. moms.",
+          "annual_only": true,
+          "featured": false,
+          "features": [
+            "Alt inkluderet i WTC Pro",
+            "Op til 5 separate logins på én faktura (ejer, ægtefælle, revisor)",
+            "Adskilte depoter til privat, pension, VSO og Holding ApS",
+            "CSV-eksport af ugentlige signaler til eget arkiv og revisor",
+            "Prioriteret opstarts-sparring på mail med stifteren"
+          ],
+          "cta_annual": "Vælg Holding / Family — €890 / år",
+          "cta_monthly": "Vælg Holding / Family — €890 / år",
+          "trial_cta": "Start 30 dages gratis Pro-prøve →"
+        }
+      ]
+    },
+    "footer": {
+      "tagline": "Ugentligt Markedsvejr & Regelbaseret Trend-Software",
+      "owner_label": "Domæneejer & Selskab (wealthtrendcompass.com)",
+      "legal_title": "Juridisk ansvarsfraskrivelse & Regulatorisk information",
+      "legal_p1": "1. Undtagelse fra tilladelseskrav (EU-forordning 2017/565, art. 9 / Finanstilsynet): Wealth Trend Compass er en automatiseret finansiel data- og softwarepublikation, der leverer ensartede, upersonlige markedsstatistikker til abonnenter — aldrig individuel investerings- eller skatterådgivning.",
+      "legal_p2": "2. Reference-papirer & Benchmarks: Omtale af indeks, aktier eller UCITS ETF'er (f.eks. SPY, SXR8.DE, IUSQ.DE, XEON.DE) fungerer udelukkende som upersonlige model-benchmarks uden hensyn til individuelle forhold.",
+      "legal_p3": "3. Historiske simuleringer & Risiko: Historiske backtests og rullende simuleringer repræsenterer ikke faktisk handel. Historiske afkast er ingen garanti for fremtidige resultater.",
+      "copyright": "© 2026 Wealth Trend Compass. Alle rettigheder forbeholdes.",
+      "link_archive": "Ugentlig Historik",
+      "link_screener": "Trend Screener",
+      "link_terms": "Handelsbetingelser",
+      "link_privacy": "Privatlivspolitik (GDPR)",
+      "link_risk": "Fuld Risikovarsel"
+    },
+    "modal": {
+      "title": "Start 30 dages gratis Pro-prøve",
+      "sub": "Intet kreditkort påkrævet. Indtast din e-mail i cockpittet for øjeblikkelig adgang.",
+      "b1": "✓ 30 dages fuld WTC Pro-adgang (€0 — inkl. Trend Screener)",
+      "b2": "✓ Live fredags-markedsvejr & Min Portefølje-Vagt",
+      "b3": "✓ Automatisk fredagsmail kl. 23:00",
+      "btn": "Åbn Cockpit & Start 30 dages gratis prøve →",
+      "typo": "Skrev du forkert ved første opslag? Ret stavning én gang →",
+      "xray_gate_title": "Lås ubegrænsede Aktie- & ETF-Tjek op (30 dage gratis)",
+      "xray_gate_sub_prefix": "Du brugte dit 1 gratis gæste-opslag på ",
+      "xray_gate_sub_suffix": ". Start din 30 dages gratis WTC Pro-prøve med din e-mail (intet kreditkort) for at tjekke "
+    }
+  }
+}
