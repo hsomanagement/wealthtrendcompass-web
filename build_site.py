@@ -29,12 +29,12 @@ STRIPE_LINKS = {
         "monthly": "https://buy.stripe.com/00w7sD49p9VK9Zu9l2aVa02",  # €24/mo  (LIVE)
     },
     "pro": {
-        "annual": "REPLACE_WITH_STRIPE_PRO_ANNUAL_480",               # €480/yr
-        "monthly": "REPLACE_WITH_STRIPE_PRO_MONTHLY_48",              # €48/mo
+        "annual": "https://buy.stripe.com/7sY4gr0XdaZO3B6dBiaVa04",   # €480/yr (LIVE)
+        "monthly": "https://buy.stripe.com/fZu14f0Xdc3S3B654MaVa03",  # €48/mo  (LIVE)
     },
     "family": {
-        "annual": "REPLACE_WITH_STRIPE_FAMILY_ANNUAL_890",            # €890/yr
-        "monthly": "REPLACE_WITH_STRIPE_FAMILY_ANNUAL_890",           # €890/yr (annual only)
+        "annual": "https://buy.stripe.com/bJecMX8pF0la7Rm68QaVa05",   # €890/yr (LIVE)
+        "monthly": "https://buy.stripe.com/bJecMX8pF0la7Rm68QaVa05",  # €890/yr (annual only, LIVE)
     },
 }
 
@@ -896,7 +896,7 @@ def build_screener_page(c: dict) -> str:
             for k in case_obj["kpis"]
         )
         chart_html = ""
-        if chart_filename and os.path.exists(chart_filename):
+        if chart_filename:
             chart_html = f"""
                 <div class="bg-[#faf8f5] rounded-2xl p-2.5 border border-slate-200 mb-5">
                     <img src="/{_esc(chart_filename)}" alt="{_esc(case_obj['title'])}" class="w-full h-auto rounded-xl object-contain" loading="lazy" />
