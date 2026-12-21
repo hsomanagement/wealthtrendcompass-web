@@ -239,6 +239,619 @@
         </div>
     </section>
 
+    
+    <!-- INTERACTIVE 2022-2026 REPLAY & FULL TRADE AUDIT LOG -->
+    <section id="audit-replay" class="py-14 bg-[#f1f5f4] border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <span class="text-xs font-bold text-[#d97706] uppercase tracking-wider block mb-2">Auditable Track Record • 100% Transparency</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-[#0f241d] mb-3">Replay 2022–2026 Week by Week — Inspect Every Single Trade</h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">No black-box claims or cherry-picked snapshots. Replay all 259 weeks below, inspect exact holdings and cash shifts during market storms, and download the complete trade-by-trade CSV to verify Monday Open prices independently on TradingView or Yahoo Finance.</p>
+            </div>
+
+            <!-- TRACK SWITCHER -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-6">
+                <button type="button" id="wtcReplayTabSp500" onclick="wtcSelectReplayTrack('sp500')" class="px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-[#0f241d] text-white border-2 border-[#d97706] shadow-md cursor-pointer">
+                    🇺🇸 Case B: S&amp;P 500 (USD • +205.5% • 124 trades)
+                </button>
+                <button type="button" id="wtcReplayTabEur" onclick="wtcSelectReplayTrack('eur_etf')" class="px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-white text-[#0f241d] border border-slate-300 hover:border-[#0f241d] cursor-pointer">
+                    🇪🇺 Case A: EUR UCITS ETF (EUR • +51.4% • 49 trades)
+                </button>
+            </div>
+
+            <!-- PLAYER CARD -->
+            <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-[#0f241d]/15 shadow-lg mb-8">
+                <!-- CONTROLS BAR -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="wtcReplayPlayBtn" onclick="wtcToggleReplay()" class="px-5 py-2.5 rounded-xl bg-[#d97706] hover:bg-[#b45309] text-white font-bold text-xs sm:text-sm shadow-sm transition-all cursor-pointer">
+                            ▶ Play 2022–2026
+                        </button>
+                        <button type="button" onclick="wtcResetReplay()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0f241d] font-bold text-xs cursor-pointer">
+                            ↺ Reset
+                        </button>
+                        <div class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl ml-1">
+                            <span class="text-[11px] font-semibold text-slate-500 px-2">Speed:</span>
+                            <button type="button" id="wtcSpd1" onclick="wtcSetSpeed(1)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 cursor-pointer">1x</button>
+                            <button type="button" id="wtcSpd2" onclick="wtcSetSpeed(2)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#0f241d] text-white cursor-pointer">2x</button>
+                            <button type="button" id="wtcSpd5" onclick="wtcSetSpeed(5)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 cursor-pointer">5x</button>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-[11px] font-semibold text-slate-500 mr-1">Jump to:</span>
+                        <button type="button" onclick="wtcReplayJump(16)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-[11px] font-bold text-[#0f241d] transition-colors cursor-pointer">2022 Storm</button><button type="button" onclick="wtcReplayJump(115)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-[11px] font-bold text-[#0f241d] transition-colors cursor-pointer">2024 Rally</button><button type="button" onclick="wtcReplayJump(166)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-[11px] font-bold text-[#0f241d] transition-colors cursor-pointer">2025 Storm</button><button type="button" onclick="wtcReplayJump(225)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-[11px] font-bold text-[#0f241d] transition-colors cursor-pointer">2026 Surge</button><button type="button" onclick="wtcReplayJump(258)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-[11px] font-bold text-[#0f241d] transition-colors cursor-pointer">End (Dec 2026)</button>
+                    </div>
+                </div>
+
+                <!-- LIVE KPI HUD -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+                    <div class="bg-[#faf8f5] rounded-2xl p-3.5 border border-slate-200">
+                        <span class="text-[10px] font-bold uppercase text-slate-500 block">Week &amp; Date</span>
+                        <div id="wtcHudDate" class="text-lg sm:text-xl font-bold text-[#0f241d] mt-0.5">—</div>
+                        <div id="wtcHudWeek" class="text-[11px] font-semibold text-slate-500">—</div>
+                    </div>
+                    <div class="bg-emerald-50 rounded-2xl p-3.5 border border-emerald-200">
+                        <span class="text-[10px] font-bold uppercase text-emerald-900 block">WTC Account Equity</span>
+                        <div id="wtcHudEquity" class="text-lg sm:text-xl font-bold text-emerald-800 mt-0.5">—</div>
+                        <div id="wtcHudEquitySub" class="text-[11px] font-semibold text-emerald-900">—</div>
+                    </div>
+                    <div class="bg-[#faf8f5] rounded-2xl p-3.5 border border-slate-200">
+                        <span class="text-[10px] font-bold uppercase text-slate-500 block">SPY Buy &amp; Hold</span>
+                        <div id="wtcHudSpy" class="text-lg sm:text-xl font-bold text-slate-800 mt-0.5">—</div>
+                        <div id="wtcHudDiff" class="text-[11px] font-semibold text-slate-600">—</div>
+                    </div>
+                    <div class="bg-[#faf8f5] rounded-2xl p-3.5 border border-slate-200">
+                        <span class="text-[10px] font-bold uppercase text-slate-500 block">Market Weather &amp; Exposure</span>
+                        <div id="wtcHudWeather" class="text-sm sm:text-base font-bold text-[#0f241d] mt-1">—</div>
+                        <div id="wtcHudExp" class="text-[11px] font-semibold text-slate-600 mt-0.5">—</div>
+                    </div>
+                </div>
+
+                <!-- TIMELINE SLIDER -->
+                <div class="mb-5">
+                    <input type="range" id="wtcReplaySlider" min="0" max="258" value="258" oninput="wtcScrubReplay(this.value)" class="w-full accent-[#d97706] cursor-pointer" />
+                    <div class="flex justify-between text-[10px] font-semibold text-slate-400 mt-0.5">
+                        <span>Jan 2022</span><span>Jan 2023</span><span>Jan 2024</span><span>Jan 2025</span><span>Jan 2026</span><span>Dec 2026</span>
+                    </div>
+                </div>
+
+                <!-- CHART + ACTIVE HOLDINGS GRID -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-8 bg-[#faf8f5] rounded-2xl p-3 border border-slate-200">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-slate-600 px-1 mb-2">
+                            <div class="flex items-center gap-4">
+                                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1 rounded bg-emerald-600 inline-block"></span>WTC Trend Ignition</span>
+                                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 border-t-2 border-dashed border-slate-500 inline-block"></span>SPY (Buy &amp; Hold)</span>
+                            </div>
+                            <span class="text-[10px] text-slate-500">Equity Exposure % (Color-coded by Market Weather)</span>
+                        </div>
+                        <canvas id="wtcReplayCanvas" class="w-full block rounded-xl bg-white" style="height:360px;"></canvas>
+                    </div>
+
+                    <div class="lg:col-span-4 space-y-4">
+                        <div class="bg-[#faf8f5] rounded-2xl p-4 border border-slate-200">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-heading text-base font-bold text-[#0f241d]">Active Holdings This Week</h3>
+                                <span id="wtcActiveCountBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0f241d] text-amber-300">0 / 5</span>
+                            </div>
+                            <div id="wtcActiveList" class="space-y-2 text-xs"></div>
+                        </div>
+
+                        <div class="bg-[#faf8f5] rounded-2xl p-4 border border-slate-200">
+                            <h3 class="font-heading text-base font-bold text-[#0f241d] mb-2.5">Latest Closed Trades (Up to This Week)</h3>
+                            <div id="wtcRecentClosedList" class="space-y-1.5 text-xs max-h-[190px] overflow-y-auto pr-1"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FULL SEARCHABLE TRADE AUDIT LOG -->
+            <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h3 class="font-heading text-xl font-bold text-[#0f241d]">Complete Trade Audit Log — Per-Asset Results</h3>
+                        <p id="wtcAuditSummary" class="text-xs text-slate-500 mt-1">—</p>
+                    </div>
+                    <button type="button" onclick="wtcDownloadAuditCsv()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0f241d] hover:bg-[#17362c] text-white font-bold text-xs sm:text-sm border border-[#d97706] shadow-sm transition-all cursor-pointer shrink-0">
+                        📥 Download Full Audit Log (CSV)
+                    </button>
+                </div>
+
+                <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 mb-4">
+                    <input type="text" id="wtcAuditSearch" oninput="wtcRenderAuditTable()" placeholder="Search ticker, company, or sector (e.g. MPC, HPE, PLTR, VVSM.DE, XLE)..." class="flex-1 min-w-[220px] px-4 py-2.5 rounded-xl border border-slate-300 bg-[#faf8f5] text-[#0f241d] text-sm focus:outline-none focus:ring-2 focus:ring-[#0f241d]" />
+                    <div class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                        <button type="button" id="wtcFltAll" onclick="wtcSetAuditFilter('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0f241d] text-white cursor-pointer">All</button>
+                        <button type="button" id="wtcFltWin" onclick="wtcSetAuditFilter('win')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 cursor-pointer">Winners (+)</button>
+                        <button type="button" id="wtcFltLoss" onclick="wtcSetAuditFilter('loss')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 cursor-pointer">Losers (-)</button>
+                    </div>
+                    <select id="wtcAuditYear" onchange="wtcRenderAuditTable()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-[#0f241d] cursor-pointer">
+                        <option value="all">All years</option>
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                    </select>
+                </div>
+
+                <div class="overflow-x-auto max-h-[460px] overflow-y-auto border border-slate-200 rounded-2xl">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead class="sticky top-0 bg-[#faf8f5] border-b border-slate-200 text-[#0f241d] z-10">
+                            <tr><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Ticker</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Instrument</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Sector</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Buy Date</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Buy Price</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Sell Date</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Sell Price</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Weeks</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Return %</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Exit Reason</th></tr>
+                        </thead>
+                        <tbody id="wtcAuditTbody"></tbody>
+                    </table>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-4 leading-relaxed">All trades are simulated weekly on confirmed Friday closes with Monday Open execution, 0.10% friction per leg (0.20% round-trip), and 0% cash interest. Note: The S&amp;P 500 track uses current constituents (natural index-addition bias), whereas the EUR UCITS ETF track carries zero index-addition bias. Simulated historical results do not guarantee future performance (EU Regulation 2017/565, Art. 9).</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="/wtc-replay-data.js"></script>
+    <script>
+    (function () {
+        var I18N = {"kicker": "Auditable Track Record • 100% Transparency", "h2": "Replay 2022–2026 Week by Week — Inspect Every Single Trade", "sub": "No black-box claims or cherry-picked snapshots. Replay all 259 weeks below, inspect exact holdings and cash shifts during market storms, and download the complete trade-by-trade CSV to verify Monday Open prices independently on TradingView or Yahoo Finance.", "tab_sp500": "🇺🇸 Case B: S&P 500 (USD • +205.5% • 124 trades)", "tab_eur": "🇪🇺 Case A: EUR UCITS ETF (EUR • +51.4% • 49 trades)", "play": "▶ Play 2022–2026", "pause": "⏸ Pause", "reset": "↺ Reset", "speed_lbl": "Speed:", "jump_lbl": "Jump to:", "jumps": [["2022 Storm", 16], ["2024 Rally", 115], ["2025 Storm", 166], ["2026 Surge", 225], ["End (Dec 2026)", 258]], "kpi_week": "Week & Date", "kpi_wtc": "WTC Account Equity", "kpi_spy": "SPY Buy & Hold", "kpi_weather": "Market Weather & Exposure", "active_title": "Active Holdings This Week", "closed_title": "Latest Closed Trades (Up to This Week)", "cash_msg": "🛡️ 100% in Safe Cash Harbor (0% equity risk)", "cash_sub": "Capital parked safely in cash until market weather and trend filters turn constructive.", "new_buy": "NEW BUY", "sold_week": "SOLD THIS WEEK", "audit_title": "Complete Trade Audit Log — Per-Asset Results", "search_ph": "Search ticker, company, or sector (e.g. MPC, HPE, PLTR, VVSM.DE, XLE)...", "flt_all": "All", "flt_win": "Winners (+)", "flt_loss": "Losers (-)", "yr_all": "All years", "csv_btn": "📥 Download Full Audit Log (CSV)", "cols": ["Ticker", "Instrument", "Sector", "Buy Date", "Buy Price", "Sell Date", "Sell Price", "Weeks", "Return %", "Exit Reason"], "weather_map": {"3": "🟢 Clear Skies (3/3)", "2": "🟡 Shifting Skies (2/3)", "1": "🟠 Stormy (1/3)", "0": "🔴 Severe Storm (0/3)"}, "inv_lbl": "Invested", "cash_lbl": "Cash", "chart_wtc": "WTC Trend Ignition", "chart_spy": "SPY (Buy & Hold)", "chart_exp": "Equity Exposure % (Color-coded by Market Weather)", "buy_at": "Bought", "no_closed": "No closed trades yet at this point in the timeline.", "showing_tpl": "Showing {n} of {tot} closed trades · Filtered win-rate: {wr}% · Avg return: {avg}%", "audit_note": "All trades are simulated weekly on confirmed Friday closes with Monday Open execution, 0.10% friction per leg (0.20% round-trip), and 0% cash interest. Note: The S&P 500 track uses current constituents (natural index-addition bias), whereas the EUR UCITS ETF track carries zero index-addition bias. Simulated historical results do not guarantee future performance (EU Regulation 2017/565, Art. 9)."};
+        var LANG = 'en';
+        var TRACK = 'sp500';
+        var WEEK_IDX = 0;
+        var TIMER = null;
+        var SPEED = 2;
+        var AUDIT_FLT = 'all';
+        var PLAY_TRACKED = false;
+
+        function getTrack() {
+            if (!window.WTC_REPLAY_DATA) return null;
+            return window.WTC_REPLAY_DATA[TRACK] || window.WTC_REPLAY_DATA.sp500 || window.WTC_REPLAY_DATA.eur_etf || null;
+        }
+
+        function fmtNum(val, dec) {
+            var s = Number(val).toFixed(dec);
+            return (LANG === 'da') ? s.replace('.', ',') : s;
+        }
+
+        function fmtPct(val) {
+            var n = Number(val);
+            var sign = n >= 0 ? '+' : '';
+            return sign + fmtNum(n, 1) + (LANG === 'da' ? ' %' : '%');
+        }
+
+        function fmtMoney(idxVal, cur) {
+            var amt = Math.round(Number(idxVal) * 1000);
+            var str = amt.toString().replace(/\B(?=(\d{3})+(?!\d))/g, LANG === 'da' ? '.' : ',');
+            return (cur === 'EUR' ? '€' : '$') + str;
+        }
+
+        function translateReason(r) {
+            var s = String(r || '');
+            if (LANG === 'da') return s;
+            if (s.indexOf('Gulv brudt') !== -1) return '🔴 Safety Floor Broken';
+            if (s.indexOf('Makro-trimning (0/3)') !== -1) return '🟠 Macro Trim (0/3)';
+            if (s.indexOf('Makro-trimning (1/3)') !== -1) return '🟠 Macro Trim (1/3)';
+            return s.replace('Makro-trimning', 'Macro Trim');
+        }
+
+        function drawChart(data, upToIdx) {
+            var canvas = document.getElementById('wtcReplayCanvas');
+            if (!canvas || !data || !data.equity_curve || !data.equity_curve.length) return;
+            var dpr = window.devicePixelRatio || 1;
+            var rect = canvas.getBoundingClientRect();
+            var W = Math.max(300, Math.floor(rect.width));
+            var H = 360;
+            if (canvas.width !== W * dpr || canvas.height !== H * dpr) {
+                canvas.width = W * dpr;
+                canvas.height = H * dpr;
+            }
+            var ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, W, H);
+
+            var eq = data.equity_curve;
+            var N = eq.length;
+            var padL = 46, padR = 16, padT = 16, padB = 24;
+            var topH = 220;
+            var gap = 22;
+            var botTop = padT + topH + gap;
+            var botH = H - botTop - padB;
+            var plotW = W - padL - padR;
+
+            var minY = 999999, maxY = -999999;
+            for (var i = 0; i < N; i++) {
+                if (eq[i].wtc_index < minY) minY = eq[i].wtc_index;
+                if (eq[i].spy_index < minY) minY = eq[i].spy_index;
+                if (eq[i].wtc_index > maxY) maxY = eq[i].wtc_index;
+                if (eq[i].spy_index > maxY) maxY = eq[i].spy_index;
+            }
+            minY = Math.floor(minY / 10) * 10;
+            maxY = Math.ceil(maxY / 10) * 10 + 5;
+
+            function xPos(i) { return padL + (i / Math.max(1, N - 1)) * plotW; }
+            function yTop(v) { return padT + topH - ((v - minY) / Math.max(1, maxY - minY)) * topH; }
+
+            // Grid lines top panel
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 1;
+            ctx.fillStyle = '#64748b';
+            ctx.font = '10px Plus Jakarta Sans, sans-serif';
+            ctx.textAlign = 'right';
+            var steps = 4;
+            for (var g = 0; g <= steps; g++) {
+                var v = minY + ((maxY - minY) * g) / steps;
+                var y = yTop(v);
+                ctx.beginPath();
+                ctx.moveTo(padL, y);
+                ctx.lineTo(W - padR, y);
+                ctx.stroke();
+                ctx.fillText(Math.round(v), padL - 6, y + 3);
+            }
+
+            // Faint ghost full curves so scale is clear
+            ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            for (var i = 0; i < N; i++) {
+                var x = xPos(i), y = yTop(eq[i].wtc_index);
+                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            // SPY dashed line up to upToIdx
+            ctx.save();
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 1.7;
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            for (var i = 0; i <= upToIdx; i++) {
+                var x = xPos(i), y = yTop(eq[i].spy_index);
+                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            ctx.restore();
+
+            // WTC solid emerald line up to upToIdx
+            ctx.strokeStyle = '#059669';
+            ctx.lineWidth = 2.6;
+            ctx.beginPath();
+            for (var i = 0; i <= upToIdx; i++) {
+                var x = xPos(i), y = yTop(eq[i].wtc_index);
+                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            // Current week marker dot
+            var cur = eq[upToIdx];
+            var cx = xPos(upToIdx), cy = yTop(cur.wtc_index);
+            ctx.fillStyle = '#0f241d';
+            ctx.beginPath();
+            ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Bottom panel: Exposure bars color-coded by Market Weather
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(padL, botTop);
+            ctx.lineTo(W - padR, botTop);
+            ctx.moveTo(padL, botTop + botH);
+            ctx.lineTo(W - padR, botTop + botH);
+            ctx.stroke();
+            ctx.fillStyle = '#64748b';
+            ctx.fillText('100%', padL - 6, botTop + 4);
+            ctx.fillText('0%', padL - 6, botTop + botH + 3);
+
+            var colorMap = { 3: '#10b981', 2: '#eab308', 1: '#f97316', 0: '#ef4444' };
+            var barW = Math.max(1.5, (plotW / N) * 0.85);
+            for (var i = 0; i <= upToIdx; i++) {
+                var inv = Number(eq[i].invested_pct || 0);
+                var bh = (inv / 100) * botH;
+                ctx.fillStyle = colorMap[eq[i].macro_score] || '#94a3b8';
+                ctx.fillRect(xPos(i) - barW / 2, botTop + botH - bh, barW, bh);
+            }
+
+            // Year ticks on X axis
+            ctx.fillStyle = '#64748b';
+            ctx.textAlign = 'center';
+            var seenYr = {};
+            for (var i = 0; i < N; i++) {
+                var yr = eq[i].date.substring(0, 4);
+                if (!seenYr[yr]) {
+                    seenYr[yr] = true;
+                    ctx.fillText(yr, xPos(i) + 10, H - 6);
+                }
+            }
+        }
+
+        function renderFrame() {
+            var data = getTrack();
+            if (!data) return;
+            var eq = data.equity_curve;
+            if (WEEK_IDX >= eq.length) WEEK_IDX = eq.length - 1;
+            if (WEEK_IDX < 0) WEEK_IDX = 0;
+
+            var row = eq[WEEK_IDX];
+            var cur = (TRACK === 'eur_etf') ? 'EUR' : 'USD';
+            var wtcPct = row.wtc_index - 100;
+            var spyPct = row.spy_index - 100;
+            var diffPct = wtcPct - spyPct;
+
+            document.getElementById('wtcReplaySlider').max = eq.length - 1;
+            document.getElementById('wtcReplaySlider').value = WEEK_IDX;
+            document.getElementById('wtcHudDate').textContent = row.date;
+            document.getElementById('wtcHudWeek').textContent = (LANG === 'da' ? 'Uge ' : 'Week ') + (WEEK_IDX + 1) + ' / ' + eq.length;
+            document.getElementById('wtcHudEquity').textContent = fmtMoney(row.wtc_index, cur) + ' (' + fmtPct(wtcPct) + ')';
+            document.getElementById('wtcHudEquitySub').textContent = (LANG === 'da' ? 'Indeks ' : 'Index ') + fmtNum(row.wtc_index, 1) + ' (Start: ' + fmtMoney(100, cur) + ')';
+            document.getElementById('wtcHudSpy').textContent = fmtMoney(row.spy_index, cur) + ' (' + fmtPct(spyPct) + ')';
+            document.getElementById('wtcHudDiff').textContent = (LANG === 'da' ? 'Forskel vs. SPY: ' : 'vs. SPY: ') + fmtPct(diffPct);
+            document.getElementById('wtcHudWeather').textContent = I18N.weather_map[row.macro_score] || '';
+            var cashPct = Math.max(0, 100 - Number(row.invested_pct || 0));
+            document.getElementById('wtcHudExp').textContent = I18N.inv_lbl + ': ' + Math.round(row.invested_pct) + '% · ' + I18N.cash_lbl + ': ' + Math.round(cashPct) + '%';
+
+            drawChart(data, WEEK_IDX);
+
+            // Active positions at row.date
+            var dt = row.date;
+            var trades = data.trades || [];
+            var active = [];
+            var closedSoFar = [];
+            for (var i = 0; i < trades.length; i++) {
+                var t = trades[i];
+                if (t['Købsdato'] <= dt && t['Salgsdato'] > dt) active.push(t);
+                if (t['Salgsdato'] <= dt) closedSoFar.push(t);
+            }
+
+            document.getElementById('wtcActiveCountBadge').textContent = active.length + ' / ' + (data.params.max_positions || 5);
+            var activeBox = document.getElementById('wtcActiveList');
+            if (!active.length) {
+                activeBox.innerHTML =
+                    '<div class="p-3.5 rounded-xl bg-white border border-slate-200 text-center">' +
+                    '<div class="font-bold text-[#0f241d]">' + I18N.cash_msg + '</div>' +
+                    '<div class="text-[11px] text-slate-500 mt-1">' + I18N.cash_sub + '</div>' +
+                    '</div>';
+            } else {
+                activeBox.innerHTML = active.map(function (t) {
+                    var isNew = (t['Købsdato'] === dt);
+                    var badge = isNew ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">' + I18N.new_buy + '</span>' : '';
+                    return '<div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2">' +
+                        '<div class="min-w-0">' +
+                        '<div class="flex items-center gap-1.5"><span class="font-extrabold text-[#0f241d]">' + t.Ticker + '</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">' + t.Sektor + '</span>' + badge + '</div>' +
+                        '<div class="text-[11px] text-slate-600 truncate">' + t.Navn + '</div>' +
+                        '</div>' +
+                        '<div class="text-right shrink-0">' +
+                        '<div class="font-bold text-[#0f241d]">' + fmtNum(t['Købskurs'], 2) + '</div>' +
+                        '<div class="text-[10px] text-slate-500">' + I18N.buy_at + ' ' + t['Købsdato'] + '</div>' +
+                        '</div></div>';
+                }).join('');
+            }
+
+            // Latest closed trades up to dt (most recent first)
+            var closedBox = document.getElementById('wtcRecentClosedList');
+            if (!closedSoFar.length) {
+                closedBox.innerHTML = '<div class="text-[11px] text-slate-500 py-2">' + I18N.no_closed + '</div>';
+            } else {
+                var rev = closedSoFar.slice(-8).reverse();
+                closedBox.innerHTML = rev.map(function (t) {
+                    var ret = Number(t['Afkast %']);
+                    var retCls = ret >= 0 ? 'text-emerald-700' : 'text-rose-700';
+                    var hi = (t['Salgsdato'] === dt) ? 'border-amber-400 bg-amber-50/50' : 'border-slate-200 bg-white';
+                    return '<div class="px-2.5 py-2 rounded-xl border ' + hi + ' flex items-center justify-between gap-2">' +
+                        '<div class="min-w-0">' +
+                        '<span class="font-extrabold text-[#0f241d]">' + t.Ticker + '</span> ' +
+                        '<span class="text-[10px] text-slate-500">' + t['Salgsdato'] + ' · ' + translateReason(t['Årsag']) + '</span>' +
+                        '</div>' +
+                        '<span class="font-extrabold shrink-0 ' + retCls + '">' + fmtPct(ret) + '</span>' +
+                        '</div>';
+                }).join('');
+            }
+        }
+
+        function stopTimer() {
+            if (TIMER) {
+                clearInterval(TIMER);
+                TIMER = null;
+            }
+            var btn = document.getElementById('wtcReplayPlayBtn');
+            if (btn) btn.textContent = I18N.play;
+        }
+
+        window.wtcToggleReplay = function () {
+            var data = getTrack();
+            if (!data) return;
+            if (TIMER) {
+                stopTimer();
+                return;
+            }
+            if (WEEK_IDX >= data.equity_curve.length - 1) WEEK_IDX = 0;
+            if (!PLAY_TRACKED && window.dataLayer) {
+                PLAY_TRACKED = true;
+                window.dataLayer.push({
+                    event: 'replay_play_click',
+                    track_id: TRACK,
+                    cta_location: 'screener_replay_' + LANG,
+                    traffic_source: (window.WTC && window.WTC.getActiveRef) ? window.WTC.getActiveRef() : 'direct'
+                });
+            }
+            var btn = document.getElementById('wtcReplayPlayBtn');
+            if (btn) btn.textContent = I18N.pause;
+            var ms = SPEED === 5 ? 45 : (SPEED === 2 ? 110 : 240);
+            TIMER = setInterval(function () {
+                WEEK_IDX += 1;
+                if (WEEK_IDX >= data.equity_curve.length - 1) {
+                    WEEK_IDX = data.equity_curve.length - 1;
+                    renderFrame();
+                    stopTimer();
+                } else {
+                    renderFrame();
+                }
+            }, ms);
+        };
+
+        window.wtcResetReplay = function () {
+            stopTimer();
+            WEEK_IDX = 0;
+            renderFrame();
+        };
+
+        window.wtcScrubReplay = function (val) {
+            stopTimer();
+            WEEK_IDX = parseInt(val, 10) || 0;
+            renderFrame();
+        };
+
+        window.wtcReplayJump = function (idx) {
+            stopTimer();
+            WEEK_IDX = idx;
+            renderFrame();
+        };
+
+        window.wtcSetSpeed = function (spd) {
+            SPEED = spd;
+            [1, 2, 5].forEach(function (s) {
+                var b = document.getElementById('wtcSpd' + s);
+                if (b) {
+                    b.className = (s === spd)
+                        ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#0f241d] text-white cursor-pointer'
+                        : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 cursor-pointer';
+                }
+            });
+            if (TIMER) {
+                stopTimer();
+                window.wtcToggleReplay();
+            }
+        };
+
+        window.wtcSelectReplayTrack = function (tKey) {
+            stopTimer();
+            TRACK = tKey;
+            var bSp = document.getElementById('wtcReplayTabSp500');
+            var bEu = document.getElementById('wtcReplayTabEur');
+            if (bSp && bEu) {
+                var activeCls = 'px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-[#0f241d] text-white border-2 border-[#d97706] shadow-md cursor-pointer';
+                var idleCls = 'px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-white text-[#0f241d] border border-slate-300 hover:border-[#0f241d] cursor-pointer';
+                bSp.className = (tKey === 'sp500') ? activeCls : idleCls;
+                bEu.className = (tKey === 'eur_etf') ? activeCls : idleCls;
+            }
+            var data = getTrack();
+            WEEK_IDX = data ? data.equity_curve.length - 1 : 0;
+            renderFrame();
+            wtcRenderAuditTable();
+        };
+
+        window.wtcSetAuditFilter = function (flt) {
+            AUDIT_FLT = flt;
+            var map = { all: 'wtcFltAll', win: 'wtcFltWin', loss: 'wtcFltLoss' };
+            Object.keys(map).forEach(function (k) {
+                var el = document.getElementById(map[k]);
+                if (el) {
+                    el.className = (k === flt)
+                        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0f241d] text-white cursor-pointer'
+                        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 cursor-pointer';
+                }
+            });
+            wtcRenderAuditTable();
+        };
+
+        window.wtcRenderAuditTable = function () {
+            var data = getTrack();
+            if (!data) return;
+            var q = (document.getElementById('wtcAuditSearch').value || '').trim().toLowerCase();
+            var yr = document.getElementById('wtcAuditYear').value || 'all';
+            var allTrades = data.trades || [];
+            var filtered = allTrades.filter(function (t) {
+                var ret = Number(t['Afkast %']);
+                if (AUDIT_FLT === 'win' && ret <= 0) return false;
+                if (AUDIT_FLT === 'loss' && ret > 0) return false;
+                if (yr !== 'all' && String(t['Salgsdato']).substring(0, 4) !== yr && String(t['Købsdato']).substring(0, 4) !== yr) return false;
+                if (q) {
+                    var hay = (t.Ticker + ' ' + t.Navn + ' ' + t.Sektor).toLowerCase();
+                    if (hay.indexOf(q) === -1) return false;
+                }
+                return true;
+            }).slice().reverse();
+
+            var wins = filtered.filter(function (t) { return Number(t['Afkast %']) > 0; }).length;
+            var wr = filtered.length ? Math.round((wins / filtered.length) * 100) : 0;
+            var avg = filtered.length ? (filtered.reduce(function (acc, t) { return acc + Number(t['Afkast %']); }, 0) / filtered.length) : 0;
+            document.getElementById('wtcAuditSummary').textContent = I18N.showing_tpl
+                .replace('{n}', filtered.length)
+                .replace('{tot}', allTrades.length)
+                .replace('{wr}', wr)
+                .replace('{avg}', (avg >= 0 ? '+' : '') + fmtNum(avg, 1));
+
+            var tbody = document.getElementById('wtcAuditTbody');
+            tbody.innerHTML = filtered.map(function (t) {
+                var ret = Number(t['Afkast %']);
+                var retCls = ret >= 0 ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold';
+                return '<tr class="border-b border-slate-100 hover:bg-amber-50/40">' +
+                    '<td class="py-2.5 px-2.5 font-extrabold text-[#0f241d] whitespace-nowrap">' + t.Ticker + '</td>' +
+                    '<td class="py-2.5 px-2.5 text-slate-700">' + t.Navn + '</td>' +
+                    '<td class="py-2.5 px-2.5 text-slate-500 whitespace-nowrap">' + t.Sektor + '</td>' +
+                    '<td class="py-2.5 px-2.5 text-slate-600 whitespace-nowrap">' + t['Købsdato'] + '</td>' +
+                    '<td class="py-2.5 px-2.5 text-slate-700 whitespace-nowrap">' + fmtNum(t['Købskurs'], 2) + '</td>' +
+                    '<td class="py-2.5 px-2.5 text-slate-600 whitespace-nowrap">' + t['Salgsdato'] + '</td>' +
+                    '<td class="py-2.5 px-2.5 text-slate-700 whitespace-nowrap">' + fmtNum(t['Salgskurs'], 2) + '</td>' +
+                    '<td class="py-2.5 px-2.5 text-slate-600 whitespace-nowrap">' + t.Uger + '</td>' +
+                    '<td class="py-2.5 px-2.5 whitespace-nowrap ' + retCls + '">' + fmtPct(ret) + '</td>' +
+                    '<td class="py-2.5 px-2.5 text-slate-600 whitespace-nowrap">' + translateReason(t['Årsag']) + '</td>' +
+                    '</tr>';
+            }).join('');
+        };
+
+        window.wtcDownloadAuditCsv = function () {
+            var data = getTrack();
+            if (!data) return;
+            if (window.dataLayer) {
+                window.dataLayer.push({
+                    event: 'audit_csv_download',
+                    track_id: TRACK,
+                    cta_location: 'screener_audit_csv_' + LANG,
+                    traffic_source: (window.WTC && window.WTC.getActiveRef) ? window.WTC.getActiveRef() : 'direct'
+                });
+            }
+            var cols = I18N.cols;
+            var lines = [cols.join(',')];
+            (data.trades || []).forEach(function (t) {
+                var row = [
+                    t.Ticker,
+                    '"' + String(t.Navn || '').replace(/"/g, '""') + '"',
+                    t.Sektor,
+                    t['Købsdato'],
+                    t['Købskurs'],
+                    t['Salgsdato'],
+                    t['Salgskurs'],
+                    t.Uger,
+                    t['Afkast %'],
+                    '"' + translateReason(t['Årsag']).replace(/"/g, '""') + '"'
+                ];
+                lines.push(row.join(','));
+            });
+            var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'wtc_audit_' + TRACK + '_2022_2026.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        };
+
+        window.addEventListener('resize', function () {
+            var data = getTrack();
+            if (data) drawChart(data, WEEK_IDX);
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var data = getTrack();
+            if (data) {
+                WEEK_IDX = data.equity_curve.length - 1;
+                renderFrame();
+                wtcRenderAuditTable();
+            }
+        });
+    })();
+    </script>
+
+
     <!-- WHAT WE EXCLUDE -->
     <section class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div class="text-center max-w-3xl mx-auto mb-10">
