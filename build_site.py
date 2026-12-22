@@ -1106,7 +1106,7 @@ def _render_replay_section(lang: str) -> str:
         </div>
     </section>
 
-    <script src="/{REPLAY_DATA_JS}"></script>
+    <script src="/{REPLAY_DATA_JS}?v=5"></script>
     <script>
     (function () {{
         var I18N = {json.dumps(i18n, ensure_ascii=False)};
@@ -1588,13 +1588,15 @@ def _render_replay_section(lang: str) -> str:
             win.document.write(
                 '<!DOCTYPE html><html lang="' + LANG + '"><head><meta charset="UTF-8"><title>' + docTitle + '</title>' +
                 '<style>' +
-                'body{{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;color:#1e293b;margin:28px;font-size:12px;line-height:1.45;}}' +
-                '.hdr{{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #d97706;padding-bottom:12px;margin-bottom:18px;}}' +
-                '.brand{{font-size:20px;font-weight:800;color:#0f241d;}} .sub{{font-size:11px;color:#64748b;margin-top:2px;}}' +
-                'h2{{font-size:14px;color:#0f241d;margin:18px 0 8px 0;}} table{{width:100%;border-collapse:collapse;margin-bottom:12px;}}' +
-                'th,td{{border-bottom:1px solid #e2e8f0;padding:5px 8px;text-align:right;}} th:first-child,td:first-child{{text-align:left;}}' +
-                'th{{background:#faf8f5;color:#0f241d;font-weight:700;}} .note{{font-size:10px;color:#64748b;margin-top:14px;border-top:1px solid #e2e8f0;padding-top:8px;}}' +
-                '.no-print{{margin-bottom:14px;}} @media print{{.no-print{{display:none;}} body{{margin:14px;}}}}' +
+                '@page{{size:A4 portrait;margin:0;}}' +
+                '*{{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}}' +
+                'body{{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;color:#1e293b;margin:24px auto;max-width:820px;font-size:10.5px;line-height:1.3;}}' +
+                '.hdr{{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid #d97706;padding-bottom:8px;margin-bottom:10px;}}' +
+                '.brand{{font-size:18px;font-weight:800;color:#0f241d;letter-spacing:-0.2px;}} .sub{{font-size:10px;color:#64748b;margin-top:2px;}}' +
+                'h2{{font-size:12px;color:#0f241d;margin:10px 0 4px 0;font-weight:700;}} table{{width:100%;border-collapse:collapse;margin-bottom:8px;font-size:10px;}}' +
+                'th,td{{border-bottom:1px solid #e2e8f0;padding:3.5px 6px;text-align:right;white-space:nowrap;}} th:first-child,td:first-child{{text-align:left;white-space:normal;}}' +
+                'th{{background:#faf8f5;color:#0f241d;font-weight:700;}} .note{{font-size:8.8px;line-height:1.35;color:#64748b;margin-top:8px;border-top:1px solid #e2e8f0;padding-top:6px;}}' +
+                '.no-print{{margin-bottom:12px;}} @media print{{.no-print{{display:none;}} body{{margin:0;max-width:none;padding:11mm 13mm;}}}}' +
                 '</style></head><body>' +
                 '<div class="no-print"><button onclick="window.print()" style="background:#0f241d;color:#fff;border:1px solid #d97706;padding:8px 16px;border-radius:8px;font-weight:700;cursor:pointer;">' + I18N.fs_print_btn + '</button></div>' +
                 '<div class="hdr"><div><div class="brand">Wealth Trend Compass</div><div class="sub">' + I18N.fs_title + '</div></div><div class="sub">wealthtrendcompass.com · 2022–2026</div></div>' +
