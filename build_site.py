@@ -12,13 +12,17 @@
 import html
 import json
 import os
+import datetime
+import math
 import re
 
 COPY_FILE = "site_copy.json"
 REPLAY_DATA_JS = "wtc-replay-data.js"
 REPLAY_SOURCES = {
-    "sp500": "wtc_screener_usd_sp500_replay.json",
-    "eur_etf": "wtc_screener_eur_etf_replay.json",
+    "sp500_5": "wtc_replay_sp500_5.json",
+    "sp500_8": "wtc_replay_sp500_8.json",
+    "sp500_10": "wtc_replay_sp500_10.json",
+    "eur_etf_5": "wtc_replay_eur_etf_5.json",
 }
 COCKPIT_BASE_URL = "https://wealth-trend-compass.streamlit.app/"
 GTM_ID = "GTM-T8B94NW4"
@@ -596,19 +600,137 @@ def _render_footer_and_modals(c: dict) -> str:
 
 
 
+def _compute_audit_metrics(eq: list, trades: list, is_benchmark: bool = False) -> dict:
+    """Computes institutional risk & trade metrics in pure Python (no numpy/pandas required)."""
+    if not eq or len(eq) < 3:
+        return {}
+    key_col = "spy_index" if is_benchmark else "wtc_index"
+    dates = [datetime.date.fromisoformat(r["date"]) for r in eq]
+    vals = [float(r[key_col]) for r in eq]
+    spy_vals = [float(r["spy_index"]) for r in eq]
+    years = max(0.01, (dates[-1] - dates[0]).days / 365.25)
+
+    wtc_r = [(vals[i] / vals[i - 1]) - 1.0 for i in range(1, len(vals))]
+    spy_r = [(spy_vals[i] / spy_vals[i - 1]) - 1.0 for i in range(1, len(spy_vals))]
+    n = len(wtc_r)
+
+    total_pct = ((vals[-1] / vals[0]) - 1.0) * 100.0
+    cagr = ((vals[-1] / vals[0]) ** (1.0 / years)) - 1.0
+
+    mean_w = sum(wtc_r) / n
+    var_w = sum((x - mean_w) ** 2 for x in wtc_r) / max(1, n - 1)
+    std_w = math.sqrt(var_w)
+    ann_vol = std_w * math.sqrt(52.0)
+
+    sharpe_0 = (mean_w * 52.0) / ann_vol if ann_vol > 0 else 0.0
+    sharpe_3 = ((mean_w - (0.03 / 52.0)) * 52.0) / ann_vol if ann_vol > 0 else 0.0
+    down_sq = sum((min(x, 0.0) ** 2) for x in wtc_r) / n
+    down_vol = math.sqrt(down_sq) * math.sqrt(52.0)
+    sortino_0 = (mean_w * 52.0) / down_vol if down_vol > 0 else 0.0
+
+    peak = vals[0]
+    max_dd = 0.0
+    uw = 0
+    max_uw = 0
+    for v in vals:
+        if v > peak:
+            peak = v
+        dd = (v / peak) - 1.0
+        if dd < max_dd:
+            max_dd = dd
+        if dd < 0:
+            uw += 1
+            if uw > max_uw:
+                max_uw = uw
+        else:
+            uw = 0
+    calmar = cagr / abs(max_dd) if max_dd < 0 else 0.0
+
+    mean_spy = sum(spy_r) / n
+    var_spy = sum((x - mean_spy) ** 2 for x in spy_r) / max(1, n - 1)
+    cov = sum((wtc_r[i] - mean_w) * (spy_r[i] - mean_spy) for i in range(n)) / max(1, n - 1)
+    beta = cov / var_spy if var_spy > 0 else 0.0
+    alpha_ann = (mean_w - beta * mean_spy) * 52.0
+
+    up_wtc = [wtc_r[i] for i in range(n) if spy_r[i] > 0]
+    up_spy = [spy_r[i] for i in range(n) if spy_r[i] > 0]
+    dn_wtc = [wtc_r[i] for i in range(n) if spy_r[i] < 0]
+    dn_spy = [spy_r[i] for i in range(n) if spy_r[i] < 0]
+    up_cap = ((sum(up_wtc) / len(up_wtc)) / (sum(up_spy) / len(up_spy))) * 100.0 if up_spy else 0.0
+    dn_cap = ((sum(dn_wtc) / len(dn_wtc)) / (sum(dn_spy) / len(dn_spy))) * 100.0 if dn_spy else 0.0
+
+    avg_inv = 100.0 if is_benchmark else (sum(float(r.get("invested_pct", 0.0)) for r in eq) / len(eq))
+
+    out = {
+        "total_pct": round(total_pct, 1),
+        "cagr_pct": round(cagr * 100.0, 1),
+        "max_dd_pct": round(max_dd * 100.0, 1),
+        "ann_vol_pct": round(ann_vol * 100.0, 1),
+        "sharpe_0": round(sharpe_0, 2),
+        "sharpe_3": round(sharpe_3, 2),
+        "sortino_0": round(sortino_0, 2),
+        "calmar": round(calmar, 2),
+        "beta": round(beta, 2),
+        "alpha_pct": round(alpha_ann * 100.0, 1),
+        "up_capture_pct": round(up_cap, 1),
+        "down_capture_pct": round(dn_cap, 1),
+        "max_uw_weeks": int(max_uw),
+        "avg_invested_pct": round(avg_inv, 1),
+    }
+
+    if not is_benchmark and trades:
+        rets = [float(t.get("Afkast %", 0.0)) for t in trades]
+        wins = [x for x in rets if x > 0]
+        losses = [x for x in rets if x <= 0]
+        win_rate = (len(wins) / len(rets)) * 100.0 if rets else 0.0
+        avg_win = (sum(wins) / len(wins)) if wins else 0.0
+        avg_loss = (sum(losses) / len(losses)) if losses else 0.0
+        payoff = abs(avg_win / avg_loss) if avg_loss != 0 else 0.0
+        pf = (sum(wins) / abs(sum(losses))) if losses and sum(losses) != 0 else 0.0
+        cur_l, max_l = 0, 0
+        for x in rets:
+            if x <= 0:
+                cur_l += 1
+                if cur_l > max_l:
+                    max_l = cur_l
+            else:
+                cur_l = 0
+        out.update({
+            "closed_trades": len(rets),
+            "trades_per_year": round(len(rets) / years, 1),
+            "win_rate_pct": round(win_rate, 1),
+            "payoff_ratio": round(payoff, 2),
+            "profit_factor": round(pf, 2),
+            "max_consec_losses": int(max_l),
+            "best_trade_pct": round(max(rets), 1),
+            "worst_trade_pct": round(min(rets), 1),
+        })
+    return out
+
+
 def _build_replay_data_js() -> bool:
-    """Bundles exported Replay JSON files into a single static JS file (wtc-replay-data.js) for GitHub Pages & offline preview."""
+    """Bundles all 4 exported Replay JSON files + precomputed institutional metrics into wtc-replay-data.js."""
     bundle = {}
+    benchmark = None
     for key, path in REPLAY_SOURCES.items():
         if os.path.exists(path):
             with open(path, "r", encoding="utf-8") as f:
-                bundle[key] = json.load(f)
+                obj = json.load(f)
+            am = _compute_audit_metrics(obj.get("equity_curve", []), obj.get("trades", []), is_benchmark=False)
+            am["max_per_sector"] = obj.get("params", {}).get("max_per_sector", 2)
+            obj["audit_metrics"] = am
+            bundle[key] = obj
+            if benchmark is None:
+                benchmark = _compute_audit_metrics(obj.get("equity_curve", []), [], is_benchmark=True)
     if not bundle:
         return False
     js_body = (
         "// Auto-generated by build_site.py from simulator Replay JSON exports\n"
         "window.WTC_REPLAY_DATA = "
         + json.dumps(bundle, ensure_ascii=False, separators=(",", ":"))
+        + ";\n"
+        "window.WTC_REPLAY_BENCHMARK = "
+        + json.dumps(benchmark or {}, ensure_ascii=False, separators=(",", ":"))
         + ";\n"
     )
     with open(REPLAY_DATA_JS, "w", encoding="utf-8") as f:
@@ -618,23 +740,36 @@ def _build_replay_data_js() -> bool:
 
 
 def _render_replay_section(lang: str) -> str:
-    """Renders the interactive 2022-2026 Portfolio Replay Player + Full Searchable Trade Audit Log & CSV Export."""
+    """Renders the 4-track 2022-2026 Replay Player, dedicated Shareable Fact Sheet / Metrics block below it, and Searchable Audit Log (zero emojis)."""
     er_da = (lang == "da")
     i18n = {
         "kicker": "Dokumenteret Historik • 100 % Gennemsigtighed" if er_da else "Auditable Track Record • 100% Transparency",
         "h2": "Afspil 2022–2026 uge for uge — og gennemgå hver eneste handel" if er_da else "Replay 2022–2026 Week by Week — Inspect Every Single Trade",
         "sub": (
-            "Ingen skjulte antagelser eller håndplukkede tal. Afspil alle 259 uger herunder, se præcis hvilke aktier eller ETF'er modellen ejede i enhver uge, "
-            "hvornår den gik i kontant under stormvejr — og hent hele handelsloggen som CSV til egen verifikation på TradingView eller Yahoo Finance."
+            "Ingen skjulte antagelser eller håndplukkede tal. Skift mellem alle 4 dokumenterede scenarier herunder, afspil samtlige 259 uger, "
+            "se hvilke papirer modellen ejede i enhver uge, og hent hele handelsloggen som CSV til egen verifikation på TradingView eller Yahoo Finance."
             if er_da
-            else "No black-box claims or cherry-picked snapshots. Replay all 259 weeks below, inspect exact holdings and cash shifts during market storms, "
-            "and download the complete trade-by-trade CSV to verify Monday Open prices independently on TradingView or Yahoo Finance."
+            else "No black-box claims or cherry-picked snapshots. Switch between all 4 documented scenarios below, replay all 259 weeks, "
+            "inspect exact holdings and cash shifts during market storms, and download the complete trade-by-trade CSV for independent verification."
         ),
-        "tab_sp500": "🇺🇸 Case B: S&P 500 (USD • +205,5 % • 124 handler)" if er_da else "🇺🇸 Case B: S&P 500 (USD • +205.5% • 124 trades)",
-        "tab_eur": "🇪🇺 Case A: EUR UCITS ETF (EUR • +51,4 % • 49 handler)" if er_da else "🇪🇺 Case A: EUR UCITS ETF (EUR • +51.4% • 49 trades)",
-        "play": "▶ Afspil 2022–2026" if er_da else "▶ Play 2022–2026",
-        "pause": "⏸ Pause" if er_da else "⏸ Pause",
-        "reset": "↺ Start" if er_da else "↺ Reset",
+        "tracks": (
+            [
+                {"key": "sp500_5", "label": "S&P 500 • 5 pladser (≤2/sek.)", "sub": "+205,5 % · 124 handler"},
+                {"key": "sp500_8", "label": "S&P 500 • 8 pladser (≤3/sek.)", "sub": "+116,8 % · 197 handler"},
+                {"key": "sp500_10", "label": "S&P 500 • 10 pladser (≤4/sek.)", "sub": "+91,2 % · 238 handler"},
+                {"key": "eur_etf_5", "label": "EUR UCITS ETF • 5 pladser (≤2/sek.)", "sub": "+51,4 % · 49 handler"},
+            ]
+            if er_da
+            else [
+                {"key": "sp500_5", "label": "S&P 500 • 5 Slots (≤2/sec)", "sub": "+205.5% · 124 trades"},
+                {"key": "sp500_8", "label": "S&P 500 • 8 Slots (≤3/sec)", "sub": "+116.8% · 197 trades"},
+                {"key": "sp500_10", "label": "S&P 500 • 10 Slots (≤4/sec)", "sub": "+91.2% · 238 trades"},
+                {"key": "eur_etf_5", "label": "EUR UCITS ETF • 5 Slots (≤2/sec)", "sub": "+51.4% · 49 trades"},
+            ]
+        ),
+        "play": "Afspil 2022–2026" if er_da else "Play 2022–2026",
+        "pause": "Pause" if er_da else "Pause",
+        "reset": "Nulstil" if er_da else "Reset",
         "speed_lbl": "Tempo:" if er_da else "Speed:",
         "jump_lbl": "Hop til:" if er_da else "Jump to:",
         "jumps": (
@@ -648,26 +783,91 @@ def _render_replay_section(lang: str) -> str:
         "kpi_weather": "Markedsvejr & Eksponering" if er_da else "Market Weather & Exposure",
         "active_title": "Aktive positioner i denne uge" if er_da else "Active Holdings This Week",
         "closed_title": "Senest lukkede handler (op til denne uge)" if er_da else "Latest Closed Trades (Up to This Week)",
-        "cash_msg": "🛡️ 100 % i sikker kontant-havn (0 % aktierisiko)" if er_da else "🛡️ 100% in Safe Cash Harbor (0% equity risk)",
+        "cash_msg": "100 % i sikker kontant-havn (0 % aktierisiko)" if er_da else "100% in Safe Cash Harbor (0% equity risk)",
         "cash_sub": "Modellen holder kapitalen i ro, indtil markedsvejret og trendfiltrene igen er grønne." if er_da else "Capital parked safely in cash until market weather and trend filters turn constructive.",
         "new_buy": "NYT KØB" if er_da else "NEW BUY",
-        "sold_week": "SOLGT DENNE UGE" if er_da else "SOLD THIS WEEK",
+        "fs_kicker": "Sammenligning & Delbart Resultat-ark (2022–2026)" if er_da else "Comparison & Shareable Fact Sheet (2022–2026)",
+        "fs_title": "Risiko- og nøgletalsrapport for alle 4 scenarier" if er_da else "Institutional Risk & Performance Fact Sheet (All 4 Scenarios)",
+        "fs_sub": (
+            "Alle nøgletal er beregnet direkte på de 258 ugentlige afkast (jan. 2022 – dec. 2026) med 0,10 % handelsfriktion pr. handel, 0 % kontantrente og sektorloft pr. spor (maks. 2 / 3 / 4 positioner pr. sektor)."
+            if er_da
+            else "All metrics are calculated directly from the 258 weekly returns (Jan 2022 – Dec 2026) with 0.10% friction per leg, 0% cash yield, and per-track sector caps (max 2 / 3 / 4 positions per sector)."
+        ),
+        "fs_copy_btn": "Kopiér delingslink til valgt spor" if er_da else "Copy Direct Link to Selected Track",
+        "fs_copied": "Link kopieret" if er_da else "Link Copied",
+        "fs_print_btn": "Udskriv / Gem Resultat-ark (PDF)" if er_da else "Print / Save Fact Sheet (PDF)",
+        "fs_toggle_show": "Vis fuld nøgletals- og risikorapport (alle 4 scenarier + år-for-år)" if er_da else "Show Full Risk & Performance Metrics (All 4 Scenarios + Yearly)",
+        "fs_toggle_hide": "Skjul fuld nøgletals- og risikorapport" if er_da else "Hide Full Risk & Performance Metrics",
+        "fs_yearly_title": "År-for-år afkast for valgt spor" if er_da else "Calendar-Year Returns for Selected Track",
+        "fs_metric_hdr": "Nøgletal (2022–2026)" if er_da else "Metric (2022–2026)",
+        "fs_yr_cols": (
+            ["År", "WTC Afkast", "SPY Afkast", "Forskel", "Snit Investeret"]
+            if er_da
+            else ["Year", "WTC Return", "SPY Return", "Spread", "Avg. Invested"]
+        ),
+        "fs_rows": (
+            [
+                ("Maks. positioner pr. sektor", "max_per_sector", "int"),
+                ("Samlet afkast", "total_pct", "pct"),
+                ("Årligt afkast (CAGR)", "cagr_pct", "pct"),
+                ("Max Drawdown", "max_dd_pct", "pct_plain"),
+                ("Årlig volatilitet", "ann_vol_pct", "pct_abs"),
+                ("Sharpe Ratio (Rf = 0 %)", "sharpe_0", "num2"),
+                ("Sharpe Ratio (Rf = 3 %)", "sharpe_3", "num2"),
+                ("Sortino Ratio (Rf = 0 %)", "sortino_0", "num2"),
+                ("Calmar Ratio", "calmar", "num2"),
+                ("Down-Capture (fald-uger)", "down_capture_pct", "pct_abs"),
+                ("Up-Capture (stignings-uger)", "up_capture_pct", "pct_abs"),
+                ("Beta mod SPY", "beta", "num2"),
+                ("Årlig Alpha (Rf = 0 %)", "alpha_pct", "pct"),
+                ("Længste tid under top (uger)", "max_uw_weeks", "int"),
+                ("Snit investeringsgrad", "avg_invested_pct", "pct_abs"),
+                ("Lukkede handler (pr. år)", "trades_combo", "combo_trades"),
+                ("Win-rate", "win_rate_pct", "pct_abs"),
+                ("Payoff Ratio (Vinder / Taber)", "payoff_ratio", "x2"),
+                ("Profit Factor", "profit_factor", "num2"),
+                ("Maks. tabshandler i træk", "max_consec_losses", "int"),
+            ]
+            if er_da
+            else [
+                ("Max Positions per Sector", "max_per_sector", "int"),
+                ("Total Return", "total_pct", "pct"),
+                ("Annualized Return (CAGR)", "cagr_pct", "pct"),
+                ("Max Drawdown", "max_dd_pct", "pct_plain"),
+                ("Annualized Volatility", "ann_vol_pct", "pct_abs"),
+                ("Sharpe Ratio (Rf = 0%)", "sharpe_0", "num2"),
+                ("Sharpe Ratio (Rf = 3%)", "sharpe_3", "num2"),
+                ("Sortino Ratio (Rf = 0%)", "sortino_0", "num2"),
+                ("Calmar Ratio", "calmar", "num2"),
+                ("Down-Capture (Down Weeks)", "down_capture_pct", "pct_abs"),
+                ("Up-Capture (Up Weeks)", "up_capture_pct", "pct_abs"),
+                ("Beta vs. SPY", "beta", "num2"),
+                ("Annualized Alpha (Rf = 0%)", "alpha_pct", "pct"),
+                ("Longest Underwater Streak (Weeks)", "max_uw_weeks", "int"),
+                ("Avg. Equity Exposure", "avg_invested_pct", "pct_abs"),
+                ("Closed Trades (Per Year)", "trades_combo", "combo_trades"),
+                ("Win-Rate", "win_rate_pct", "pct_abs"),
+                ("Payoff Ratio (Avg Win / Loss)", "payoff_ratio", "x2"),
+                ("Profit Factor", "profit_factor", "num2"),
+                ("Max Consecutive Losing Trades", "max_consec_losses", "int"),
+            ]
+        ),
         "audit_title": "Komplet handelslog — resultat pr. aktie/ETF (Revisor-tjek)" if er_da else "Complete Trade Audit Log — Per-Asset Results",
         "search_ph": "Søg ticker, selskab eller sektor (f.eks. MPC, HPE, PLTR, VVSM.DE, XLE)..." if er_da else "Search ticker, company, or sector (e.g. MPC, HPE, PLTR, VVSM.DE, XLE)...",
         "flt_all": "Alle" if er_da else "All",
         "flt_win": "Vindere (+)" if er_da else "Winners (+)",
         "flt_loss": "Tabere (-)" if er_da else "Losers (-)",
         "yr_all": "Alle år" if er_da else "All years",
-        "csv_btn": "📥 Download komplet handelslog (CSV)" if er_da else "📥 Download Full Audit Log (CSV)",
+        "csv_btn": "Download komplet handelslog (CSV)" if er_da else "Download Full Audit Log (CSV)",
         "cols": (
             ["Ticker", "Papir", "Sektor", "Købsdato", "Købskurs", "Salgsdato", "Salgskurs", "Uger", "Resultat %", "Salgsårsag"]
             if er_da
             else ["Ticker", "Instrument", "Sector", "Buy Date", "Buy Price", "Sell Date", "Sell Price", "Weeks", "Return %", "Exit Reason"]
         ),
         "weather_map": (
-            {3: "🟢 Klar Himmel (3/3)", 2: "🟡 Skiftende Vejr (2/3)", 1: "🟠 Stormvejr (1/3)", 0: "🔴 Orkanvarsel (0/3)"}
+            {3: "Klar Himmel (3/3)", 2: "Skiftende Vejr (2/3)", 1: "Stormvejr (1/3)", 0: "Orkanvarsel (0/3)"}
             if er_da
-            else {3: "🟢 Clear Skies (3/3)", 2: "🟡 Shifting Skies (2/3)", 1: "🟠 Stormy (1/3)", 0: "🔴 Severe Storm (0/3)"}
+            else {3: "Clear Skies (3/3)", 2: "Shifting Skies (2/3)", 1: "Stormy (1/3)", 0: "Severe Storm (0/3)"}
         ),
         "inv_lbl": "Investeret" if er_da else "Invested",
         "cash_lbl": "Kontant" if er_da else "Cash",
@@ -678,24 +878,32 @@ def _render_replay_section(lang: str) -> str:
         "no_closed": "Ingen lukkede handler endnu i denne periode." if er_da else "No closed trades yet at this point in the timeline.",
         "showing_tpl": "Viser {n} af {tot} lukkede handler · Win-rate i udvalg: {wr}% · Snit afkast: {avg}%" if er_da else "Showing {n} of {tot} closed trades · Filtered win-rate: {wr}% · Avg return: {avg}%",
         "audit_note": (
-            "Alle handler er simuleret ugentligt på bekræftede fredagsluk med eksekvering mandag Open, 0,10 % handelsfriktion pr. handel (0,20 % tur/retur) og 0 % rente på kontant. "
+            "Alle handler er simuleret ugentligt på bekræftede fredagsluk med eksekvering mandag Open, 0,10 % handelsfriktion pr. handel (0,20 % tur/retur), 0 % rente på kontant og spor-specifikt sektorloft (maks. 2 pr. sektor ved 5 pladser, maks. 3 ved 8 pladser og maks. 4 ved 10 pladser). "
             "Bemærk: S&P 500-universet anvender nuværende indeksmedlemmer (naturlig index-addition bias), mens EUR UCITS ETF-sporet har nul indeks-bias. "
             "Historiske simuleringer er ingen garanti for fremtidige afkast (EU-forordning 2017/565, art. 9)."
             if er_da
-            else "All trades are simulated weekly on confirmed Friday closes with Monday Open execution, 0.10% friction per leg (0.20% round-trip), and 0% cash interest. "
-            "Note: The S&P 500 track uses current constituents (natural index-addition bias), whereas the EUR UCITS ETF track carries zero index-addition bias. "
+            else "All trades are simulated weekly on confirmed Friday closes with Monday Open execution, 0.10% friction per leg (0.20% round-trip), 0% cash interest, and per-track sector caps (max 2 per sector for 5 slots, max 3 for 8 slots, and max 4 for 10 slots). "
+            "Note: The S&P 500 tracks use current constituents (natural index-addition bias), whereas the EUR UCITS ETF track carries zero index-addition bias. "
             "Simulated historical results do not guarantee future performance (EU Regulation 2017/565, Art. 9)."
         ),
     }
 
+    tabs_html = "".join(
+        f"""<button type="button" id="wtcReplayTab_{t['key']}" onclick="wtcSelectReplayTrack('{t['key']}')" class="px-4 py-2.5 rounded-2xl text-left transition-all border cursor-pointer">
+            <div class="text-xs sm:text-sm font-bold leading-tight">{_esc(t['label'])}</div>
+            <div class="text-[11px] opacity-80 mt-0.5">{_esc(t['sub'])}</div>
+        </button>"""
+        for t in i18n["tracks"]
+    )
     jumps_html = "".join(
         f'<button type="button" onclick="wtcReplayJump({idx_w})" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-[11px] font-bold text-[#0f241d] transition-colors cursor-pointer">{_esc(lbl)}</button>'
         for lbl, idx_w in i18n["jumps"]
     )
     th_html = "".join(f'<th class="py-2.5 px-2.5 font-bold whitespace-nowrap">{_esc(col)}</th>' for col in i18n["cols"])
+    yr_th_html = "".join(f'<th class="py-2 px-3 font-bold whitespace-nowrap">{_esc(col)}</th>' for col in i18n["fs_yr_cols"])
 
     return f"""
-    <!-- INTERACTIVE 2022-2026 REPLAY & FULL TRADE AUDIT LOG -->
+    <!-- INTERACTIVE 2022-2026 REPLAY (4 SCENARIOS) + SHAREABLE FACT SHEET BLOCK + FULL TRADE AUDIT LOG -->
     <section id="audit-replay" class="py-14 bg-[#f1f5f4] border-y border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-8">
@@ -704,19 +912,13 @@ def _render_replay_section(lang: str) -> str:
                 <p class="text-sm sm:text-base text-slate-600 leading-relaxed">{_esc(i18n['sub'])}</p>
             </div>
 
-            <!-- TRACK SWITCHER -->
-            <div class="flex flex-wrap items-center justify-center gap-3 mb-6">
-                <button type="button" id="wtcReplayTabSp500" onclick="wtcSelectReplayTrack('sp500')" class="px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-[#0f241d] text-white border-2 border-[#d97706] shadow-md cursor-pointer">
-                    {_esc(i18n['tab_sp500'])}
-                </button>
-                <button type="button" id="wtcReplayTabEur" onclick="wtcSelectReplayTrack('eur_etf')" class="px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-white text-[#0f241d] border border-slate-300 hover:border-[#0f241d] cursor-pointer">
-                    {_esc(i18n['tab_eur'])}
-                </button>
+            <!-- 4-SCENARIO TRACK SWITCHER -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+                {tabs_html}
             </div>
 
-            <!-- PLAYER CARD -->
-            <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-[#0f241d]/15 shadow-lg mb-8">
-                <!-- CONTROLS BAR -->
+            <!-- BLOCK 1: INTERACTIVE REPLAY PLAYER -->
+            <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-[#0f241d]/15 shadow-lg mb-7">
                 <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
                     <div class="flex flex-wrap items-center gap-2">
                         <button type="button" id="wtcReplayPlayBtn" onclick="wtcToggleReplay()" class="px-5 py-2.5 rounded-xl bg-[#d97706] hover:bg-[#b45309] text-white font-bold text-xs sm:text-sm shadow-sm transition-all cursor-pointer">
@@ -757,7 +959,10 @@ def _render_replay_section(lang: str) -> str:
                     </div>
                     <div class="bg-[#faf8f5] rounded-2xl p-3.5 border border-slate-200">
                         <span class="text-[10px] font-bold uppercase text-slate-500 block">{_esc(i18n['kpi_weather'])}</span>
-                        <div id="wtcHudWeather" class="text-sm sm:text-base font-bold text-[#0f241d] mt-1">—</div>
+                        <div class="flex items-center gap-2 mt-1">
+                            <span id="wtcHudWeatherDot" class="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0 inline-block"></span>
+                            <span id="wtcHudWeather" class="text-sm sm:text-base font-bold text-[#0f241d]">—</span>
+                        </div>
                         <div id="wtcHudExp" class="text-[11px] font-semibold text-slate-600 mt-0.5">—</div>
                     </div>
                 </div>
@@ -789,7 +994,7 @@ def _render_replay_section(lang: str) -> str:
                                 <h3 class="font-heading text-base font-bold text-[#0f241d]">{_esc(i18n['active_title'])}</h3>
                                 <span id="wtcActiveCountBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0f241d] text-amber-300">0 / 5</span>
                             </div>
-                            <div id="wtcActiveList" class="space-y-2 text-xs"></div>
+                            <div id="wtcActiveList" class="space-y-2 text-xs max-h-[260px] overflow-y-auto pr-1"></div>
                         </div>
 
                         <div class="bg-[#faf8f5] rounded-2xl p-4 border border-slate-200">
@@ -800,14 +1005,73 @@ def _render_replay_section(lang: str) -> str:
                 </div>
             </div>
 
-            <!-- FULL SEARCHABLE TRADE AUDIT LOG -->
+            <!-- BLOCK 2 (DIRECTLY BELOW REPLAY): SHAREABLE FACT SHEET & FULL INSTITUTIONAL METRICS -->
+            <div id="audit-factsheet" class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm mb-7">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                    <div>
+                        <span class="text-[11px] font-bold text-[#d97706] uppercase tracking-wider block mb-1">{_esc(i18n['fs_kicker'])}</span>
+                        <h3 class="font-heading text-xl sm:text-2xl font-bold text-[#0f241d]">{_esc(i18n['fs_title'])}</h3>
+                        <p class="text-xs text-slate-500 mt-1">{_esc(i18n['fs_sub'])}</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button type="button" id="wtcCopyTrackBtn" onclick="wtcCopyTrackLink()" class="px-4 py-2.5 rounded-xl bg-[#faf8f5] hover:bg-slate-100 text-[#0f241d] font-bold text-xs border border-slate-300 transition-colors cursor-pointer">
+                            {_esc(i18n['fs_copy_btn'])}
+                        </button>
+                        <button type="button" onclick="wtcOpenFactSheetPrint()" class="px-4 py-2.5 rounded-xl bg-[#0f241d] hover:bg-[#17362c] text-white font-bold text-xs border border-[#d97706] shadow-sm transition-colors cursor-pointer">
+                            {_esc(i18n['fs_print_btn'])}
+                        </button>
+                    </div>
+                </div>
+
+                <!-- FOLD-OUT TRIGGER -->
+                <div class="pt-4">
+                    <button type="button" id="wtcFsToggleBtn" onclick="wtcToggleFactSheet()" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-[#faf8f5] hover:bg-amber-50/60 border border-slate-200 text-left text-xs sm:text-sm font-bold text-[#0f241d] transition-colors cursor-pointer">
+                        <span id="wtcFsToggleText">{_esc(i18n['fs_toggle_show'])}</span>
+                        <span id="wtcFsToggleSign" class="text-[#d97706] text-lg font-bold ml-4">+</span>
+                    </button>
+
+                    <div id="wtcFsBody" class="hidden pt-5 space-y-6">
+                        <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead class="bg-[#faf8f5] border-b border-slate-200 text-[#0f241d]">
+                                    <tr>
+                                        <th class="py-2.5 px-3 font-bold">{_esc(i18n['fs_metric_hdr'])}</th>
+                                        <th class="py-2.5 px-3 font-bold text-right">EUR ETF (5 · ≤2)</th>
+                                        <th class="py-2.5 px-3 font-bold text-right">S&amp;P 500 (5 · ≤2)</th>
+                                        <th class="py-2.5 px-3 font-bold text-right">S&amp;P 500 (8 · ≤3)</th>
+                                        <th class="py-2.5 px-3 font-bold text-right">S&amp;P 500 (10 · ≤4)</th>
+                                        <th class="py-2.5 px-3 font-bold text-right text-slate-500">SPY</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="wtcFsMetricsTbody"></tbody>
+                            </table>
+                        </div>
+
+                        <div>
+                            <h4 class="font-heading text-base font-bold text-[#0f241d] mb-2.5">
+                                {_esc(i18n['fs_yearly_title'])}: <span id="wtcFsSelectedTrackName" class="text-[#d97706]">—</span>
+                            </h4>
+                            <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+                                <table class="w-full text-left border-collapse text-xs">
+                                    <thead class="bg-[#faf8f5] border-b border-slate-200 text-[#0f241d]">
+                                        <tr>{yr_th_html}</tr>
+                                    </thead>
+                                    <tbody id="wtcFsYearlyTbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOCK 3: FULL SEARCHABLE TRADE AUDIT LOG -->
             <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
                     <div>
                         <h3 class="font-heading text-xl font-bold text-[#0f241d]">{_esc(i18n['audit_title'])}</h3>
                         <p id="wtcAuditSummary" class="text-xs text-slate-500 mt-1">—</p>
                     </div>
-                    <button type="button" onclick="wtcDownloadAuditCsv()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0f241d] hover:bg-[#17362c] text-white font-bold text-xs sm:text-sm border border-[#d97706] shadow-sm transition-all cursor-pointer shrink-0">
+                    <button type="button" onclick="wtcDownloadAuditCsv()" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-[#0f241d] hover:bg-[#17362c] text-white font-bold text-xs sm:text-sm border border-[#d97706] shadow-sm transition-all cursor-pointer shrink-0">
                         {_esc(i18n['csv_btn'])}
                     </button>
                 </div>
@@ -847,16 +1111,26 @@ def _render_replay_section(lang: str) -> str:
     (function () {{
         var I18N = {json.dumps(i18n, ensure_ascii=False)};
         var LANG = '{lang}';
-        var TRACK = 'sp500';
+        var TRACK_KEYS = ['sp500_5', 'sp500_8', 'sp500_10', 'eur_etf_5'];
+        var TRACK = 'sp500_5';
         var WEEK_IDX = 0;
         var TIMER = null;
         var SPEED = 2;
         var AUDIT_FLT = 'all';
         var PLAY_TRACKED = false;
 
-        function getTrack() {{
+        function getTrack(keyOpt) {{
             if (!window.WTC_REPLAY_DATA) return null;
-            return window.WTC_REPLAY_DATA[TRACK] || window.WTC_REPLAY_DATA.sp500 || window.WTC_REPLAY_DATA.eur_etf || null;
+            var k = keyOpt || TRACK;
+            return window.WTC_REPLAY_DATA[k] || window.WTC_REPLAY_DATA.sp500_5 || window.WTC_REPLAY_DATA.eur_etf_5 || null;
+        }}
+
+        function getTrackMeta(keyOpt) {{
+            var k = keyOpt || TRACK;
+            for (var i = 0; i < I18N.tracks.length; i++) {{
+                if (I18N.tracks[i].key === k) return I18N.tracks[i];
+            }}
+            return I18N.tracks[0];
         }}
 
         function fmtNum(val, dec) {{
@@ -870,19 +1144,43 @@ def _render_replay_section(lang: str) -> str:
             return sign + fmtNum(n, 1) + (LANG === 'da' ? ' %' : '%');
         }}
 
+        function fmtPctPlain(val) {{
+            return fmtNum(Number(val), 1) + (LANG === 'da' ? ' %' : '%');
+        }}
+
         function fmtMoney(idxVal, cur) {{
             var amt = Math.round(Number(idxVal) * 1000);
             var str = amt.toString().replace(/\\B(?=(\\d{{3}})+(?!\\d))/g, LANG === 'da' ? '.' : ',');
             return (cur === 'EUR' ? '€' : '$') + str;
         }}
 
-        function translateReason(r) {{
-            var s = String(r || '');
-            if (LANG === 'da') return s;
-            if (s.indexOf('Gulv brudt') !== -1) return '🔴 Safety Floor Broken';
-            if (s.indexOf('Makro-trimning (0/3)') !== -1) return '🟠 Macro Trim (0/3)';
-            if (s.indexOf('Makro-trimning (1/3)') !== -1) return '🟠 Macro Trim (1/3)';
+        function cleanReason(r) {{
+            var s = String(r || '').replace(/[\\u{{1F300}}-\\u{{1FAFF}}\\u2600-\\u27BF]/gu, '').trim();
+            if (LANG === 'da') {{
+                if (s.indexOf('Gulv brudt') !== -1) return 'Sikkerhedsgrænse brudt';
+                return s;
+            }}
+            if (s.indexOf('Gulv brudt') !== -1) return 'Safety Floor Broken';
+            if (s.indexOf('Makro-trimning (0/3)') !== -1) return 'Macro Trim (0/3)';
+            if (s.indexOf('Makro-trimning (1/3)') !== -1) return 'Macro Trim (1/3)';
             return s.replace('Makro-trimning', 'Macro Trim');
+        }}
+
+        function fmtMetricCell(obj, key, kind) {{
+            if (!obj) return '—';
+            if (kind === 'combo_trades') {{
+                if (obj.closed_trades === undefined) return '—';
+                return obj.closed_trades + ' (' + fmtNum(obj.trades_per_year, 1) + (LANG === 'da' ? '/år)' : '/yr)');
+            }}
+            var v = obj[key];
+            if (v === undefined || v === null) return '—';
+            if (kind === 'pct') return fmtPct(v);
+            if (kind === 'pct_plain') return fmtPctPlain(v);
+            if (kind === 'pct_abs') return fmtNum(v, 1) + (LANG === 'da' ? ' %' : '%');
+            if (kind === 'num2') return fmtNum(v, 2);
+            if (kind === 'x2') return fmtNum(v, 2) + 'x';
+            if (kind === 'int') return String(Math.round(Number(v)));
+            return String(v);
         }}
 
         function drawChart(data, upToIdx) {{
@@ -922,7 +1220,6 @@ def _render_replay_section(lang: str) -> str:
             function xPos(i) {{ return padL + (i / Math.max(1, N - 1)) * plotW; }}
             function yTop(v) {{ return padT + topH - ((v - minY) / Math.max(1, maxY - minY)) * topH; }}
 
-            // Grid lines top panel
             ctx.strokeStyle = '#e2e8f0';
             ctx.lineWidth = 1;
             ctx.fillStyle = '#64748b';
@@ -939,7 +1236,6 @@ def _render_replay_section(lang: str) -> str:
                 ctx.fillText(Math.round(v), padL - 6, y + 3);
             }}
 
-            // Faint ghost full curves so scale is clear
             ctx.strokeStyle = 'rgba(148,163,184,0.22)';
             ctx.lineWidth = 1.2;
             ctx.beginPath();
@@ -949,7 +1245,6 @@ def _render_replay_section(lang: str) -> str:
             }}
             ctx.stroke();
 
-            // SPY dashed line up to upToIdx
             ctx.save();
             ctx.strokeStyle = '#64748b';
             ctx.lineWidth = 1.7;
@@ -962,7 +1257,6 @@ def _render_replay_section(lang: str) -> str:
             ctx.stroke();
             ctx.restore();
 
-            // WTC solid emerald line up to upToIdx
             ctx.strokeStyle = '#059669';
             ctx.lineWidth = 2.6;
             ctx.beginPath();
@@ -972,7 +1266,6 @@ def _render_replay_section(lang: str) -> str:
             }}
             ctx.stroke();
 
-            // Current week marker dot
             var cur = eq[upToIdx];
             var cx = xPos(upToIdx), cy = yTop(cur.wtc_index);
             ctx.fillStyle = '#0f241d';
@@ -983,7 +1276,6 @@ def _render_replay_section(lang: str) -> str:
             ctx.lineWidth = 2;
             ctx.stroke();
 
-            // Bottom panel: Exposure bars color-coded by Market Weather
             ctx.strokeStyle = '#e2e8f0';
             ctx.lineWidth = 1;
             ctx.beginPath();
@@ -1005,7 +1297,6 @@ def _render_replay_section(lang: str) -> str:
                 ctx.fillRect(xPos(i) - barW / 2, botTop + botH - bh, barW, bh);
             }}
 
-            // Year ticks on X axis
             ctx.fillStyle = '#64748b';
             ctx.textAlign = 'center';
             var seenYr = {{}};
@@ -1026,7 +1317,7 @@ def _render_replay_section(lang: str) -> str:
             if (WEEK_IDX < 0) WEEK_IDX = 0;
 
             var row = eq[WEEK_IDX];
-            var cur = (TRACK === 'eur_etf') ? 'EUR' : 'USD';
+            var cur = (TRACK === 'eur_etf_5') ? 'EUR' : 'USD';
             var wtcPct = row.wtc_index - 100;
             var spyPct = row.spy_index - 100;
             var diffPct = wtcPct - spyPct;
@@ -1039,13 +1330,17 @@ def _render_replay_section(lang: str) -> str:
             document.getElementById('wtcHudEquitySub').textContent = (LANG === 'da' ? 'Indeks ' : 'Index ') + fmtNum(row.wtc_index, 1) + ' (Start: ' + fmtMoney(100, cur) + ')';
             document.getElementById('wtcHudSpy').textContent = fmtMoney(row.spy_index, cur) + ' (' + fmtPct(spyPct) + ')';
             document.getElementById('wtcHudDiff').textContent = (LANG === 'da' ? 'Forskel vs. SPY: ' : 'vs. SPY: ') + fmtPct(diffPct);
+
+            var dotColors = {{ 3: 'bg-emerald-600', 2: 'bg-amber-400', 1: 'bg-orange-500', 0: 'bg-rose-600' }};
+            var dotEl = document.getElementById('wtcHudWeatherDot');
+            if (dotEl) dotEl.className = 'w-2.5 h-2.5 rounded-full shrink-0 inline-block ' + (dotColors[row.macro_score] || 'bg-slate-400');
             document.getElementById('wtcHudWeather').textContent = I18N.weather_map[row.macro_score] || '';
+
             var cashPct = Math.max(0, 100 - Number(row.invested_pct || 0));
             document.getElementById('wtcHudExp').textContent = I18N.inv_lbl + ': ' + Math.round(row.invested_pct) + '% · ' + I18N.cash_lbl + ': ' + Math.round(cashPct) + '%';
 
             drawChart(data, WEEK_IDX);
 
-            // Active positions at row.date
             var dt = row.date;
             var trades = data.trades || [];
             var active = [];
@@ -1080,7 +1375,6 @@ def _render_replay_section(lang: str) -> str:
                 }}).join('');
             }}
 
-            // Latest closed trades up to dt (most recent first)
             var closedBox = document.getElementById('wtcRecentClosedList');
             if (!closedSoFar.length) {{
                 closedBox.innerHTML = '<div class="text-[11px] text-slate-500 py-2">' + I18N.no_closed + '</div>';
@@ -1093,10 +1387,62 @@ def _render_replay_section(lang: str) -> str:
                     return '<div class="px-2.5 py-2 rounded-xl border ' + hi + ' flex items-center justify-between gap-2">' +
                         '<div class="min-w-0">' +
                         '<span class="font-extrabold text-[#0f241d]">' + t.Ticker + '</span> ' +
-                        '<span class="text-[10px] text-slate-500">' + t['Salgsdato'] + ' · ' + translateReason(t['Årsag']) + '</span>' +
+                        '<span class="text-[10px] text-slate-500">' + t['Salgsdato'] + ' · ' + cleanReason(t['Årsag']) + '</span>' +
                         '</div>' +
                         '<span class="font-extrabold shrink-0 ' + retCls + '">' + fmtPct(ret) + '</span>' +
                         '</div>';
+                }}).join('');
+            }}
+        }}
+
+        function renderFactSheetTables() {{
+            if (!window.WTC_REPLAY_DATA) return;
+            var dEur = getTrack('eur_etf_5');
+            var d5 = getTrack('sp500_5');
+            var d8 = getTrack('sp500_8');
+            var d10 = getTrack('sp500_10');
+            var bm = window.WTC_REPLAY_BENCHMARK || {{}};
+
+            var tbody = document.getElementById('wtcFsMetricsTbody');
+            if (tbody) {{
+                var colOrder = [
+                    {{ k: 'eur_etf_5', m: dEur ? dEur.audit_metrics : null }},
+                    {{ k: 'sp500_5', m: d5 ? d5.audit_metrics : null }},
+                    {{ k: 'sp500_8', m: d8 ? d8.audit_metrics : null }},
+                    {{ k: 'sp500_10', m: d10 ? d10.audit_metrics : null }},
+                    {{ k: 'spy', m: bm }}
+                ];
+                tbody.innerHTML = I18N.fs_rows.map(function (r) {{
+                    var label = r[0], field = r[1], kind = r[2];
+                    var tds = colOrder.map(function (c) {{
+                        var hi = (c.k === TRACK) ? 'bg-amber-50/70 font-bold text-[#0f241d]' : (c.k === 'spy' ? 'text-slate-500' : 'text-slate-700');
+                        return '<td class="py-2 px-3 text-right whitespace-nowrap ' + hi + '">' + fmtMetricCell(c.m, field, kind) + '</td>';
+                    }}).join('');
+                    return '<tr class="border-b border-slate-100 hover:bg-slate-50/70"><td class="py-2 px-3 font-semibold text-[#0f241d]">' + label + '</td>' + tds + '</tr>';
+                }}).join('');
+            }}
+
+            var sel = getTrack();
+            var meta = getTrackMeta();
+            var nameEl = document.getElementById('wtcFsSelectedTrackName');
+            if (nameEl && meta) nameEl.textContent = meta.label;
+
+            var yrBody = document.getElementById('wtcFsYearlyTbody');
+            if (yrBody && sel && sel.yearly_returns) {{
+                yrBody.innerHTML = sel.yearly_returns.map(function (yr) {{
+                    var wtcR = Number(yr['WTC %']);
+                    var spyR = Number(yr['SPY %']);
+                    var diffR = Number(yr['Forskel %']);
+                    var invR = Number(yr['Snit Investeret %']);
+                    var wCls = wtcR >= 0 ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold';
+                    var dCls = diffR >= 0 ? 'text-emerald-700 font-semibold' : 'text-slate-600';
+                    return '<tr class="border-b border-slate-100">' +
+                        '<td class="py-2 px-3 font-bold text-[#0f241d]">' + yr['År'] + '</td>' +
+                        '<td class="py-2 px-3 ' + wCls + '">' + fmtPct(wtcR) + '</td>' +
+                        '<td class="py-2 px-3 text-slate-600">' + fmtPct(spyR) + '</td>' +
+                        '<td class="py-2 px-3 ' + dCls + '">' + fmtPct(diffR) + '</td>' +
+                        '<td class="py-2 px-3 text-slate-600">' + Math.round(invR) + '%</td>' +
+                        '</tr>';
                 }}).join('');
             }}
         }}
@@ -1178,19 +1524,88 @@ def _render_replay_section(lang: str) -> str:
 
         window.wtcSelectReplayTrack = function (tKey) {{
             stopTimer();
+            if (TRACK_KEYS.indexOf(tKey) === -1) tKey = 'sp500_5';
             TRACK = tKey;
-            var bSp = document.getElementById('wtcReplayTabSp500');
-            var bEu = document.getElementById('wtcReplayTabEur');
-            if (bSp && bEu) {{
-                var activeCls = 'px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-[#0f241d] text-white border-2 border-[#d97706] shadow-md cursor-pointer';
-                var idleCls = 'px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-white text-[#0f241d] border border-slate-300 hover:border-[#0f241d] cursor-pointer';
-                bSp.className = (tKey === 'sp500') ? activeCls : idleCls;
-                bEu.className = (tKey === 'eur_etf') ? activeCls : idleCls;
-            }}
+            var activeCls = 'px-4 py-2.5 rounded-2xl text-left transition-all bg-[#0f241d] text-white border-2 border-[#d97706] shadow-md cursor-pointer';
+            var idleCls = 'px-4 py-2.5 rounded-2xl text-left transition-all bg-white text-[#0f241d] border border-slate-300 hover:border-[#0f241d] cursor-pointer';
+            TRACK_KEYS.forEach(function (k) {{
+                var el = document.getElementById('wtcReplayTab_' + k);
+                if (el) el.className = (k === tKey) ? activeCls : idleCls;
+            }});
             var data = getTrack();
             WEEK_IDX = data ? data.equity_curve.length - 1 : 0;
             renderFrame();
+            renderFactSheetTables();
             wtcRenderAuditTable();
+        }};
+
+        window.wtcToggleFactSheet = function () {{
+            var body = document.getElementById('wtcFsBody');
+            var txt = document.getElementById('wtcFsToggleText');
+            var sign = document.getElementById('wtcFsToggleSign');
+            if (!body) return;
+            var isHidden = body.classList.contains('hidden');
+            body.classList.toggle('hidden', !isHidden);
+            if (txt) txt.textContent = isHidden ? I18N.fs_toggle_hide : I18N.fs_toggle_show;
+            if (sign) sign.textContent = isHidden ? '−' : '+';
+        }};
+
+        window.wtcCopyTrackLink = function () {{
+            var base = window.location.origin + window.location.pathname;
+            var url = base + '?track=' + encodeURIComponent(TRACK) + '#audit-replay';
+            var btn = document.getElementById('wtcCopyTrackBtn');
+            if (navigator.clipboard && navigator.clipboard.writeText) {{
+                navigator.clipboard.writeText(url).then(function () {{
+                    if (btn) {{
+                        btn.textContent = I18N.fs_copied;
+                        setTimeout(function () {{ btn.textContent = I18N.fs_copy_btn; }}, 2200);
+                    }}
+                }});
+            }} else {{
+                window.prompt(I18N.fs_copy_btn, url);
+            }}
+        }};
+
+        window.wtcOpenFactSheetPrint = function () {{
+            var sel = getTrack();
+            var meta = getTrackMeta();
+            if (!sel || !window.WTC_REPLAY_DATA) return;
+            if (window.dataLayer) {{
+                window.dataLayer.push({{
+                    event: 'factsheet_print_click',
+                    track_id: TRACK,
+                    cta_location: 'screener_factsheet_' + LANG,
+                    traffic_source: (window.WTC && window.WTC.getActiveRef) ? window.WTC.getActiveRef() : 'direct'
+                }});
+            }}
+            renderFactSheetTables();
+            var mRows = document.getElementById('wtcFsMetricsTbody').innerHTML;
+            var yRows = document.getElementById('wtcFsYearlyTbody').innerHTML;
+            var win = window.open('', '_blank', 'width=960,height=780');
+            if (!win) return;
+            var docTitle = 'Wealth Trend Compass — ' + (LANG === 'da' ? 'Resultat-ark 2022–2026' : 'Performance Fact Sheet 2022–2026');
+            var yrHeaders = I18N.fs_yr_cols.map(function (c) {{ return '<th>' + c + '</th>'; }}).join('');
+            win.document.write(
+                '<!DOCTYPE html><html lang="' + LANG + '"><head><meta charset="UTF-8"><title>' + docTitle + '</title>' +
+                '<style>' +
+                'body{{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;color:#1e293b;margin:28px;font-size:12px;line-height:1.45;}}' +
+                '.hdr{{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #d97706;padding-bottom:12px;margin-bottom:18px;}}' +
+                '.brand{{font-size:20px;font-weight:800;color:#0f241d;}} .sub{{font-size:11px;color:#64748b;margin-top:2px;}}' +
+                'h2{{font-size:14px;color:#0f241d;margin:18px 0 8px 0;}} table{{width:100%;border-collapse:collapse;margin-bottom:12px;}}' +
+                'th,td{{border-bottom:1px solid #e2e8f0;padding:5px 8px;text-align:right;}} th:first-child,td:first-child{{text-align:left;}}' +
+                'th{{background:#faf8f5;color:#0f241d;font-weight:700;}} .note{{font-size:10px;color:#64748b;margin-top:14px;border-top:1px solid #e2e8f0;padding-top:8px;}}' +
+                '.no-print{{margin-bottom:14px;}} @media print{{.no-print{{display:none;}} body{{margin:14px;}}}}' +
+                '</style></head><body>' +
+                '<div class="no-print"><button onclick="window.print()" style="background:#0f241d;color:#fff;border:1px solid #d97706;padding:8px 16px;border-radius:8px;font-weight:700;cursor:pointer;">' + I18N.fs_print_btn + '</button></div>' +
+                '<div class="hdr"><div><div class="brand">Wealth Trend Compass</div><div class="sub">' + I18N.fs_title + '</div></div><div class="sub">wealthtrendcompass.com · 2022–2026</div></div>' +
+                '<h2>' + I18N.fs_kicker + '</h2>' +
+                '<table><thead><tr><th>' + I18N.fs_metric_hdr + '</th><th>EUR ETF (5 · ≤2)</th><th>S&amp;P 500 (5 · ≤2)</th><th>S&amp;P 500 (8 · ≤3)</th><th>S&amp;P 500 (10 · ≤4)</th><th>SPY</th></tr></thead><tbody>' + mRows + '</tbody></table>' +
+                '<h2>' + I18N.fs_yearly_title + ': ' + meta.label + '</h2>' +
+                '<table><thead><tr>' + yrHeaders + '</tr></thead><tbody>' + yRows + '</tbody></table>' +
+                '<div class="note">' + I18N.audit_note + '</div>' +
+                '</body></html>'
+            );
+            win.document.close();
         }};
 
         window.wtcSetAuditFilter = function (flt) {{
@@ -1248,7 +1663,7 @@ def _render_replay_section(lang: str) -> str:
                     '<td class="py-2.5 px-2.5 text-slate-700 whitespace-nowrap">' + fmtNum(t['Salgskurs'], 2) + '</td>' +
                     '<td class="py-2.5 px-2.5 text-slate-600 whitespace-nowrap">' + t.Uger + '</td>' +
                     '<td class="py-2.5 px-2.5 whitespace-nowrap ' + retCls + '">' + fmtPct(ret) + '</td>' +
-                    '<td class="py-2.5 px-2.5 text-slate-600 whitespace-nowrap">' + translateReason(t['Årsag']) + '</td>' +
+                    '<td class="py-2.5 px-2.5 text-slate-600 whitespace-nowrap">' + cleanReason(t['Årsag']) + '</td>' +
                     '</tr>';
             }}).join('');
         }};
@@ -1277,7 +1692,7 @@ def _render_replay_section(lang: str) -> str:
                     t['Salgskurs'],
                     t.Uger,
                     t['Afkast %'],
-                    '"' + translateReason(t['Årsag']).replace(/"/g, '""') + '"'
+                    '"' + cleanReason(t['Årsag']).replace(/"/g, '""') + '"'
                 ];
                 lines.push(row.join(','));
             }});
@@ -1296,12 +1711,13 @@ def _render_replay_section(lang: str) -> str:
         }});
 
         document.addEventListener('DOMContentLoaded', function () {{
-            var data = getTrack();
-            if (data) {{
-                WEEK_IDX = data.equity_curve.length - 1;
-                renderFrame();
-                wtcRenderAuditTable();
-            }}
+            var initialTrack = 'sp500_5';
+            try {{
+                var params = new URLSearchParams(window.location.search);
+                var qTrack = params.get('track');
+                if (qTrack && TRACK_KEYS.indexOf(qTrack) !== -1) initialTrack = qTrack;
+            }} catch (e) {{}}
+            window.wtcSelectReplayTrack(initialTrack);
         }});
     }})();
     </script>

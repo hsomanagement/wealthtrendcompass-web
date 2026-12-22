@@ -144,7 +144,7 @@
       ],
       "cases_kicker": "Rolling Portfolio Reference Cases (2022–2026)",
       "cases_h2": "Two Documented Tracks — Zero MAG7 Dependency",
-      "cases_sub": "Simulated weekly on Monday Open execution with 0.10% trading friction per leg, 0% interest on cash, Hybrid macro defense, and max 2 positions per sector (Jan 2022 – Dec 2026).",
+      "cases_sub": "Simulated weekly on Monday Open execution with 0.10% trading friction per leg, 0% interest on cash, Hybrid macro defense, and sector concentration caps scaled by portfolio size (max 2/3/4 positions per sector, Jan 2022 – Dec 2026).",
       "case_a": {
         "badge": "CASE A • LOW-DRAWDOWN CAPITAL PRESERVATION",
         "title": "Global Accumulating UCITS ETFs (EUR • 5 Slots • Hybrid)",
@@ -199,7 +199,7 @@
             "sub": "54% win-rate • PF 2.58"
           }
         ],
-        "note": "Broader 10-slot S&P 500 benchmark: +87.9% (+13.6% CAGR), Max DD -15.5%, Calmar 0.88 vs. SPY Buy & Hold +66.8% (+10.9% CAGR, -22.5% DD). Note: Current S&P 500 constituents carry natural index-addition bias."
+        "note": "Broader 10-slot S&P 500 benchmark (max 4/sector): +91.2% (+14.0% CAGR), Max DD -12.1%, Calmar 1.16 vs. SPY Buy & Hold +66.8% (+10.9% CAGR, -22.5% DD). Note: Current S&P 500 constituents carry natural index-addition bias."
       },
       "compare_title": "Side-by-Side Reference Summary (Jan 2022 – Dec 2026 • 0.10% Friction • 0% Cash Yield)",
       "compare_headers": [
@@ -213,7 +213,7 @@
       ],
       "compare_rows": [
         [
-          "WTC EUR UCITS ETF (5 slots • Hybrid)",
+          "WTC EUR UCITS ETF (5 slots · max 2/sec)",
           "32 ETFs",
           "+51.4%",
           "+8.7%",
@@ -222,7 +222,7 @@
           "65%"
         ],
         [
-          "WTC USD S&P 500 (5 slots • Hybrid)",
+          "WTC USD S&P 500 (5 slots · max 2/sec)",
           "503 stocks",
           "+205.5%",
           "+25.3%",
@@ -231,13 +231,22 @@
           "54%"
         ],
         [
-          "WTC USD S&P 500 (10 slots • Hybrid)",
+          "WTC USD S&P 500 (8 slots · max 3/sec)",
           "503 stocks",
-          "+87.9%",
-          "+13.6%",
-          "-15.5%",
-          "0.88",
-          "50%"
+          "+116.8%",
+          "+16.9%",
+          "-13.1%",
+          "1.29",
+          "49%"
+        ],
+        [
+          "WTC USD S&P 500 (10 slots · max 4/sec)",
+          "503 stocks",
+          "+91.2%",
+          "+14.0%",
+          "-12.1%",
+          "1.16",
+          "48%"
         ],
         [
           "SPY Buy & Hold (Dividend-adjusted)",
@@ -520,7 +529,7 @@
       ],
       "cases_kicker": "Rullende Reference-Cases (2022–2026)",
       "cases_h2": "To dokumenterede spor — uden afhængighed af MAG7",
-      "cases_sub": "Simuleret ugentligt med eksekvering mandag Open, 0,10 % handelsfriktion pr. handel, 0 % rente på kontant, Hybrid makro-forsvar og maks. 2 positioner pr. sektor (jan. 2022 – dec. 2026).",
+      "cases_sub": "Simuleret ugentligt med eksekvering mandag Open, 0,10 % handelsfriktion pr. handel, 0 % rente på kontant, Hybrid makro-forsvar og sektorloft skaleret efter antal pladser (maks. 2/3/4 positioner pr. sektor, jan. 2022 – dec. 2026).",
       "case_a": {
         "badge": "CASE A • VSO, HOLDING & ROLIG KAPITALBEVARING",
         "title": "Globale Akkumulerende UCITS ETF'er (EUR • 5 pladser • Hybrid)",
@@ -575,7 +584,7 @@
             "sub": "54 % win-rate • PF 2,58"
           }
         ],
-        "note": "Bredere 10-pladsers S&P 500-reference: +87,9 % (+13,6 % CAGR), Max DD -15,5 %, Calmar 0,88 mod SPY Buy & Hold +66,8 % (+10,9 % CAGR, -22,5 % DD). Bemærk: Dagens S&P 500-liste indeholder naturlig index-addition bias."
+        "note": "Bredere 10-pladsers S&P 500-reference (maks. 4/sektor): +91,2 % (+14,0 % CAGR), Max DD -12,1 %, Calmar 1,16 mod SPY Buy & Hold +66,8 % (+10,9 % CAGR, -22,5 % DD). Bemærk: Dagens S&P 500-liste indeholder naturlig index-addition bias."
       },
       "compare_title": "Samlet reference-oversigt (jan. 2022 – dec. 2026 • 0,10 % friktion • 0 % kontantrente)",
       "compare_headers": [
@@ -589,7 +598,7 @@
       ],
       "compare_rows": [
         [
-          "WTC EUR UCITS ETF (5 pladser • Hybrid)",
+          "WTC EUR UCITS ETF (5 pladser · maks. 2/sek.)",
           "32 ETF'er",
           "+51,4 %",
           "+8,7 %",
@@ -598,7 +607,7 @@
           "65 %"
         ],
         [
-          "WTC USD S&P 500 (5 pladser • Hybrid)",
+          "WTC USD S&P 500 (5 pladser · maks. 2/sek.)",
           "503 aktier",
           "+205,5 %",
           "+25,3 %",
@@ -607,13 +616,22 @@
           "54 %"
         ],
         [
-          "WTC USD S&P 500 (10 pladser • Hybrid)",
+          "WTC USD S&P 500 (8 pladser · maks. 3/sek.)",
           "503 aktier",
-          "+87,9 %",
-          "+13,6 %",
-          "-15,5 %",
-          "0,88",
-          "50 %"
+          "+116,8 %",
+          "+16,9 %",
+          "-13,1 %",
+          "1,29",
+          "49 %"
+        ],
+        [
+          "WTC USD S&P 500 (10 pladser · maks. 4/sek.)",
+          "503 aktier",
+          "+91,2 %",
+          "+14,0 %",
+          "-12,1 %",
+          "1,16",
+          "48 %"
         ],
         [
           "SPY Buy & Hold (udbyttejusteret)",
