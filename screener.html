@@ -445,7 +445,7 @@
                 <div class="overflow-x-auto max-h-[460px] overflow-y-auto border border-slate-200 rounded-2xl">
                     <table class="w-full text-left border-collapse text-xs">
                         <thead class="sticky top-0 bg-[#faf8f5] border-b border-slate-200 text-[#0f241d] z-10">
-                            <tr><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Ticker</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Instrument</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Sector</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Buy Date</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Buy Price</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Sell Date</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Sell Price</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Weeks</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Return %</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Exit Reason</th></tr>
+                            <tr><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Ticker</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Instrument</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Sector</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Buy Date</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Buy Price</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Sell Date</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Sell Price</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Weeks</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Return %</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Invested</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Proceeds</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">PnL</th><th class="py-2.5 px-2.5 font-bold whitespace-nowrap">Exit Reason</th></tr>
                         </thead>
                         <tbody id="wtcAuditTbody"></tbody>
                     </table>
@@ -455,10 +455,10 @@
         </div>
     </section>
 
-    <script src="/wtc-replay-data.js?v=5"></script>
+    <script src="/wtc-replay-data.js?v=6"></script>
     <script>
     (function () {
-        var I18N = {"kicker": "Auditable Track Record • 100% Transparency", "h2": "Replay 2022–2026 Week by Week — Inspect Every Single Trade", "sub": "No black-box claims or cherry-picked snapshots. Switch between all 4 documented scenarios below, replay all 259 weeks, inspect exact holdings and cash shifts during market storms, and download the complete trade-by-trade CSV for independent verification.", "tracks": [{"key": "sp500_5", "label": "S&P 500 • 5 Slots (≤2/sec)", "sub": "+205.5% · 124 trades"}, {"key": "sp500_8", "label": "S&P 500 • 8 Slots (≤3/sec)", "sub": "+116.8% · 197 trades"}, {"key": "sp500_10", "label": "S&P 500 • 10 Slots (≤4/sec)", "sub": "+91.2% · 238 trades"}, {"key": "eur_etf_5", "label": "EUR UCITS ETF • 5 Slots (≤2/sec)", "sub": "+51.4% · 49 trades"}], "play": "Play 2022–2026", "pause": "Pause", "reset": "Reset", "speed_lbl": "Speed:", "jump_lbl": "Jump to:", "jumps": [["2022 Storm", 16], ["2024 Rally", 115], ["2025 Storm", 166], ["2026 Surge", 225], ["End (Dec 2026)", 258]], "kpi_week": "Week & Date", "kpi_wtc": "WTC Account Equity", "kpi_spy": "SPY Buy & Hold", "kpi_weather": "Market Weather & Exposure", "active_title": "Active Holdings This Week", "closed_title": "Latest Closed Trades (Up to This Week)", "cash_msg": "100% in Safe Cash Harbor (0% equity risk)", "cash_sub": "Capital parked safely in cash until market weather and trend filters turn constructive.", "new_buy": "NEW BUY", "fs_kicker": "Comparison & Shareable Fact Sheet (2022–2026)", "fs_title": "Institutional Risk & Performance Fact Sheet (All 4 Scenarios)", "fs_sub": "All metrics are calculated directly from the 258 weekly returns (Jan 2022 – Dec 2026) with 0.10% friction per leg, 0% cash yield, and per-track sector caps (max 2 / 3 / 4 positions per sector).", "fs_copy_btn": "Copy Direct Link to Selected Track", "fs_copied": "Link Copied", "fs_print_btn": "Print / Save Fact Sheet (PDF)", "fs_toggle_show": "Show Full Risk & Performance Metrics (All 4 Scenarios + Yearly)", "fs_toggle_hide": "Hide Full Risk & Performance Metrics", "fs_yearly_title": "Calendar-Year Returns for Selected Track", "fs_metric_hdr": "Metric (2022–2026)", "fs_yr_cols": ["Year", "WTC Return", "SPY Return", "Spread", "Avg. Invested"], "fs_rows": [["Max Positions per Sector", "max_per_sector", "int"], ["Total Return", "total_pct", "pct"], ["Annualized Return (CAGR)", "cagr_pct", "pct"], ["Max Drawdown", "max_dd_pct", "pct_plain"], ["Annualized Volatility", "ann_vol_pct", "pct_abs"], ["Sharpe Ratio (Rf = 0%)", "sharpe_0", "num2"], ["Sharpe Ratio (Rf = 3%)", "sharpe_3", "num2"], ["Sortino Ratio (Rf = 0%)", "sortino_0", "num2"], ["Calmar Ratio", "calmar", "num2"], ["Down-Capture (Down Weeks)", "down_capture_pct", "pct_abs"], ["Up-Capture (Up Weeks)", "up_capture_pct", "pct_abs"], ["Beta vs. SPY", "beta", "num2"], ["Annualized Alpha (Rf = 0%)", "alpha_pct", "pct"], ["Longest Underwater Streak (Weeks)", "max_uw_weeks", "int"], ["Avg. Equity Exposure", "avg_invested_pct", "pct_abs"], ["Closed Trades (Per Year)", "trades_combo", "combo_trades"], ["Win-Rate", "win_rate_pct", "pct_abs"], ["Payoff Ratio (Avg Win / Loss)", "payoff_ratio", "x2"], ["Profit Factor", "profit_factor", "num2"], ["Max Consecutive Losing Trades", "max_consec_losses", "int"]], "audit_title": "Complete Trade Audit Log — Per-Asset Results", "search_ph": "Search ticker, company, or sector (e.g. MPC, HPE, PLTR, VVSM.DE, XLE)...", "flt_all": "All", "flt_win": "Winners (+)", "flt_loss": "Losers (-)", "yr_all": "All years", "csv_btn": "Download Full Audit Log (CSV)", "cols": ["Ticker", "Instrument", "Sector", "Buy Date", "Buy Price", "Sell Date", "Sell Price", "Weeks", "Return %", "Exit Reason"], "weather_map": {"3": "Clear Skies (3/3)", "2": "Shifting Skies (2/3)", "1": "Stormy (1/3)", "0": "Severe Storm (0/3)"}, "inv_lbl": "Invested", "cash_lbl": "Cash", "chart_wtc": "WTC Trend Ignition", "chart_spy": "SPY (Buy & Hold)", "chart_exp": "Equity Exposure % (Color-coded by Market Weather)", "buy_at": "Bought", "no_closed": "No closed trades yet at this point in the timeline.", "showing_tpl": "Showing {n} of {tot} closed trades · Filtered win-rate: {wr}% · Avg return: {avg}%", "audit_note": "All trades are simulated weekly on confirmed Friday closes with Monday Open execution, 0.10% friction per leg (0.20% round-trip), 0% cash interest, and per-track sector caps (max 2 per sector for 5 slots, max 3 for 8 slots, and max 4 for 10 slots). Note: The S&P 500 tracks use current constituents (natural index-addition bias), whereas the EUR UCITS ETF track carries zero index-addition bias. Simulated historical results do not guarantee future performance (EU Regulation 2017/565, Art. 9)."};
+        var I18N = {"kicker": "Auditable Track Record • 100% Transparency", "h2": "Replay 2022–2026 Week by Week — Inspect Every Single Trade", "sub": "No black-box claims or cherry-picked snapshots. Switch between all 4 documented scenarios below, replay all 259 weeks, inspect exact holdings and cash shifts during market storms, and download the complete trade-by-trade CSV for independent verification.", "tracks": [{"key": "sp500_5", "label": "S&P 500 • 5 Slots (≤2/sec)", "sub": "+205.5% · 124 trades"}, {"key": "sp500_8", "label": "S&P 500 • 8 Slots (≤3/sec)", "sub": "+116.8% · 197 trades"}, {"key": "sp500_10", "label": "S&P 500 • 10 Slots (≤4/sec)", "sub": "+91.2% · 238 trades"}, {"key": "eur_etf_5", "label": "EUR UCITS ETF • 5 Slots (≤2/sec)", "sub": "+51.4% · 49 trades"}], "play": "Play 2022–2026", "pause": "Pause", "reset": "Reset", "speed_lbl": "Speed:", "jump_lbl": "Jump to:", "jumps": [["2022 Storm", 16], ["2024 Rally", 115], ["2025 Storm", 166], ["2026 Surge", 225], ["End (Dec 2026)", 258]], "kpi_week": "Week & Date", "kpi_wtc": "WTC Account Equity", "kpi_spy": "SPY Buy & Hold", "kpi_weather": "Market Weather & Exposure", "active_title": "Active Holdings This Week", "closed_title": "Latest Closed Trades (Up to This Week)", "cash_msg": "100% in Safe Cash Harbor (0% equity risk)", "cash_sub": "Capital parked safely in cash until market weather and trend filters turn constructive.", "new_buy": "NEW BUY", "fs_kicker": "Comparison & Shareable Fact Sheet (2022–2026)", "fs_title": "Institutional Risk & Performance Fact Sheet (All 4 Scenarios)", "fs_sub": "All metrics are calculated directly from the 258 weekly returns (Jan 2022 – Dec 2026) with 0.10% friction per leg, 0% cash yield, and per-track sector caps (max 2 / 3 / 4 positions per sector).", "fs_copy_btn": "Copy Direct Link to Selected Track", "fs_copied": "Link Copied", "fs_print_btn": "Print / Save Fact Sheet (PDF)", "fs_toggle_show": "Show Full Risk & Performance Metrics (All 4 Scenarios + Yearly)", "fs_toggle_hide": "Hide Full Risk & Performance Metrics", "fs_yearly_title": "Calendar-Year Returns for Selected Track", "fs_metric_hdr": "Metric (2022–2026)", "fs_yr_cols": ["Year", "WTC Return", "SPY Return", "Spread", "Avg. Invested"], "fs_rows": [["Max Positions per Sector", "max_per_sector", "int"], ["Total Return", "total_pct", "pct"], ["Annualized Return (CAGR)", "cagr_pct", "pct"], ["Max Drawdown", "max_dd_pct", "pct_plain"], ["Annualized Volatility", "ann_vol_pct", "pct_abs"], ["Sharpe Ratio (Rf = 0%)", "sharpe_0", "num2"], ["Sharpe Ratio (Rf = 3%)", "sharpe_3", "num2"], ["Sortino Ratio (Rf = 0%)", "sortino_0", "num2"], ["Calmar Ratio", "calmar", "num2"], ["Down-Capture (Down Weeks)", "down_capture_pct", "pct_abs"], ["Up-Capture (Up Weeks)", "up_capture_pct", "pct_abs"], ["Beta vs. SPY", "beta", "num2"], ["Annualized Alpha (Rf = 0%)", "alpha_pct", "pct"], ["Longest Underwater Streak (Weeks)", "max_uw_weeks", "int"], ["Avg. Equity Exposure", "avg_invested_pct", "pct_abs"], ["Closed Trades (Per Year)", "trades_combo", "combo_trades"], ["Win-Rate", "win_rate_pct", "pct_abs"], ["Payoff Ratio (Avg Win / Loss)", "payoff_ratio", "x2"], ["Profit Factor", "profit_factor", "num2"], ["Max Consecutive Losing Trades", "max_consec_losses", "int"]], "audit_title": "Complete Trade Audit Log — Per-Asset Results", "search_ph": "Search ticker, company, or sector (e.g. MPC, HPE, PLTR, VVSM.DE, XLE)...", "flt_all": "All", "flt_win": "Winners (+)", "flt_loss": "Losers (-)", "yr_all": "All years", "csv_btn": "Download Full Audit Log (CSV)", "cols": ["Ticker", "Instrument", "Sector", "Buy Date", "Buy Price", "Sell Date", "Sell Price", "Weeks", "Return %", "Invested", "Proceeds", "PnL", "Exit Reason"], "weather_map": {"3": "Clear Skies (3/3)", "2": "Shifting Skies (2/3)", "1": "Stormy (1/3)", "0": "Severe Storm (0/3)"}, "inv_lbl": "Invested", "cash_lbl": "Cash", "chart_wtc": "WTC Trend Ignition", "chart_spy": "SPY (Buy & Hold)", "chart_exp": "Equity Exposure % (Color-coded by Market Weather)", "buy_at": "Bought", "no_closed": "No closed trades yet at this point in the timeline.", "showing_tpl": "Showing {n} of {tot} closed trades · Filtered win-rate: {wr}% · Avg return: {avg}%", "audit_note": "All trades are simulated weekly on confirmed Friday closes with Monday Open execution, 0.10% friction per leg (0.20% round-trip), 0% cash interest, and per-track sector caps (max 2 per sector for 5 slots, max 3 for 8 slots, and max 4 for 10 slots). Note: The S&P 500 tracks use current constituents (natural index-addition bias), whereas the EUR UCITS ETF track carries zero index-addition bias. Simulated historical results do not guarantee future performance (EU Regulation 2017/565, Art. 9)."};
         var LANG = 'en';
         var TRACK_KEYS = ['sp500_5', 'sp500_8', 'sp500_10', 'eur_etf_5'];
         var TRACK = 'sp500_5';
@@ -1004,6 +1004,11 @@
             tbody.innerHTML = filtered.map(function (t) {
                 var ret = Number(t['Afkast %']);
                 var retCls = ret >= 0 ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold';
+                var invStr = (t['Investeret'] !== undefined) ? fmtNum(t['Investeret'], 2) : '—';
+                var procStr = (t['Provenu'] !== undefined) ? fmtNum(t['Provenu'], 2) : '—';
+                var pnlVal = (t['Resultat'] !== undefined) ? Number(t['Resultat']) : null;
+                var pnlStr = (pnlVal !== null) ? ((pnlVal >= 0 ? '+' : '') + fmtNum(pnlVal, 2)) : '—';
+                var pnlCls = (pnlVal !== null && pnlVal < 0) ? 'text-rose-700 font-semibold' : 'text-emerald-700 font-semibold';
                 return '<tr class="border-b border-slate-100 hover:bg-amber-50/40">' +
                     '<td class="py-2.5 px-2.5 font-extrabold text-[#0f241d] whitespace-nowrap">' + t.Ticker + '</td>' +
                     '<td class="py-2.5 px-2.5 text-slate-700">' + t.Navn + '</td>' +
@@ -1014,6 +1019,9 @@
                     '<td class="py-2.5 px-2.5 text-slate-700 whitespace-nowrap">' + fmtNum(t['Salgskurs'], 2) + '</td>' +
                     '<td class="py-2.5 px-2.5 text-slate-600 whitespace-nowrap">' + t.Uger + '</td>' +
                     '<td class="py-2.5 px-2.5 whitespace-nowrap ' + retCls + '">' + fmtPct(ret) + '</td>' +
+                    '<td class="py-2.5 px-2.5 text-slate-700 whitespace-nowrap text-right">' + invStr + '</td>' +
+                    '<td class="py-2.5 px-2.5 text-slate-700 whitespace-nowrap text-right">' + procStr + '</td>' +
+                    '<td class="py-2.5 px-2.5 whitespace-nowrap text-right ' + pnlCls + '">' + pnlStr + '</td>' +
                     '<td class="py-2.5 px-2.5 text-slate-600 whitespace-nowrap">' + cleanReason(t['Årsag']) + '</td>' +
                     '</tr>';
             }).join('');
@@ -1037,16 +1045,13 @@
                 return (LANG === 'da') ? s.replace('.', ',') : s;
             }
             var tradesList = data.trades || [];
-            var hasLedger = tradesList.some(function (t) { return t['Investeret'] !== undefined; });
             var cur = (TRACK === 'eur_etf_5') ? 'EUR' : 'USD';
-            var cols = I18N.cols.slice();
-            if (hasLedger) {
-                if (LANG === 'da') {
-                    cols.push('Investeret (' + cur + ')', 'Provenu (' + cur + ')', 'Resultat (' + cur + ')');
-                } else {
-                    cols.push('Invested (' + cur + ')', 'Proceeds (' + cur + ')', 'PnL (' + cur + ')');
+            var cols = I18N.cols.map(function (c) {
+                if (c === 'Investeret' || c === 'Provenu' || c === 'Resultat' || c === 'Invested' || c === 'Proceeds' || c === 'PnL') {
+                    return c + ' (' + cur + ')';
                 }
-            }
+                return c;
+            });
             var lines = [cols.join(sep)];
             tradesList.forEach(function (t) {
                 var row = [
@@ -1059,15 +1064,11 @@
                     csvNum(t['Salgskurs'], 2),
                     t.Uger,
                     csvNum(t['Afkast %'], 2),
+                    csvNum(t['Investeret'], 2),
+                    csvNum(t['Provenu'], 2),
+                    csvNum(t['Resultat'], 2),
                     '"' + cleanReason(t['Årsag']).replace(/"/g, '""') + '"'
                 ];
-                if (hasLedger) {
-                    row.push(
-                        csvNum(t['Investeret'], 2),
-                        csvNum(t['Provenu'], 2),
-                        csvNum(t['Resultat'], 2)
-                    );
-                }
                 lines.push(row.join(sep));
             });
             var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });

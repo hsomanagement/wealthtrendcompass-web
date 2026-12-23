@@ -860,9 +860,9 @@ def _render_replay_section(lang: str) -> str:
         "yr_all": "Alle år" if er_da else "All years",
         "csv_btn": "Download komplet handelslog (CSV)" if er_da else "Download Full Audit Log (CSV)",
         "cols": (
-            ["Ticker", "Papir", "Sektor", "Købsdato", "Købskurs", "Salgsdato", "Salgskurs", "Uger", "Resultat %", "Salgsårsag"]
+            ["Ticker", "Papir", "Sektor", "Købsdato", "Købskurs", "Salgsdato", "Salgskurs", "Uger", "Resultat %", "Investeret", "Provenu", "Resultat", "Salgsårsag"]
             if er_da
-            else ["Ticker", "Instrument", "Sector", "Buy Date", "Buy Price", "Sell Date", "Sell Price", "Weeks", "Return %", "Exit Reason"]
+            else ["Ticker", "Instrument", "Sector", "Buy Date", "Buy Price", "Sell Date", "Sell Price", "Weeks", "Return %", "Invested", "Proceeds", "PnL", "Exit Reason"]
         ),
         "weather_map": (
             {3: "Klar Himmel (3/3)", 2: "Skiftende Vejr (2/3)", 1: "Stormvejr (1/3)", 0: "Orkanvarsel (0/3)"}
@@ -1106,7 +1106,7 @@ def _render_replay_section(lang: str) -> str:
         </div>
     </section>
 
-    <script src="/{REPLAY_DATA_JS}?v=5"></script>
+    <script src="/{REPLAY_DATA_JS}?v=6"></script>
     <script>
     (function () {{
         var I18N = {json.dumps(i18n, ensure_ascii=False)};
@@ -1655,6 +1655,11 @@ def _render_replay_section(lang: str) -> str:
             tbody.innerHTML = filtered.map(function (t) {{
                 var ret = Number(t['Afkast %']);
                 var retCls = ret >= 0 ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold';
+                var invStr = (t['Investeret'] !== undefined) ? fmtNum(t['Investeret'], 2) : '—';
+                var procStr = (t['Provenu'] !== undefined) ? fmtNum(t['Provenu'], 2) : '—';
+                var pnlVal = (t['Resultat'] !== undefined) ? Number(t['Resultat']) : null;
+                var pnlStr = (pnlVal !== null) ? ((pnlVal >= 0 ? '+' : '') + fmtNum(pnlVal, 2)) : '—';
+                var pnlCls = (pnlVal !== null && pnlVal < 0) ? 'text-rose-700 font-semibold' : 'text-emerald-700 font-semibold';
                 return '<tr class="border-b border-slate-100 hover:bg-amber-50/40">' +
                     '<td class="py-2.5 px-2.5 font-extrabold text-[#0f241d] whitespace-nowrap">' + t.Ticker + '</td>' +
                     '<td class="py-2.5 px-2.5 text-slate-700">' + t.Navn + '</td>' +
@@ -1665,6 +1670,9 @@ def _render_replay_section(lang: str) -> str:
                     '<td class="py-2.5 px-2.5 text-slate-700 whitespace-nowrap">' + fmtNum(t['Salgskurs'], 2) + '</td>' +
                     '<td class="py-2.5 px-2.5 text-slate-600 whitespace-nowrap">' + t.Uger + '</td>' +
                     '<td class="py-2.5 px-2.5 whitespace-nowrap ' + retCls + '">' + fmtPct(ret) + '</td>' +
+                    '<td class="py-2.5 px-2.5 text-slate-700 whitespace-nowrap text-right">' + invStr + '</td>' +
+                    '<td class="py-2.5 px-2.5 text-slate-700 whitespace-nowrap text-right">' + procStr + '</td>' +
+                    '<td class="py-2.5 px-2.5 whitespace-nowrap text-right ' + pnlCls + '">' + pnlStr + '</td>' +
                     '<td class="py-2.5 px-2.5 text-slate-600 whitespace-nowrap">' + cleanReason(t['Årsag']) + '</td>' +
                     '</tr>';
             }}).join('');
@@ -1688,16 +1696,13 @@ def _render_replay_section(lang: str) -> str:
                 return (LANG === 'da') ? s.replace('.', ',') : s;
             }}
             var tradesList = data.trades || [];
-            var hasLedger = tradesList.some(function (t) {{ return t['Investeret'] !== undefined; }});
             var cur = (TRACK === 'eur_etf_5') ? 'EUR' : 'USD';
-            var cols = I18N.cols.slice();
-            if (hasLedger) {{
-                if (LANG === 'da') {{
-                    cols.push('Investeret (' + cur + ')', 'Provenu (' + cur + ')', 'Resultat (' + cur + ')');
-                }} else {{
-                    cols.push('Invested (' + cur + ')', 'Proceeds (' + cur + ')', 'PnL (' + cur + ')');
+            var cols = I18N.cols.map(function (c) {{
+                if (c === 'Investeret' || c === 'Provenu' || c === 'Resultat' || c === 'Invested' || c === 'Proceeds' || c === 'PnL') {{
+                    return c + ' (' + cur + ')';
                 }}
-            }}
+                return c;
+            }});
             var lines = [cols.join(sep)];
             tradesList.forEach(function (t) {{
                 var row = [
@@ -1710,15 +1715,11 @@ def _render_replay_section(lang: str) -> str:
                     csvNum(t['Salgskurs'], 2),
                     t.Uger,
                     csvNum(t['Afkast %'], 2),
+                    csvNum(t['Investeret'], 2),
+                    csvNum(t['Provenu'], 2),
+                    csvNum(t['Resultat'], 2),
                     '"' + cleanReason(t['Årsag']).replace(/"/g, '""') + '"'
                 ];
-                if (hasLedger) {{
-                    row.push(
-                        csvNum(t['Investeret'], 2),
-                        csvNum(t['Provenu'], 2),
-                        csvNum(t['Resultat'], 2)
-                    );
-                }}
                 lines.push(row.join(sep));
             }});
             var blob = new Blob(['\\uFEFF' + lines.join('\\r\\n')], {{ type: 'text/csv;charset=utf-8;' }});
