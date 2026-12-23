@@ -1681,27 +1681,50 @@ def _render_replay_section(lang: str) -> str:
                     traffic_source: (window.WTC && window.WTC.getActiveRef) ? window.WTC.getActiveRef() : 'direct'
                 }});
             }}
-            var cols = I18N.cols;
-            var lines = [cols.join(',')];
-            (data.trades || []).forEach(function (t) {{
+            var sep = (LANG === 'da') ? ';' : ',';
+            function csvNum(val, dec) {{
+                if (val === undefined || val === null || val === '') return '';
+                var s = Number(val).toFixed(dec);
+                return (LANG === 'da') ? s.replace('.', ',') : s;
+            }}
+            var tradesList = data.trades || [];
+            var hasLedger = tradesList.some(function (t) {{ return t['Investeret'] !== undefined; }});
+            var cur = (TRACK === 'eur_etf_5') ? 'EUR' : 'USD';
+            var cols = I18N.cols.slice();
+            if (hasLedger) {{
+                if (LANG === 'da') {{
+                    cols.push('Investeret (' + cur + ')', 'Provenu (' + cur + ')', 'Resultat (' + cur + ')');
+                }} else {{
+                    cols.push('Invested (' + cur + ')', 'Proceeds (' + cur + ')', 'PnL (' + cur + ')');
+                }}
+            }}
+            var lines = [cols.join(sep)];
+            tradesList.forEach(function (t) {{
                 var row = [
                     t.Ticker,
                     '"' + String(t.Navn || '').replace(/"/g, '""') + '"',
                     t.Sektor,
                     t['Købsdato'],
-                    t['Købskurs'],
+                    csvNum(t['Købskurs'], 2),
                     t['Salgsdato'],
-                    t['Salgskurs'],
+                    csvNum(t['Salgskurs'], 2),
                     t.Uger,
-                    t['Afkast %'],
+                    csvNum(t['Afkast %'], 2),
                     '"' + cleanReason(t['Årsag']).replace(/"/g, '""') + '"'
                 ];
-                lines.push(row.join(','));
+                if (hasLedger) {{
+                    row.push(
+                        csvNum(t['Investeret'], 2),
+                        csvNum(t['Provenu'], 2),
+                        csvNum(t['Resultat'], 2)
+                    );
+                }}
+                lines.push(row.join(sep));
             }});
             var blob = new Blob(['\\uFEFF' + lines.join('\\r\\n')], {{ type: 'text/csv;charset=utf-8;' }});
             var a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'wtc_audit_' + TRACK + '_2022_2026.csv';
+            a.download = 'wtc_audit_' + TRACK + '_2022_2026' + (LANG === 'da' ? '_dk' : '_en') + '.csv';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
