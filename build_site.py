@@ -366,11 +366,11 @@ def _render_footer_and_modals(c: dict) -> str:
                     <a href="{c['insights_href']}" class="hover:text-slate-200 underline">{_esc(ft['link_archive'])}</a>
                     {cfo_link}
                     <span>|</span>
-                    <button type="button" onclick="openLegalModal('terms')" class="hover:text-slate-200 underline cursor-pointer">{_esc(ft['link_terms'])}</button>
+                    <a href="/terms.html?lang={lang}" class="hover:text-slate-200 underline">{_esc(ft['link_terms'])}</a>
                     <span>|</span>
-                    <button type="button" onclick="openLegalModal('privacy')" class="hover:text-slate-200 underline cursor-pointer">{_esc(ft['link_privacy'])}</button>
+                    <a href="/terms.html?lang={lang}#privacy" class="hover:text-slate-200 underline">{_esc(ft['link_privacy'])}</a>
                     <span>|</span>
-                    <button type="button" onclick="openLegalModal('risk')" class="hover:text-slate-200 underline cursor-pointer">{_esc(ft['link_risk'])}</button>
+                    <a href="/terms.html?lang={lang}#risk" class="hover:text-slate-200 underline">{_esc(ft['link_risk'])}</a>
                 </div>
             </div>
         </div>
