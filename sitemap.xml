@@ -1,27 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://wealthtrendcompass.com/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wealthtrendcompass.com/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://wealthtrendcompass.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wealthtrendcompass.com/"/>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://wealthtrendcompass.com/da/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wealthtrendcompass.com/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://wealthtrendcompass.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wealthtrendcompass.com/"/>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://wealthtrendcompass.com/screener.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wealthtrendcompass.com/screener.html"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://wealthtrendcompass.com/da/screener.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wealthtrendcompass.com/screener.html"/>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://wealthtrendcompass.com/da/screener.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wealthtrendcompass.com/screener.html"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://wealthtrendcompass.com/da/screener.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wealthtrendcompass.com/screener.html"/>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://wealthtrendcompass.com/positivlisten-2026.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://wealthtrendcompass.com/cfo-eftersyn.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://wealthtrendcompass.com/insights.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://wealthtrendcompass.com/terms.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>
