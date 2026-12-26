@@ -24,6 +24,59 @@ REPLAY_SOURCES = {
     "sp500_10": "wtc_replay_sp500_10.json",
     "eur_etf_5": "wtc_replay_eur_etf_5.json",
 }
+# ==============================================================================
+# WTC COPY & TONE CONSTITUTION (PERMANENT EDITORIAL STANDARD)
+# ==============================================================================
+# 1. Maalgruppe: Begge parter ved spisebordet (intelligent medbeslutter uden
+#    finansbaggrund). Rolig, voksen, faktuel tone — aldrig "lyseroed" eller
+#    haesblaesende trading-energi.
+# 2. Tryghed foerst: "Pengene bliver altid i din/jeres egen bank og eget depot."
+#    Naevn ALDRIG specifikke bank-/maeglernavne (Nordnet, Saxo osv.).
+# 3. De to livliner (kerneforklaringen):
+#    - Barometret: Hvornaar skal vi aendre paa risikoen? (ogsaa til pension og
+#      bankpuljer med hoej, mellem eller lav risiko).
+#    - Sikkerhedsgulvet: Hvornaar er en aktie/ETF loebet toer for damp?
+# 4. Fast raekkefoelge i WTC Core: 1) Barometret, 2) Individuelt sikkerhedsgulv,
+#    3) SKATs Positivliste / Skatte-Kompas (+ gratis medlaeser-mail til partner).
+# 5. Forbudte jargon- og trading-ord paa overfladen:
+#    telemetry, Pro Captain, Nordnet, Saxo, OBV (skriv: institutionel interesse
+#    / akkumulering), finansjargon, speedbaad/speedboat, to-motor/two-engine,
+#    angreb/offense.
+# ==============================================================================
+FORBIDDEN_COPY_TERMS = (
+    "telemetry",
+    "pro captain",
+    "nordnet",
+    "saxo",
+    "obv",
+    "finansjargon",
+    "speedbåd",
+    "speedboat",
+    "to-motor",
+    "two-engine",
+    "angreb",
+    "offense",
+)
+
+
+def _validate_copy_tone(all_copy: dict) -> list:
+    """Scanner site_copy.json for forbudte jargon- og trading-ord ved hvert build."""
+    warnings = []
+    def _walk(obj, path=""):
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                _walk(v, f"{path}.{k}" if path else k)
+        elif isinstance(obj, list):
+            for idx, v in enumerate(obj):
+                _walk(v, f"{path}[{idx}]")
+        elif isinstance(obj, str):
+            low = obj.lower()
+            for term in FORBIDDEN_COPY_TERMS:
+                if re.search(rf"(?<!\w){re.escape(term)}(?!\w)", low):
+                    warnings.append(f"  [TONE WARNING] '{term}' fundet i {path}")
+    _walk(all_copy)
+    return warnings
+
 COCKPIT_BASE_URL = "https://wealth-trend-compass.streamlit.app/"
 GTM_ID = "GTM-T8B94NW4"
 
@@ -258,7 +311,7 @@ def _render_pricing_section(c: dict, page_id: str) -> str:
                               data-monthly="{_esc(t['price_monthly'])}"
                               data-annual-only="{annual_only_attr}">{_esc(t['price_annual_mo'])}</span>
                         <span class="text-xs text-slate-500 wtc-tier-unit"
-                              data-annual="/ md."
+                              data-annual="{'/ md.' if lang == 'da' else '/ mo'}"
                               data-monthly="{'/ år' if (lang == 'da' and t.get('annual_only')) else ('/ yr' if t.get('annual_only') else ('/ md.' if lang == 'da' else '/ mo'))}"
                               data-annual-only="{annual_only_attr}">{'/ md.' if lang == 'da' else '/ mo'}</span>
                     </div>
@@ -2173,6 +2226,14 @@ def build_screener_page(c: dict) -> str:
 def main():
     with open(COPY_FILE, "r", encoding="utf-8") as f:
         all_copy = json.load(f)
+
+    tone_warnings = _validate_copy_tone(all_copy)
+    if tone_warnings:
+        print("WARNING: Tone/jargon check fandt uoenskede ord i site_copy.json:")
+        for w in tone_warnings:
+            print(w)
+    else:
+        print("Tone check OK: 0 jargon-/trading-advarsler i site_copy.json.")
 
     public_brief = _extract_existing_public_brief("index.html")
     _build_replay_data_js()

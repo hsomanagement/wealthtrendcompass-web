@@ -24,42 +24,42 @@
       "href": "/da/"
     },
     "home": {
-      "meta_title": "Wealth Trend Compass | Weekly Market Weather & Trend Ignition Screener",
-      "meta_desc": "Calm 5-minute Friday cockpit for serious investors. Protect capital with 3 weekly macro safety checks and spot institutional trends across S&P 500 and global UCITS ETFs. 30-day free Pro trial, no credit card.",
+      "meta_title": "Wealth Trend Compass | Weekly Market Weather & Safety Floors",
+      "meta_desc": "Calm 5-minute Friday overview for personal savings, pensions, and holding companies. Your money always stays in your own bank and account. Two objective lifelines: The Barometer and The Safety Floor. 30-day free trial, no credit card.",
       "canonical": "https://wealthtrendcompass.com/",
-      "hero_badge": "Defense + Offense • 5-Minute Friday Routine • 30-Day Free Pro Trial",
-      "hero_h1": "Protect Your Capital in Market Storms — And Follow Institutional Trends When Skies Clear.",
-      "hero_sub": "One calm weekly cockpit built for self-directed investors, pensions, and holding companies. Measure the 3 macro safety checks, monitor trailing weekly safety floors, and scan ~560 liquid stocks & UCITS ETFs every Friday at 23:00 CET.",
+      "hero_badge": "Two Clear Lifelines • Your Own Account • 5-Minute Friday Routine",
+      "hero_h1": "Protect Your Savings in Market Storms — With Two Clear, Objective Lifelines.",
+      "hero_sub": "Your money always stays in your own bank and account. Every Friday at 23:00 CET, Wealth Trend Compass gives you two straightforward answers: when to adjust overall market risk (The Barometer — including pensions and bank pools with high, medium, or low risk) and when a specific stock or ETF has run out of steam (The Safety Floor).",
       "hero_cta_primary": "Start 30-Day Free Pro Trial (No Credit Card)",
       "hero_cta_secondary": "Explore the Trend Screener →",
-      "hero_trust": "No credit card required • Full WTC Pro access for 30 days • Cancel or walk away with zero auto-billing",
+      "hero_trust": "No credit card required • Full WTC Pro access for 30 days • Zero auto-billing",
       "xray_badge": "1 Free Instant Stock & ETF X-Ray — No Login Required",
       "xray_sub_badge": "Live Weekly Safety Floor & Institutional Interest",
       "xray_placeholder": "Enter ticker, company, or ISIN (e.g. NVDA, SXR8.DE, SPY, NOVO-B.CO)...",
       "xray_btn": "Run Free X-Ray →",
       "xray_try": "Try 1 click:",
-      "pillars_kicker": "Complete Two-Engine Architecture",
-      "pillars_h2": "Two Disciplines, One 5-Minute Friday Check",
-      "pillars_sub": "Most tools only tell you what to buy—never when to step aside. Wealth Trend Compass combines objective downside defense with rule-based trend discovery.",
-      "pillar_1_tag": "ENGINE 01 • DEFENSE",
-      "pillar_1_title": "Market Weather & Portfolio Guard",
-      "pillar_1_body": "Evaluates 3 institutional safety checks every Friday close (Corporate Debt Health, Stock Market Breadth, and Crash Insurance) alongside a one-way trailing Weekly Safety Floor under every holding you own.",
+      "pillars_kicker": "How It Works in Practice",
+      "pillars_h2": "Two Clear Lifelines — While Your Money Always Stays in Your Own Account",
+      "pillars_sub": "Nobody can predict when the next downturn hits. Wealth Trend Compass replaces guesswork and high bank fees with two objective weekly rules that anyone in the household can understand in 30 seconds.",
+      "pillar_1_tag": "LIFELINE 1 • THE BAROMETER",
+      "pillar_1_title": "When Should We Adjust Overall Risk?",
+      "pillar_1_body": "We never know in advance when market turbulence begins. Every Friday after market close, the Barometer checks the health of the overall stock market and gives a clear signal (green, amber, or red) when it is time to reduce risk — whether you hold individual stocks and ETFs or simply switch between high, medium, and low risk in a pension or bank pool.",
       "pillar_1_bullets": [
-        "Clear 0/3 to 3/3 Market Weather posture across pensions, bank pools, and ETF accounts",
-        "Trailing Weekly Safety Floor that only ratchets upward during uptrends",
-        "Automated Friday 23:00 CET email briefing on your own watchlist"
+        "Clear 0/3 to 3/3 Market Weather signal for pensions, bank pools (high/medium/low risk), and personal accounts",
+        "Built on three documented market health checks behind the scenes — without having to read complex charts",
+        "Arrives automatically in your inbox every Friday at 23:00 CET (incl. 1 free co-reader email for your spouse/partner)"
       ],
-      "pillar_1_link_text": "View 19-Year Defense Track Record →",
+      "pillar_1_link_text": "View 19-Year Defense Track Record (2007–2026) →",
       "pillar_1_link_href": "/insights.html#backtest-track-record",
-      "pillar_2_tag": "ENGINE 02 • OFFENSE (WTC PRO)",
-      "pillar_2_title": "WTC Trend Ignition Screener",
-      "pillar_2_body": "Scans ~560 liquid instruments (Full S&P 500, Global Accumulating UCITS ETFs, and OMXC25) to surface healthy weekly uptrends backed by institutional accumulation—and automatically locks down during market storms.",
+      "pillar_2_tag": "LIFELINE 2 • THE SAFETY FLOOR",
+      "pillar_2_title": "When Has a Stock or ETF Run Out of Steam?",
+      "pillar_2_body": "Every individual stock or ETF you own gets its own trailing Weekly Safety Floor that only moves upward as prices rise. If a holding closes below its floor on a Friday evening, you know in black and white that the trend has run out of steam — protecting your gains before a pullback grows into a major loss.",
       "pillar_2_bullets": [
-        "Hard weekly quality filter: uptrend, institutional volume (OBV), sector tailwind, and floor margin",
-        "Built-in Soft Lock pauses new ideas when macro weather turns stormy",
-        "2022–2026 S&P 500 test: +205.5% across 107 stocks with zero MAG7 in top 10"
+        "One-way trailing Weekly Safety Floor under every stock or ETF you own",
+        "Removes hesitation, guesswork, and kitchen-table debates over when to sell",
+        "Optional in WTC Pro: Weekly Trend Screener (~560 liquid S&P 500 stocks, UCITS ETFs & OMXC25) to spot new healthy uptrends backed by institutional accumulation when skies are clear"
       ],
-      "pillar_2_link_text": "See Screener Methodology & Cases →",
+      "pillar_2_link_text": "See Trend Screener Methodology & Cases →",
       "pillar_2_link_href": "/screener.html",
       "cfo_memo_show": false,
       "backtest_badge": "19-Year Global Defense Backtest (2007–2026)",
@@ -81,12 +81,12 @@
         "A -33% drop requires a +50% gain just to get back to break-even"
       ],
       "mandate_right_badge": "5-MINUTE FRIDAY CHECK",
-      "mandate_right_title": "Your Self-Directed Speedboat",
-      "mandate_right_body": "Your money always stays in your own brokerage, pension, or corporate account. You get institutional weekly telemetry for a flat software fee.",
+      "mandate_right_title": "Your Own Control — In Your Own Account",
+      "mandate_right_body": "Your money always stays in your own bank, brokerage, or pension account. You get clear weekly market data and safety floors for a flat software fee — zero percentage fees on your wealth.",
       "mandate_right_bullets": [
-        "Clear Friday evening readings across macro risk, sectors, and individual holdings",
-        "Zero assets-under-management fees—flat annual software pricing",
-        "Objective trailing safety floors remove guesswork and emotion"
+        "Clear Friday evening readings across market risk, sectors, and your own holdings",
+        "Zero assets-under-management fees — flat annual software pricing",
+        "Objective Weekly Safety Floors remove guesswork and emotional panic"
       ],
       "founder_badge": "Why I Built Wealth Trend Compass",
       "founder_role": "Founder • Former CFO, Giga A/S",
@@ -99,16 +99,40 @@
       "faq_h2": "Frequently Asked Questions",
       "faqs": [
         {
-          "q": "How does the 30-day free Pro trial work without a credit card?",
-          "a": "Open the Cockpit and enter your email address. You immediately unlock 30 days of full WTC Pro access—including the Live Risk Barometer, Trend Ignition Screener, Portfolio Watchlist, and Friday 23:00 CET email briefing. No credit card is required and you are never auto-charged."
+          "q": "Does our money stay in our own bank and brokerage account?",
+          "a": "Yes — always. Wealth Trend Compass never touches your money and has no access to your bank, brokerage, or pension provider. We provide the weekly monitoring, like a weather forecast, and you make any adjustments directly in your own account."
         },
         {
-          "q": "What is the difference between WTC Core and WTC Pro?",
-          "a": "WTC Core (€240/yr) is built for defense: Market Weather, Sector Compass, Stock & ETF X-Ray, and Portfolio Watchlist alerts for holdings you already own. WTC Pro (€480/yr) adds the weekly Trend Ignition Screener (~560 liquid S&P 500 stocks, global UCITS ETFs, and OMXC25) to systematically surface new uptrends when macro weather is supportive."
+          "q": "How do the two lifelines — The Barometer and The Safety Floor — work in practice?",
+          "a": "The Barometer checks every Friday evening whether the overall stock market is healthy or heading into turbulence, so you know when to adjust overall risk. The Safety Floor tracks each individual stock or ETF you own: it only moves upward as prices climb, and gives a clear signal if a holding has run out of steam."
         },
         {
-          "q": "Do you manage my money, provide investment advice, or connect to my bank?",
-          "a": "No. Wealth Trend Compass is strictly an automated financial data and software publication (exempt under EU Regulation 2017/565, Article 9). Your capital always stays in your own brokerage or pension account, and all decisions remain yours."
+          "q": "Can we use Wealth Trend Compass if our pension or bank pool only lets us choose High, Medium, or Low risk?",
+          "a": "Yes. Many savers hold their pension or savings in bank pools where you simply choose a risk tier rather than picking individual stocks. The Barometer acts as your clear guide: stay in High Risk when skies are clear, and step down to Medium or Low Risk when the Barometer signals Stormy or Severe Storm."
+        },
+        {
+          "q": "We make savings decisions together as a couple — can both of us follow along easily?",
+          "a": "Yes, that is exactly how it is designed. Everything is presented in calm green, amber, and red signals that take 5 minutes to review over the weekend, with technical details folded away for anyone who wants to inspect them. Both WTC Core and WTC Pro also include 1 free co-reader email so your spouse or partner receives the exact same Friday briefing directly in their own inbox."
+        },
+        {
+          "q": "What happens if the stock market drops 30–40%?",
+          "a": "Instead of guessing on gut feeling — or carrying the stress of making the wrong call in the middle of a panic — you have agreed on objective rules in advance. When the Barometer shifts into storm mode or a holding breaks its Weekly Safety Floor on a Friday close, you know clearly when to reduce risk and protect capital in cash."
+        },
+        {
+          "q": "How much time does it take each week?",
+          "a": "About 5 minutes on Friday evening or over the weekend. The model deliberately ignores Monday-to-Thursday noise and evaluates confirmed Friday closing prices only. When everything is green in your Friday email, you do not need to do anything."
+        },
+        {
+          "q": "How much do we save compared to bank funds or Private Banking?",
+          "a": "Typical active bank funds charge 1.2%–2.0% every year plus hidden entry/exit costs when moving to cash. With Wealth Trend Compass, you pay a flat software fee (€240/yr for Core or €480/yr for Pro) regardless of portfolio size — zero percentage fees on your wealth."
+        },
+        {
+          "q": "What is the difference between WTC Core, WTC Pro, and Holding / Family?",
+          "a": "WTC Core (€240/yr) gives you both lifelines — The Barometer, Individual Safety Floors for your holdings, Tax Compass, and Friday email (incl. 1 free partner co-reader email). WTC Pro (€480/yr) adds the weekly Trend Screener (~560 liquid S&P 500 stocks, UCITS ETFs & OMXC25) to spot new healthy trends when skies are clear. Holding / Family (€890/yr) includes everything in Pro with up to 5 separate logins on one invoice so spouses, holding companies, and advisors can maintain separate watchlists."
+        },
+        {
+          "q": "How does the 30-day free trial work — and do you provide investment advice?",
+          "a": "Simply enter your email in the Cockpit for instant 30-day access to WTC Pro (no credit card and zero auto-billing). Wealth Trend Compass is strictly an automated financial data and software publication (exempt under EU Regulation 2017/565, Article 9) — never personalized investment or tax advice. All decisions remain yours."
         }
       ]
     },
@@ -297,11 +321,10 @@
           "price_monthly_sub": "Billed monthly. Cancel anytime. VAT incl.",
           "featured": false,
           "features": [
-            "Live Friday Risk Barometer (3 Macro Safety Checks)",
-            "Global Sector & Regional Compass (US & EU UCITS)",
-            "Unlimited Stock & ETF X-Ray + Trailing Safety Floors",
-            "Portfolio Watchlist & Automated Friday 23:00 CET Briefing",
-            "Danish Tax Compass & SKAT Positivliste 2021–2026"
+            "The Barometer: Live Friday Market Weather (0/3 to 3/3) for stocks, ETFs & high/medium/low risk pensions",
+            "Individual Safety Floors: Unlimited Stock & ETF X-Ray + Friday 23:00 CET watchlist alerts",
+            "Global Sector & Regional Compass + Danish SKAT Positivliste 2021–2026 & Tax Compass",
+            "Includes 1 free Friday briefing co-reader email for your spouse/partner (same watchlist)"
           ],
           "cta_annual": "Subscribe Core — €240 / year",
           "cta_monthly": "Subscribe Core — €24 / month",
@@ -318,11 +341,11 @@
           "price_monthly_sub": "Billed monthly. Cancel anytime. VAT incl.",
           "featured": true,
           "features": [
-            "Everything included in WTC Core",
-            "Weekly Trend Ignition Screener (~560 S&P 500, UCITS ETFs & OMXC25)",
+            "Everything included in WTC Core (incl. 1 free spouse/partner co-reader email)",
+            "Weekly Trend Ignition Screener (~560 S&P 500 stocks, UCITS ETFs & OMXC25)",
             "Currency & Account Filters (USD, EUR, DKK, VSO/Holding, ASK)",
-            "Built-in Macro Soft Lock & Institutional Volume Ranking (OBV)",
-            "Friday Top-Candidates Highlighted Directly in Cockpit"
+            "Built-in Macro Soft Lock & Institutional Accumulation Ranking",
+            "Friday Top Candidates Highlighted Directly in Cockpit & Email"
           ],
           "cta_annual": "Subscribe Pro — €480 / year",
           "cta_monthly": "Subscribe Pro — €48 / month",
@@ -353,7 +376,7 @@
       ]
     },
     "footer": {
-      "tagline": "Weekly Macroeconomic Telemetry & Trend Discovery Software",
+      "tagline": "Weekly Market Weather & Portfolio Monitoring Software",
       "owner_label": "Domain Owner & Registered Entity (wealthtrendcompass.com)",
       "legal_title": "Legal Disclaimer & Regulatory Exemption Notice",
       "legal_p1": "1. Statutory Licensing Exemption (EU Regulation 2017/565, Article 9 / Finanstilsynet): Wealth Trend Compass is an automated financial data and software publication providing uniform, impersonal market statistics to subscribers—not personalized investment or tax advice.",
@@ -404,42 +427,42 @@
       "href": ""
     },
     "home": {
-      "meta_title": "Wealth Trend Compass | Ugentligt Markedsvejr, Sikkerhedsgrænse & Trend Screener",
-      "meta_desc": "Roligt 5-minutters fredags-cockpit til private formuer, pension, VSO og Holding ApS. Beskyt kapitalen i stormvejr og find stærke trends i S&P 500, globale UCITS ETF'er og OMXC25. 30 dages gratis prøve uden kreditkort.",
+      "meta_title": "Wealth Trend Compass | Barometer, Sikkerhedsgulv & Trend Screener",
+      "meta_desc": "Roligt 5-minutters fredagsoverblik til opsparing, pension, frie midler, VSO og Holding ApS. Pengene bliver altid i egen bank og eget depot. To faste livliner: Barometret og Sikkerhedsgulvet. 30 dages gratis prøve uden kreditkort.",
       "canonical": "https://wealthtrendcompass.com/da/",
-      "hero_badge": "Forsvar + Angreb • 5 Minutter om Fredagen • 30 Dages Gratis Prøve",
-      "hero_h1": "Beskyt din formue i stormvejr — og følg de stærke trends, når himlen er klar.",
-      "hero_sub": "Ét roligt ugentligt cockpit til frie midler, pension, ASK, VSO og Holding ApS. Tjek de 3 makro-sikkerhedstjek, overvåg sikkerhedsgrænsen på dine egne papirer, og scan ~560 likvide aktier og UCITS ETF'er hver fredag kl. 23:00.",
+      "hero_badge": "To faste livliner • Eget depot • 5 minutter fredag aften",
+      "hero_h1": "Beskyt jeres opsparing i urolige markeder — med to enkle, objektive livliner.",
+      "hero_sub": "Jeres penge bliver altid i jeres egen bank og på jeres eget depot. Hver fredag kl. 23:00 giver Wealth Trend Compass jer to klare svar: hvornår I skal skrue ned for risikoen (Barometret — også til pension og bankpuljer med høj, mellem eller lav risiko), og hvornår en aktie eller ETF er løbet tør for damp (Sikkerhedsgulvet).",
       "hero_cta_primary": "Start 30 dages gratis Pro-prøve (intet kreditkort)",
       "hero_cta_secondary": "Se Trend Screeneren →",
       "hero_trust": "Intet kreditkort påkrævet • Fuld WTC Pro-adgang i 30 dage • Ingen automatisk binding",
       "xray_badge": "1 Gratis Live Aktie- & ETF-Tjek — Intet Login Påkrævet",
-      "xray_sub_badge": "Ugentlig Sikkerhedsgrænse + SKAT Positivliste 2026",
+      "xray_sub_badge": "Ugentligt Sikkerhedsgulv + SKAT Positivliste 2026",
       "xray_placeholder": "Indtast ticker, selskab eller ISIN (f.eks. NOVO-B.CO, SXR8.DE, NVDA, IE00B5BMR087)...",
       "xray_btn": "Kør gratis tjek →",
       "xray_try": "Prøv med 1 klik:",
-      "pillars_kicker": "Komplet To-Motor Arkitektur",
-      "pillars_h2": "To discipliner samlet i ét 5-minutters fredagstjek",
-      "pillars_sub": "De fleste værktøjer fortæller kun, hvad du skal købe — aldrig hvornår du skal træde på bremsen. Wealth Trend Compass samler objektiv kapitalbevaring og regelbaseret trend-screening ét sted.",
-      "pillar_1_tag": "MOTOR 01 • FORSVAR",
-      "pillar_1_title": "Markedsvejr, Skatte-Kompas & Portefølje-Vagt",
-      "pillar_1_body": "Måler 3 institutionelle sikkerhedstjek hver fredag efter børsluk (Kreditmarked, Markedsbredde og Krak-forsikring) samt en ugentlig sikkerhedsgrænse under hvert papir i din portefølje — inkl. dansk VSO-, Holding- og ASK-filter.",
+      "pillars_kicker": "Sådan virker det i praksis",
+      "pillars_h2": "To faste livliner — og pengene bliver altid i jeres egen bank og på eget depot",
+      "pillars_sub": "Ingen kan forudsige, hvornår næste nedtur rammer. Wealth Trend Compass erstatter mavefornemmelser og dyre bankgebyrer med to objektive ugentlige regler, som begge parter ved spisebordet kan forstå på 30 sekunder.",
+      "pillar_1_tag": "LIVLINE 1 • BAROMETRET",
+      "pillar_1_title": "Hvornår skal vi ændre på risikoen?",
+      "pillar_1_body": "Vi ved ikke på forhånd, hvornår der opstår markedsuro. Hver fredag efter børsluk tager Barometret temperaturen på det samlede aktiemarked og giver klar besked (grønt, gult eller rødt), når det er tid til at skrue ned for risikoen — uanset om I investerer selv i aktier og ETF'er, eller blot skifter mellem høj, mellem og lav risiko i jeres pension eller bankpulje.",
       "pillar_1_bullets": [
-        "Klart 0/3 til 3/3 Markedsvejr til pension, bankpuljer, frie midler, VSO og Holding",
-        "Ugentlig sikkerhedsgrænse, der kun flytter sig opad i en optrend",
-        "Automatisk fredagsmail kl. 23:00 med status på dine egne papirer"
+        "Klart 0/3 til 3/3 Markedsvejr til pension, bankpuljer (høj/mellem/lav risiko), frie midler, VSO og Holding",
+        "Bygger på tre dokumenterede sundhedstjek bag kulissen — uden at I behøver tyde komplekse grafer",
+        "Lander automatisk i indbakken fredag kl. 23:00 (inkl. 1 gratis medlæser-mail til din ægtefælle/partner)"
       ],
       "pillar_1_link_text": "Se 19-års forsvars-historik (2007–2026) →",
       "pillar_1_link_href": "/insights.html#backtest-track-record",
-      "pillar_2_tag": "MOTOR 02 • ANGREB (WTC PRO)",
-      "pillar_2_title": "WTC Trend Ignition Screener",
-      "pillar_2_body": "Scanner ~560 likvide papirer (fuld S&P 500, globale akkumulerende UCITS ETF'er og OMXC25) for sunde optrends med institutionelt opkøb — og låser automatisk for nye setups, når markedsvejret slår om i storm.",
+      "pillar_2_tag": "LIVLINE 2 • SIKKERHEDSGULVET",
+      "pillar_2_title": "Hvornår er en aktie eller ETF løbet tør for damp?",
+      "pillar_2_body": "Hver enkelt aktie eller ETF i jeres portefølje får sit eget faste sikkerhedsgulv, som kun flytter sig opad, når kursen stiger. Lukker kursen under gulvet en fredag aften, ved I sort på hvidt, at trenden er løbet tør for damp — så gevinsten beskyttes, før et mindre fald vokser sig stort.",
       "pillar_2_bullets": [
-        "Hårde ugentlige krav: optrend, store investorers volumen (OBV), sektor-medvind og gulv-margin",
-        "Indbygget Soft Lock lukker for nye køb i stormvejr og faldende sektorbredde",
-        "S&P 500-test (2022–2026): +205,5 % på tværs af 107 selskaber — 0 MAG7 i top 10"
+        "Envejs-sikkerhedsgulv under hver enkelt aktie eller ETF, I selv ejer",
+        "Fjerner tvivl, mavefornemmelser og diskussioner ved spisebordet om hvornår man skal sælge",
+        "Tilvalg i WTC Pro: Ugentlig Trend Screener (~560 S&P 500-aktier, UCITS ETF'er og OMXC25), der finder nye sunde trends med institutionel akkumulering, når Barometret er grønt"
       ],
-      "pillar_2_link_text": "Se screener-metode & reference-cases →",
+      "pillar_2_link_text": "Se Trend Screener-metode & reference-cases →",
       "pillar_2_link_href": "/da/screener.html",
       "cfo_memo_show": true,
       "cfo_memo_badge": "🇩🇰 Dansk Fagnotat • Frit tilgængeligt (ingen e-mail)",
@@ -466,12 +489,12 @@
         "Et fald på -33 % kræver +50 % afkast bare for at komme tilbage i nul"
       ],
       "mandate_right_badge": "5-MINUTTERS FREDAGSTJEK",
-      "mandate_right_title": "Din egen speedbåd",
-      "mandate_right_body": "Dine penge bliver altid stående på dit eget depot (Nordnet, Saxo, egen bank, VSO eller Holding). Du betaler kun en fast lav softwarepris — 0 kr. i formueafhængig provision.",
+      "mandate_right_title": "Jeres egen styring — på jeres eget depot",
+      "mandate_right_body": "Jeres penge bliver altid stående i jeres egen bank og på jeres eget depot (privat, pension, ASK, VSO eller Holding). I betaler kun en fast lav softwarepris — 0 kr. i formueafhængig provision.",
       "mandate_right_bullets": [
-        "Klare fredagsaflæsninger på makrovejr, sektorer, skat og egne papirer",
+        "Klare fredagsaflæsninger på Barometret, Sikkerhedsgulvet og dansk skat",
         "Fast årspris: 0,18–0,36 % ved 1 mio. kr. og kun 0,06–0,12 % ved 3 mio. kr.",
-        "Objektiv ugentlig sikkerhedsgrænse fjerner mavefornemmelser og paniksalg"
+        "Objektivt ugentligt sikkerhedsgulv fjerner mavefornemmelser og paniksalg"
       ],
       "founder_badge": "Hvorfor jeg byggede Wealth Trend Compass",
       "founder_role": "Stifter • Tidl. CFO i Giga A/S",
@@ -484,16 +507,40 @@
       "faq_h2": "Spørgsmål & Svar",
       "faqs": [
         {
-          "q": "Hvordan virker de 30 dages gratis Pro-prøve uden kreditkort?",
-          "a": "Åbn cockpittet og indtast din e-mailadresse. Du får straks 30 dages fuld adgang til hele WTC Pro — inkl. live Markedsvejr, Trend Screeneren, Dansk Skatte-Kompas (Positivlisten 2026 / VSO), Portefølje-Vagten og fredagsmail kl. 23:00. Intet kreditkort og ingen automatisk opkrævning."
+          "q": "Bliver vores penge i vores egen bank og på vores eget depot?",
+          "a": "Ja — altid. Wealth Trend Compass rører aldrig jeres penge og har ingen adgang til jeres bank, depot eller pensionsselskab. Vi leverer udelukkende den ugentlige overvågning, ligesom en vejrudsigt, og I udfører selv eventuelle ændringer i jeres eget depot."
         },
         {
-          "q": "Hvad er forskellen på WTC Core og WTC Pro?",
-          "a": "WTC Core (€240/år) er dit forsvar: Markedsvejr, Sektor-Kompas, Dansk Skatte-Kompas, ubegrænset Aktie-/ETF-Tjek og Portefølje-Vagt til de papirer, du allerede ejer. WTC Pro (€480/år) tilføjer den ugentlige Trend Ignition Screener (~560 likvide S&P 500-aktier, globale UCITS ETF'er og OMXC25), så du også systematisk ser, hvad der er sundt at købe, når vejret er grønt."
+          "q": "Hvordan virker de to livliner — Barometret og Sikkerhedsgulvet — i praksis?",
+          "a": "Barometret måler hver fredag aften, om det samlede aktiemarked er sundt, eller om der er uro på vej — så I ved, hvornår det er klogt at skrue ned for den samlede risiko. Sikkerhedsgulvet måler på hver enkelt aktie eller ETF, I ejer: gulvet flytter sig kun opad, når kursen stiger, og giver klar besked, hvis papiret er løbet tør for damp."
         },
         {
-          "q": "Forvalter I mine penge eller yder I individuel rådgivning?",
-          "a": "Nej. Wealth Trend Compass er udelukkende en automatiseret finansiel data- og softwarepublikation (undtaget tilladelseskrav jf. EU-forordning 2017/565, art. 9). Dine penge forbliver altid på dit eget depot, og alle beslutninger er dine egne."
+          "q": "Kan vi bruge Wealth Trend Compass, hvis vi har pension eller bankpuljer med høj, mellem eller lav risiko — uden selv at købe enkeltaktier?",
+          "a": "Ja. Mange opsparere har deres pension eller frie midler i puljer, hvor man kun vælger risikoniveau (høj, mellem eller lav risiko). Her fungerer Barometret som jeres faste pejlemærke: når vejret er grønt, ligger I i høj risiko; når Barometret slår om i storm eller orkan, ved I nøjagtigt, hvornår det er tid til at skrue ned for risikoen — og hvornår det igen er sikkert at skrue op."
+        },
+        {
+          "q": "Vi er to, der beslutter om opsparingen sammen — kan man forstå det uden finansbaggrund?",
+          "a": "Ja, det er netop pointen. Systemet er bygget til, at begge parter kan følge med på 5 minutter i weekenden uden at skulle tyde komplekse grafer eller daglige børsnyheder. Alt oversættes til grønt, gult og rødt — og både WTC Core og WTC Pro inkluderer 1 gratis medlæser-mail, så din ægtefælle eller partner modtager præcis den samme fredagsmail direkte i egen indbakke."
+        },
+        {
+          "q": "Hvad sker der, hvis aktiemarkedet falder 30–40 %?",
+          "a": "I stedet for at skulle gætte på mavefornemmelse — eller bære skylden, hvis man traf det forkerte valg midt i panikken — har I aftalt klare regler på forhånd. Når Barometret slår om i storm, eller et papir bryder sit sikkerhedsgulv en fredag aften, ved I nøjagtigt, hvornår I skruer ned for risikoen og beskytter opsparingen i kontant læ."
+        },
+        {
+          "q": "Hvor meget tid kræver det i hverdagen?",
+          "a": "Cirka 5 minutter fredag aften eller i weekenden. Modellen ser bevidst bort fra støjen mandag til torsdag og måler kun på fredagens lukkekurser. Hvis alt er grønt i fredagsmailen, behøver I intet foretage jer."
+        },
+        {
+          "q": "Hvad sparer vi i forhold til bankens puljer eller Private Banking?",
+          "a": "En typisk aktiv bank-investeringsforening koster 1,2–2,0 % om året — plus skjulte ind- og udtrædelsesomkostninger ved skift (~35.000 kr. pr. investeret million). Hos Wealth Trend Compass betaler I en fast lav softwarepris (1.790 kr./år for Core eller 3.580 kr./år for Pro) uanset formuestørrelse — 0 kr. i procentgebyr."
+        },
+        {
+          "q": "Hvad er forskellen på WTC Core, WTC Pro og Holding / Family?",
+          "a": "WTC Core (€240/år) giver jer de to livliner (Barometret, Individuelt Sikkerhedsgulv, SKATs Positivliste / Skatte-Kompas samt fredagsmail inkl. 1 gratis medlæser-mail til ægtefælle/partner). WTC Pro (€480/år) tilføjer den ugentlige Trend Screener (~560 aktier og ETF'er), så I også ser nye sunde trends, når Barometret er grønt. Holding / Family (€890/år) giver alt i Pro med op til 5 separate logins på én samlet faktura, hvis ægtefæller, holdingselskab eller revisor ønsker hver sin selvstændige portefølje."
+        },
+        {
+          "q": "Hvordan virker de 30 dages gratis prøve — og yder I individuel rådgivning?",
+          "a": "Åbn cockpittet og indtast din e-mail (intet kreditkort og ingen automatisk opkrævning efter de 30 dage). Wealth Trend Compass er udelukkende en automatiseret finansiel data- og softwarepublikation (undtaget tilladelseskrav jf. EU-forordning 2017/565, art. 9) — vi yder aldrig individuel investerings- eller skatterådgivning, og alle beslutninger er altid jeres egne."
         }
       ]
     },
@@ -653,11 +700,11 @@
         },
         {
           "title": "2. Ingen jagt på overstrakte aktier",
-          "body": "Papirer der allerede er løbet for langt over deres 20-ugers kernetrend (+1,8 ATR loft), eller ligger for tæt på sikkerhedsgrænsen (< 4 % buffer), sorteres automatisk fra."
+          "body": "Papirer der allerede er løbet for langt over deres 20-ugers kernetrend (+1,8 ATR loft), eller ligger for tæt på sikkerhedsgulvet (< 4 % buffer), sorteres automatisk fra."
         },
         {
           "title": "3. Ingen daglig skærmtid",
-          "body": "Alle beregninger kører udelukkende på fredagens lukkekurser. Hver kandidat leveres med sin præcise ugentlige sikkerhedsgrænse, klar til ét-kliks overførsel til din Portefølje-Vagt."
+          "body": "Alle beregninger kører udelukkende på fredagens lukkekurser. Hver kandidat leveres med sit præcise ugentlige sikkerhedsgulv, klar til ét-kliks overførsel til din Portefølje-Vagt."
         }
       ]
     },
@@ -682,11 +729,10 @@
           "price_monthly_sub": "Betales månedligt. Ingen binding. Inkl. moms.",
           "featured": false,
           "features": [
-            "Live Fredags Markedsvejr (3 makro-sikkerhedstjek)",
-            "Globalt Sektor- & Regions-Kompas (US & EU UCITS)",
-            "Dansk Skatte-Kompas (VSO, Holding & SKAT Positivliste 2021–2026)",
-            "Ubegrænset Aktie- & ETF-Tjek (X-Ray) + Sikkerhedsgrænse",
-            "Min Portefølje-Vagt & automatisk fredagsmail kl. 23:00"
+            "Barometret: Live fredags-markedsvejr (0/3 til 3/3) til egne depoter samt pension & bankpuljer (høj/mellem/lav risiko)",
+            "Individuelt sikkerhedsgulv: Ubegrænset Aktie- & ETF-tjek + Portefølje-Vagt & fredagsmail kl. 23:00",
+            "SKATs Positivliste 2021–2026 & Dansk Skatte-Kompas (ASK, VSO, Holding ApS & Frie midler)",
+            "Inkl. 1 gratis medlæser-mail til ægtefælle/partner (modtager samme fredagsstatus)"
           ],
           "cta_annual": "Vælg Core — €240 / år",
           "cta_monthly": "Vælg Core — €24 / md.",
@@ -703,11 +749,11 @@
           "price_monthly_sub": "Betales månedligt. Ingen binding. Inkl. moms.",
           "featured": true,
           "features": [
-            "Alt inkluderet i WTC Core",
+            "Alt inkluderet i WTC Core (inkl. 1 gratis medlæser-mail til ægtefælle/partner)",
             "Ugentlig Trend Ignition Screener (~560 S&P 500, UCITS ETF'er & C25)",
             "Direkte filter på valuta (EUR/USD/DKK) og depottype (VSO, Holding, ASK)",
-            "Indbygget Soft Lock i stormvejr & volumen-rangering (OBV)",
-            "Fredagens stærkeste kandidater klar med 1 klik i cockpittet"
+            "Indbygget Soft Lock i stormvejr & rangering efter institutionel interesse (akkumulering)",
+            "Fredagens stærkeste kandidater klar med 1 klik i cockpittet og fredagsmailen"
           ],
           "cta_annual": "Vælg Pro — €480 / år",
           "cta_monthly": "Vælg Pro — €48 / md.",
