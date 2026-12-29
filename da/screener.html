@@ -56,11 +56,11 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T8B94NW4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <header class="sticky top-0 z-40 bg-[#faf8f5]/95 backdrop-blur-md border-b-2 border-[#d97706]/70">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
-            <a href="/da/" class="flex items-center gap-3 group shrink-0">
-                <img src="/WTC_icon_500.jpg" alt="Wealth Trend Compass" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full shadow-sm object-cover" />
-                <div>
-                    <span class="font-heading text-lg sm:text-xl font-bold text-[#0f241d] block leading-tight">WealthTrendCompass</span>
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
+            <a href="/da/" class="flex items-center gap-2 sm:gap-3 group min-w-0">
+                <img src="/WTC_icon_500.jpg" alt="Wealth Trend Compass" class="w-8 h-8 sm:w-11 sm:h-11 rounded-full shadow-sm object-cover shrink-0" />
+                <div class="min-w-0">
+                    <span class="font-heading text-base sm:text-xl font-bold text-[#0f241d] block leading-tight truncate">WealthTrendCompass</span>
                     <span class="text-[10px] sm:text-[11px] font-bold text-[#d97706] tracking-wider uppercase hidden sm:block">Ugentligt Markedsvejr &amp; Trend Screener</span>
                 </div>
             </a>
@@ -72,15 +72,16 @@
                 <a href="#pricing" class="text-slate-600 hover:text-[#0f241d] transition-colors">Priser</a>
             </nav>
 
-            <div class="flex items-center gap-2 sm:gap-3">
-                <a href="/screener.html" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-[#0f241d] transition-colors" title="Switch language">
+            <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+                <a href="/screener.html" class="px-2 sm:px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-[11px] sm:text-xs font-bold text-[#0f241d] transition-colors whitespace-nowrap" title="Switch language">
                     🇬🇧 EN
                 </a>
                 <button type="button" onclick="openTrialModal('signin')" class="hidden sm:inline-block text-sm font-semibold text-[#0f241d] hover:text-[#d97706] px-2.5 py-2 cursor-pointer">
                     Log ind
                 </button>
-                <a href="https://wealth-trend-compass.streamlit.app/?lp=screener_da&lang=da&cta=nav_trial_da" data-cta-id="nav_trial_screener_da" class="inline-flex items-center gap-1.5 bg-[#0f241d] hover:bg-[#17362c] text-white px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm border border-[#d97706] shadow-sm transition-all whitespace-nowrap">
-                    <span>30 dages gratis prøve</span>
+                <a href="https://wealth-trend-compass.streamlit.app/?lp=screener_da&lang=da&cta=nav_trial_da" data-cta-id="nav_trial_screener_da" class="inline-flex items-center gap-1 bg-[#0f241d] hover:bg-[#17362c] text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm border border-[#d97706] shadow-sm transition-all whitespace-nowrap">
+                    <span class="sm:hidden">Prøv gratis</span>
+                    <span class="hidden sm:inline">30 dages gratis prøve</span>
                 </a>
             </div>
         </div>
