@@ -75,9 +75,9 @@
             </a>
 
             <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
-                <a href="/" class="text-[#0f241d] font-bold transition-colors">Market Weather</a>
-                <a href="/screener.html" class="text-slate-600 hover:text-[#0f241d] transition-colors">Trend Screener</a>
-                <a href="/insights.html" class="text-slate-600 hover:text-[#0f241d] transition-colors">Track Record</a>
+                <button type="button" onclick="wtcSwitchHomeTab('overview');window.scrollTo({top:0,behavior:'smooth'})" class="text-[#0f241d] font-bold hover:text-[#d97706] transition-colors cursor-pointer">Overview</button>
+                <button type="button" onclick="wtcSwitchHomeTab('weather');window.scrollTo({top:0,behavior:'smooth'})" class="text-slate-600 hover:text-[#0f241d] transition-colors cursor-pointer">Market Weather</button>
+                <button type="button" onclick="wtcSwitchHomeTab('screener');window.scrollTo({top:0,behavior:'smooth'})" class="text-slate-600 hover:text-[#0f241d] transition-colors cursor-pointer">Trend Screener</button>
                 <a href="#pricing" class="text-slate-600 hover:text-[#0f241d] transition-colors">Pricing</a>
             </nav>
 
@@ -155,7 +155,7 @@
                                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                                 LIVE REPLAY • 2022–2026
                             </span>
-                            <a href="/screener.html#audit-replay" class="text-xs font-bold text-[#d97706] hover:underline">Inspect full 2022–2026 trade log &amp; CSV →</a>
+                            <button type="button" onclick="focusWtcTrialForm('hero_audit_lock_en')" class="text-xs font-bold text-[#d97706] hover:underline cursor-pointer">Full 2022–2026 trade log inside Cockpit →</button>
                         </div>
                         <h1 class="font-heading text-2xl sm:text-3xl font-bold text-[#0f241d] leading-tight mb-1.5">
                             Spot weekly market leaders — with built-in safety floors and crash protection.
@@ -593,16 +593,7 @@
         </div>
     </section>
 
-    
-    <!-- PUBLIC_BRIEF_START -->
-    <section id="latest-brief" class="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div class="bg-white rounded-3xl p-8 border-2 border-[#d97706] shadow-md">
-            <h2 class="text-2xl font-bold text-[#0f241d] mb-2">Weekly Market Weather Archive (Updated Every Friday 23:00 CET)</h2>
-            <p class="text-sm text-slate-600 mb-4">View our 4-week delayed public archive in the full track record or unlock this Friday's live reading inside your 30-day free trial.</p>
-            <a href="/insights.html" class="text-sm font-bold text-teal-700 hover:underline">View Verified Regime Track Record &rarr;</a>
-        </div>
-    </section>
-    <!-- PUBLIC_BRIEF_END -->
+    <!-- PUBLIC_BRIEF_START --><!-- PUBLIC_BRIEF_END -->
 
     
     <section id="pricing" class="py-16 bg-[#f1f5f4] border-t border-slate-200">
@@ -1176,11 +1167,7 @@
             <div class="pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
                 <span>© 2026 Wealth Trend Compass. All rights reserved.</span>
                 <div class="flex flex-wrap items-center gap-3">
-                    <a href="/screener.html" class="hover:text-slate-200 underline">Trend Screener</a>
-                    <span>|</span>
-                    <a href="/insights.html" class="hover:text-slate-200 underline">Weekly Regime Archive</a>
                     
-                    <span>|</span>
                     <a href="/terms.html?lang=en" class="hover:text-slate-200 underline">Terms of Service</a>
                     <span>|</span>
                     <a href="/terms.html?lang=en#privacy" class="hover:text-slate-200 underline">Privacy Policy (GDPR)</a>

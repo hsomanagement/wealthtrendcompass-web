@@ -66,9 +66,9 @@
             </a>
 
             <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
-                <a href="/da/" class="text-[#0f241d] font-bold transition-colors">Markedsvejr</a>
-                <a href="/da/screener.html" class="text-slate-600 hover:text-[#0f241d] transition-colors">Trend Screener</a>
-                <a href="/insights.html" class="text-slate-600 hover:text-[#0f241d] transition-colors">Historik</a>
+                <button type="button" onclick="wtcSwitchHomeTab('overview');window.scrollTo({top:0,behavior:'smooth'})" class="text-[#0f241d] font-bold hover:text-[#d97706] transition-colors cursor-pointer">Overblik</button>
+                <button type="button" onclick="wtcSwitchHomeTab('weather');window.scrollTo({top:0,behavior:'smooth'})" class="text-slate-600 hover:text-[#0f241d] transition-colors cursor-pointer">Markedsvejr</button>
+                <button type="button" onclick="wtcSwitchHomeTab('screener');window.scrollTo({top:0,behavior:'smooth'})" class="text-slate-600 hover:text-[#0f241d] transition-colors cursor-pointer">Trend Screener</button>
                 <a href="#pricing" class="text-slate-600 hover:text-[#0f241d] transition-colors">Priser</a>
             </nav>
 
@@ -146,7 +146,7 @@
                                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                                 LIVE REPLAY • 2022–2026
                             </span>
-                            <a href="/da/screener.html#audit-replay" class="text-xs font-bold text-[#d97706] hover:underline">Se komplet 2022–2026 handelslog &amp; CSV →</a>
+                            <button type="button" onclick="focusWtcTrialForm('hero_audit_lock_da')" class="text-xs font-bold text-[#d97706] hover:underline cursor-pointer">Fuld 2022–2026 handelslog i cockpittet →</button>
                         </div>
                         <h1 class="font-heading text-2xl sm:text-3xl font-bold text-[#0f241d] leading-tight mb-1.5">
                             Find ugens stærkeste trends — med automatisk sikkerhedsgrænse og krak-bremse.
@@ -626,24 +626,6 @@
         </div>
     </section>
 
-    
-    <section id="cfo-eftersyn-callout" class="py-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <aside class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#0f241d] border-l-[6px] border-l-[#d97706] shadow-md">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                <div class="space-y-2 max-w-4xl">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">🇩🇰 Dansk Fagnotat • Frit tilgængeligt (ingen e-mail)</span>
-                        <span class="text-xs font-semibold text-slate-500">10 min. læsetid • 6 sider inkl. direkte PDF</span>
-                    </div>
-                    <h2 class="text-xl sm:text-2xl font-bold text-[#0f241d] leading-snug">CFO’ens Formue-Eftersyn: Hvad banken sjældent forklarer om mandater, 3,5 %-stavnsbåndet og beskyttelse i stormvejr</h2>
-                    <p class="text-sm text-slate-600 leading-relaxed">Vil du forstå regnestykkerne og logikken bag vores 19-års model, før du prøver cockpittet? Læs hele det uvildige fagnotat af tidl. CFO Henrik Stæhr-Olsen til private formueejere, VSO og holdingselskaber (1–10+ mio. kr.) — helt uden login.</p>
-                </div>
-                <a href="/cfo-eftersyn.html?ref=da_home_cfo_memo" data-forward-utm="true" data-cta-id="da_home_cfo_memo" class="shrink-0 inline-flex items-center justify-center bg-[#0f241d] hover:bg-[#17362c] text-white px-6 py-3.5 rounded-xl font-bold text-sm border border-[#d97706] shadow-sm whitespace-nowrap">
-                    Læs hele notatet frit →
-                </a>
-            </div>
-        </aside>
-    </section>
     
 
     
@@ -1218,11 +1200,7 @@
             <div class="pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
                 <span>© 2026 Wealth Trend Compass. Alle rettigheder forbeholdes.</span>
                 <div class="flex flex-wrap items-center gap-3">
-                    <a href="/da/screener.html" class="hover:text-slate-200 underline">Trend Screener</a>
-                    <span>|</span>
-                    <a href="/insights.html" class="hover:text-slate-200 underline">Ugentlig Historik</a>
-                    <span>|</span><a href="/cfo-eftersyn.html?ref=footer_cfo_memo" data-forward-utm="true" data-cta-id="footer_cfo_memo" class="hover:text-slate-200 underline">CFO&rsquo;ens Formue-Eftersyn</a>
-                    <span>|</span>
+                    
                     <a href="/terms.html?lang=da" class="hover:text-slate-200 underline">Handelsbetingelser</a>
                     <span>|</span>
                     <a href="/terms.html?lang=da#privacy" class="hover:text-slate-200 underline">Privatlivspolitik (GDPR)</a>

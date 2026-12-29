@@ -226,6 +226,19 @@ def _render_header(c: dict, active_page: str) -> str:
     cls_home = "text-[#0f241d] font-bold" if active_page == "home" else "text-slate-600 hover:text-[#0f241d]"
     cls_scr = "text-[#0f241d] font-bold" if active_page == "screener" else "text-slate-600 hover:text-[#0f241d]"
 
+    if active_page == "home":
+        nav_links_html = f"""
+                <button type="button" onclick="wtcSwitchHomeTab('overview');window.scrollTo({{top:0,behavior:'smooth'}})" class="text-[#0f241d] font-bold hover:text-[#d97706] transition-colors cursor-pointer">{'Overblik' if lang == 'da' else 'Overview'}</button>
+                <button type="button" onclick="wtcSwitchHomeTab('weather');window.scrollTo({{top:0,behavior:'smooth'}})" class="text-slate-600 hover:text-[#0f241d] transition-colors cursor-pointer">{_esc(nav['home'])}</button>
+                <button type="button" onclick="wtcSwitchHomeTab('screener');window.scrollTo({{top:0,behavior:'smooth'}})" class="text-slate-600 hover:text-[#0f241d] transition-colors cursor-pointer">{_esc(nav['screener'])}</button>
+                <a href="#pricing" class="text-slate-600 hover:text-[#0f241d] transition-colors">{_esc(nav['pricing'])}</a>"""
+    else:
+        nav_links_html = f"""
+                <a href="{c['home_href']}" class="{cls_home} transition-colors">{_esc(nav['home'])}</a>
+                <a href="{c['screener_href']}" class="{cls_scr} transition-colors">{_esc(nav['screener'])}</a>
+                <a href="{c['insights_href']}" class="text-slate-600 hover:text-[#0f241d] transition-colors">{_esc(nav['insights'])}</a>
+                <a href="#pricing" class="text-slate-600 hover:text-[#0f241d] transition-colors">{_esc(nav['pricing'])}</a>"""
+
     return f"""{hint_html}
     <header class="sticky top-0 z-40 bg-[#faf8f5]/95 backdrop-blur-md border-b-2 border-[#d97706]/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
@@ -237,11 +250,7 @@ def _render_header(c: dict, active_page: str) -> str:
                 </div>
             </a>
 
-            <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
-                <a href="{c['home_href']}" class="{cls_home} transition-colors">{_esc(nav['home'])}</a>
-                <a href="{c['screener_href']}" class="{cls_scr} transition-colors">{_esc(nav['screener'])}</a>
-                <a href="{c['insights_href']}" class="text-slate-600 hover:text-[#0f241d] transition-colors">{_esc(nav['insights'])}</a>
-                <a href="#pricing" class="text-slate-600 hover:text-[#0f241d] transition-colors">{_esc(nav['pricing'])}</a>
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium">{nav_links_html}
             </nav>
 
             <div class="flex items-center gap-2 sm:gap-3">
@@ -377,7 +386,7 @@ def _render_pricing_section(c: dict, page_id: str) -> str:
 """
 
 
-def _render_footer_and_modals(c: dict) -> str:
+def _render_footer_and_modals(c: dict, is_home: bool = False) -> str:
     ft = c["footer"]
     m = c["modal"]
     lang = c["lang"]
@@ -414,11 +423,7 @@ def _render_footer_and_modals(c: dict) -> str:
             <div class="pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
                 <span>{_esc(ft['copyright'])}</span>
                 <div class="flex flex-wrap items-center gap-3">
-                    <a href="{c['screener_href']}" class="hover:text-slate-200 underline">{_esc(ft['link_screener'])}</a>
-                    <span>|</span>
-                    <a href="{c['insights_href']}" class="hover:text-slate-200 underline">{_esc(ft['link_archive'])}</a>
-                    {cfo_link}
-                    <span>|</span>
+                    {'' if is_home else f'<a href="{c["screener_href"]}" class="hover:text-slate-200 underline">{_esc(ft["link_screener"])}</a><span>|</span><a href="{c["insights_href"]}" class="hover:text-slate-200 underline">{_esc(ft["link_archive"])}</a>{cfo_link}<span>|</span>'}
                     <a href="/terms.html?lang={lang}" class="hover:text-slate-200 underline">{_esc(ft['link_terms'])}</a>
                     <span>|</span>
                     <a href="/terms.html?lang={lang}#privacy" class="hover:text-slate-200 underline">{_esc(ft['link_privacy'])}</a>
@@ -2193,8 +2198,7 @@ def build_home_page(c: dict, public_brief_html: str) -> str:
         "trk_eur": "EUR UCITS ETF (5 pladser)" if er_da else "EUR UCITS ETF (5 Slots)",
         "btn_pause": "Pause",
         "btn_play": "Afspil" if er_da else "Play",
-        "audit_link": "Se komplet 2022–2026 handelslog & CSV →" if er_da else "Inspect full 2022–2026 trade log & CSV →",
-        "audit_href": f"{c['screener_href']}#audit-replay",
+        "audit_link": "Fuld 2022–2026 handelslog i cockpittet →" if er_da else "Full 2022–2026 trade log inside Cockpit →",
         "right_h": "Prøv hele cockpittet gratis i 30 dage" if er_da else "Try the full cockpit free for 30 days",
         "right_sub": (
             "Indtast din e-mail og få øjeblikkelig adgang til både WTC Core og Pro — uden kreditkort."
@@ -2309,7 +2313,7 @@ def build_home_page(c: dict, public_brief_html: str) -> str:
                                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                                 {_esc(ui['hero_kicker'])}
                             </span>
-                            <a href="{ui['audit_href']}" class="text-xs font-bold text-[#d97706] hover:underline">{_esc(ui['audit_link'])}</a>
+                            <button type="button" onclick="focusWtcTrialForm('hero_audit_lock_{lang}')" class="text-xs font-bold text-[#d97706] hover:underline cursor-pointer">{_esc(ui['audit_link'])}</button>
                         </div>
                         <h1 class="font-heading text-2xl sm:text-3xl font-bold text-[#0f241d] leading-tight mb-1.5">
                             {_esc(ui['hero_h1'])}
@@ -2650,8 +2654,7 @@ def build_home_page(c: dict, public_brief_html: str) -> str:
         </div>
     </section>
 
-    {cfo_callout}
-    {brief_block}
+    {'<!-- PUBLIC_BRIEF_START --><!-- PUBLIC_BRIEF_END -->' if lang == 'en' else ''}
 
     {_render_pricing_section(c, page_id="home")}
 
@@ -2952,7 +2955,7 @@ def build_home_page(c: dict, public_brief_html: str) -> str:
     }})();
     </script>
 """
-    return head + header + body + _render_footer_and_modals(c)
+    return head + header + body + _render_footer_and_modals(c, is_home=True)
 
 
 def build_screener_page(c: dict) -> str:
