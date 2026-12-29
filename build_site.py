@@ -241,11 +241,11 @@ def _render_header(c: dict, active_page: str) -> str:
 
     return f"""{hint_html}
     <header class="sticky top-0 z-40 bg-[#faf8f5]/95 backdrop-blur-md border-b-2 border-[#d97706]/70">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
-            <a href="{c['home_href']}" class="flex items-center gap-3 group shrink-0">
-                <img src="/WTC_icon_500.jpg" alt="Wealth Trend Compass" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full shadow-sm object-cover" />
-                <div>
-                    <span class="font-heading text-lg sm:text-xl font-bold text-[#0f241d] block leading-tight">WealthTrendCompass</span>
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
+            <a href="{c['home_href']}" class="flex items-center gap-2 sm:gap-3 group min-w-0">
+                <img src="/WTC_icon_500.jpg" alt="Wealth Trend Compass" class="w-8 h-8 sm:w-11 sm:h-11 rounded-full shadow-sm object-cover shrink-0" />
+                <div class="min-w-0">
+                    <span class="font-heading text-base sm:text-xl font-bold text-[#0f241d] block leading-tight truncate">WealthTrendCompass</span>
                     <span class="text-[10px] sm:text-[11px] font-bold text-[#d97706] tracking-wider uppercase hidden sm:block">{_esc(nav['brand_sub'])}</span>
                 </div>
             </a>
@@ -253,15 +253,16 @@ def _render_header(c: dict, active_page: str) -> str:
             <nav class="hidden md:flex items-center gap-7 text-sm font-medium">{nav_links_html}
             </nav>
 
-            <div class="flex items-center gap-2 sm:gap-3">
-                <a href="{other_href}" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-[#0f241d] transition-colors" title="Switch language">
+            <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+                <a href="{other_href}" class="px-2 sm:px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-[11px] sm:text-xs font-bold text-[#0f241d] transition-colors whitespace-nowrap" title="Switch language">
                     {_esc(c['other_lang_label'])}
                 </a>
                 <button type="button" onclick="openTrialModal('signin')" class="hidden sm:inline-block text-sm font-semibold text-[#0f241d] hover:text-[#d97706] px-2.5 py-2 cursor-pointer">
                     {_esc(nav['signin'])}
                 </button>
-                <a href="{cta_url}" data-cta-id="nav_trial_{active_page}_{lang}" class="inline-flex items-center gap-1.5 bg-[#0f241d] hover:bg-[#17362c] text-white px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm border border-[#d97706] shadow-sm transition-all whitespace-nowrap">
-                    <span>{_esc(nav['cta'])}</span>
+                <a href="{cta_url}" data-cta-id="nav_trial_{active_page}_{lang}" class="inline-flex items-center gap-1 bg-[#0f241d] hover:bg-[#17362c] text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm border border-[#d97706] shadow-sm transition-all whitespace-nowrap">
+                    <span class="sm:hidden">{'Prøv gratis' if lang == 'da' else '30d Free'}</span>
+                    <span class="hidden sm:inline">{_esc(nav['cta'])}</span>
                 </a>
             </div>
         </div>
@@ -2303,7 +2304,7 @@ def build_home_page(c: dict, public_brief_html: str) -> str:
             </aside>
 
             <!-- CENTER COLUMN: LIVE INTERACTIVE STAGE -->
-            <main class="lg:col-span-7 order-2 lg:order-1 space-y-4">
+            <main class="lg:col-span-7 order-1 space-y-4">
 
                 <!-- TAB 1: OVERVIEW & LOOPING FOMO CHART -->
                 <div id="wtcPanel_overview" class="wtc-hpanel space-y-4">
@@ -2599,8 +2600,8 @@ def build_home_page(c: dict, public_brief_html: str) -> str:
                 </div>
             </main>
 
-            <!-- RIGHT COLUMN: STICKY 1-CLICK TRIAL CONVERSION CARD (ABOVE THE FOLD ON MOBILE) -->
-            <aside class="lg:col-span-3 order-1 lg:order-2 lg:sticky lg:top-24 space-y-4">
+            <!-- RIGHT COLUMN: STICKY 1-CLICK TRIAL CONVERSION CARD (BELOW ACTIVE TAB ON MOBILE, STICKY RIGHT ON DESKTOP) -->
+            <aside class="lg:col-span-3 order-2 lg:sticky lg:top-24 space-y-4">
                 <div id="wtcTrialCard" class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-[#d97706] shadow-lg">
                     <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#d97706] mb-1">
                         {'30 dages gratis WTC Pro' if er_da else '30-Day Free WTC Pro'}
