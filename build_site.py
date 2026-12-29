@@ -1803,11 +1803,114 @@ def _render_replay_section(lang: str) -> str:
 """
 
 
+def _load_live_homepage_snapshot() -> dict:
+    """
+    Loads latest Friday Market Weather & Top 5 Trend Screener stats from weekly_insights_archive.json
+    and weekly_screener.json (never exposes raw macro sensor tickers, ratios, or unmasked screener tickers).
+    """
+    snap = {
+        "as_of_date": "2026-12-25",
+        "score": 3,
+        "kredit_ok": True,
+        "bredde_ok": True,
+        "vix_ok": True,
+        "vix_storm": False,
+        "over_nu": 9,
+        "total_sek": 14,
+        "passed_count": 92,
+        "scanned_count": 560,
+        "locked": False,
+        "recent_weeks": [
+            {"date": "2026-12-25", "score": 3},
+            {"date": "2026-12-18", "score": 1},
+            {"date": "2026-12-11", "score": 0},
+        ],
+        "top5_masked": [
+            {"rank": 1, "universe": "USA (S&P 500)", "currency": "USD", "sector": "XLRE", "ret_4w": 10.5, "ret_12w": 25.9, "dist_floor_pct": 20.7},
+            {"rank": 2, "universe": "USA (S&P 500)", "currency": "USD", "sector": "XLRE", "ret_4w": 10.5, "ret_12w": 40.0, "dist_floor_pct": 23.1},
+            {"rank": 3, "universe": "Norden", "currency": "DKK", "sector": "XLU", "ret_4w": 11.8, "ret_12w": 12.5, "dist_floor_pct": 21.7},
+            {"rank": 4, "universe": "USA (S&P 500)", "currency": "USD", "sector": "XLY", "ret_4w": 15.1, "ret_12w": 26.5, "dist_floor_pct": 33.1},
+            {"rank": 5, "universe": "USA (S&P 500)", "currency": "USD", "sector": "XLE", "ret_4w": 12.8, "ret_12w": 12.8, "dist_floor_pct": 20.2},
+        ],
+        "sectors_up": ["XLF", "XLV", "XLY", "XLP", "XLE", "XLU", "XLRE", "XLC"],
+        "sectors_down": ["XLK", "XLI", "XLB"],
+    }
+
+    for cand_path in ("weekly_insights_archive.json", os.path.join("..", "weekly_insights_archive.json")):
+        if os.path.exists(cand_path):
+            try:
+                with open(cand_path, "r", encoding="utf-8") as f:
+                    wia = json.load(f)
+                if isinstance(wia, list) and wia:
+                    snap["as_of_date"] = str(wia[0].get("date", snap["as_of_date"]))
+                    snap["score"] = int(wia[0].get("score", snap["score"]))
+                    snap["recent_weeks"] = [
+                        {"date": str(x.get("date", "")), "score": int(x.get("score", 0))}
+                        for x in wia[:3]
+                    ]
+                    break
+            except Exception:
+                pass
+
+    for cand_path in ("weekly_screener.json", os.path.join("..", "weekly_screener.json")):
+        if os.path.exists(cand_path):
+            try:
+                with open(cand_path, "r", encoding="utf-8") as f:
+                    ws = json.load(f)
+                if isinstance(ws, dict):
+                    snap["as_of_date"] = str(ws.get("as_of_date", snap["as_of_date"]))
+                    snap["passed_count"] = int(ws.get("passed_count", snap["passed_count"]))
+                    snap["scanned_count"] = int(ws.get("scanned_count", snap["scanned_count"]))
+                    m = ws.get("macro") or {}
+                    if "score" in m:
+                        snap["score"] = int(m["score"])
+                    snap["kredit_ok"] = bool(m.get("kredit_ok", True))
+                    snap["vix_ok"] = bool(m.get("vix_ok", True))
+                    snap["vix_storm"] = bool(m.get("vix_storm", False))
+                    snap["over_nu"] = int(m.get("over_nu", snap["over_nu"]))
+                    snap["total_sek"] = int(m.get("total_sek", snap["total_sek"]))
+                    snap["bredde_ok"] = bool(float(m.get("bredde_pct", 60.0)) >= 55.0)
+                    snap["locked"] = bool(m.get("locked", False))
+
+                    sec_map = m.get("sectors") or {}
+                    if sec_map:
+                        gics = ["XLK", "XLF", "XLV", "XLI", "XLY", "XLP", "XLE", "XLU", "XLB", "XLRE", "XLC"]
+                        snap["sectors_up"] = [s for s in gics if (sec_map.get(s) or {}).get("in_uptrend")]
+                        snap["sectors_down"] = [s for s in gics if s in sec_map and not (sec_map.get(s) or {}).get("in_uptrend")]
+
+                    cands = [x for x in (ws.get("candidates") or []) if x.get("sector_up")]
+                    top5 = []
+                    sec_cnt = {}
+                    for x in cands:
+                        sec = str(x.get("sector", ""))
+                        if sec_cnt.get(sec, 0) >= 2:
+                            continue
+                        sec_cnt[sec] = sec_cnt.get(sec, 0) + 1
+                        top5.append({
+                            "rank": len(top5) + 1,
+                            "universe": str(x.get("universe", "USA (S&P 500)")),
+                            "currency": str(x.get("currency", "USD")),
+                            "sector": sec,
+                            "ret_4w": float(x.get("ret_4w", 0.0)),
+                            "ret_12w": float(x.get("ret_12w", 0.0)),
+                            "dist_floor_pct": float(x.get("dist_floor_pct", 0.0)),
+                        })
+                        if len(top5) == 5:
+                            break
+                    if top5:
+                        snap["top5_masked"] = top5
+                    break
+            except Exception:
+                pass
+
+    return snap
+
+
 def build_home_page(c: dict, public_brief_html: str) -> str:
     h = c["home"]
     lang = c["lang"]
-    trial_hero_url = f"{COCKPIT_BASE_URL}?lp=home_{lang}&lang={lang}&cta=hero_trial_{lang}"
-    bt_trial_url = f"{COCKPIT_BASE_URL}?lp=home_{lang}&lang={lang}&cta=backtest_trial_{lang}"
+    er_da = (lang == "da")
+    snap = _load_live_homepage_snapshot()
 
     ld_json = json.dumps({
         "@context": "https://schema.org",
@@ -1831,15 +1934,209 @@ def build_home_page(c: dict, public_brief_html: str) -> str:
     )
     header = _render_header(c, active_page="home")
 
-    p1_bullets = "".join(f'<li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold">&#10003;</span><span>{_esc(b)}</span></li>' for b in h["pillar_1_bullets"])
-    p2_bullets = "".join(f'<li class="flex items-start gap-2.5"><span class="text-[#d97706] font-bold">&#10003;</span><span>{_esc(b)}</span></li>' for b in h["pillar_2_bullets"])
-    ml_bullets = "".join(f'<li class="flex items-start gap-2.5"><span class="text-rose-600 font-bold">&#10005;</span><span>{_esc(b)}</span></li>' for b in h["mandate_left_bullets"])
-    mr_bullets = "".join(f'<li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold">&#10003;</span><span>{_esc(b)}</span></li>' for b in h["mandate_right_bullets"])
+    # Plain-language Market Weather copy
+    score = snap["score"]
+    if score == 3:
+        w_cls = "bg-emerald-50 border-emerald-300 text-emerald-950"
+        w_dot = "bg-emerald-500"
+        w_title = "KLAR HIMMEL — 3 af 3 sikkerhedstjek grønne" if er_da else "CLEAR SKIES — 3 of 3 safety checks green"
+        w_posture = "Modelreference: 100 % aktier / normal vækst" if er_da else "Model reference: 100% equities / normal growth"
+        w_pen = "Høj risiko / 100 % globale aktier" if er_da else "High Growth / 100% Global Stocks"
+        w_pool = "Vækst / Højeste risikoprofil" if er_da else "Aggressive / Growth Risk Tier"
+        w_etf = "100 % brede globale aktie-ETF'er" if er_da else "100% Broad Global Stock ETFs"
+    elif score == 2:
+        w_cls = "bg-amber-50 border-amber-300 text-amber-950"
+        w_dot = "bg-amber-500"
+        w_title = "SKIFTENDE VEJR — 2 af 3 sikkerhedstjek grønne" if er_da else "SHIFTING SKIES — 2 of 3 safety checks green"
+        w_posture = "Modelreference: 70 % aktier / 30 % kontant buffer" if er_da else "Model reference: 70% equities / 30% defensive buffer"
+        w_pen = "Mellem risiko / Balanceret profil" if er_da else "Balanced / Moderate Risk Profile"
+        w_pool = "Moderat / Balanceret pulje (70/30)" if er_da else "Moderate / Balanced Tier (70/30)"
+        w_etf = "70 % kerne-ETF'er + 30 % kontant buffer" if er_da else "70% Core Stock ETFs + 30% Cash Buffer"
+    elif score == 1:
+        w_cls = "bg-orange-50 border-orange-300 text-orange-950"
+        w_dot = "bg-orange-500"
+        w_title = "STORMVEJR — Kun 1 af 3 sikkerhedstjek grønne" if er_da else "STORMY WEATHER — 1 of 3 safety checks green"
+        w_posture = "Modelreference: 30 % stærke aktier / 70 % kontant læ" if er_da else "Model reference: 30% defensive equities / 70% cash"
+        w_pen = "Lav risiko / Kapitalbevarende profil" if er_da else "Low Risk / Capital Preservation"
+        w_pool = "Forsigtig / Defensiv pulje" if er_da else "Conservative / Defensive Tier"
+        w_etf = "70 % kontant læ + 30 % stærke aktier/ETF'er" if er_da else "70% Cash Safe Harbor + 30% Defensive"
+    else:
+        w_cls = "bg-rose-50 border-rose-300 text-rose-950"
+        w_dot = "bg-rose-600"
+        w_title = "ORKANVARSEL — Fuld sikker havn (0 af 3 grønne)" if er_da else "SEVERE STORM — Full Safe Harbor (0 of 3 green)"
+        w_posture = "Modelreference: 100 % kontant / sikker havn" if er_da else "Model reference: 100% cash / safe harbor"
+        w_pen = "100 % kontant / kort pengemarkedspulje" if er_da else "100% Money Market / Cash Preservation"
+        w_pool = "Meget forsigtig / Kontant bevaring" if er_da else "Ultra-Conservative / Cash Preservation"
+        w_etf = "100 % kontant i egen valuta (0 % aktierisiko)" if er_da else "100% Home Currency Cash (0% Stock Risk)"
+
+    k_ok = snap["kredit_ok"]
+    b_ok = snap["bredde_ok"]
+    v_ok = snap["vix_ok"] and not snap["vix_storm"]
+
+    chk1_lbl = ("Stabilt" if k_ok else "Advarsel") if er_da else ("Healthy" if k_ok else "Caution")
+    chk2_lbl = ("Bred & sund" if b_ok else "Smal / svag") if er_da else ("Broad & healthy" if b_ok else "Narrow / weak")
+    chk3_lbl = ("Rolig" if v_ok else ("Alarm" if snap["vix_storm"] else "Hold øje")) if er_da else ("Calm" if v_ok else ("Alert" if snap["vix_storm"] else "Watch"))
+
+    chk1_cls = "bg-emerald-100 text-emerald-900" if k_ok else "bg-amber-100 text-amber-900"
+    chk2_cls = "bg-emerald-100 text-emerald-900" if b_ok else "bg-amber-100 text-amber-900"
+    chk3_cls = "bg-emerald-100 text-emerald-900" if v_ok else ("bg-rose-100 text-rose-900" if snap["vix_storm"] else "bg-amber-100 text-amber-900")
+
+    w_summary_line = (
+        f"Kreditmarkedet {chk1_lbl.lower()} · Markedsbredde {chk2_lbl.lower()} · Krak-forsikring {chk3_lbl.lower()}"
+        if er_da
+        else f"Corporate debt {chk1_lbl.lower()} · Market breadth {chk2_lbl.lower()} · Crash insurance {chk3_lbl.lower()}"
+    )
+
+    def _fmt_pct_ui(v: float) -> str:
+        s_v = f"{v:+.1f}"
+        return (s_v.replace(".", ",") + " %") if er_da else (s_v + "%")
+
+    # Masked Top 5 Trend Screener rows (real performance numbers, masked ticker/name in DOM)
+    mask_tickers = ["████", "███", "█████████", "████", "████"]
+    mask_names = ["██████████████", "████████████", "██████████", "███████", "███████████████"]
+    scr_rows_html = []
+    for idx_c, item in enumerate(snap["top5_masked"]):
+        mt = mask_tickers[idx_c % len(mask_tickers)]
+        mn = mask_names[idx_c % len(mask_names)]
+        buf_s = f"+{item['dist_floor_pct']:.1f}".replace(".", ",") + " %" if er_da else f"+{item['dist_floor_pct']:.1f}%"
+        scr_rows_html.append(f"""
+            <tr class="border-b border-slate-100">
+                <td class="py-2.5 px-2.5 font-extrabold text-slate-400">#{item['rank']}</td>
+                <td class="py-2.5 px-2.5"><span class="inline-block px-2 py-0.5 rounded bg-slate-200 text-slate-500 font-mono text-xs select-none" style="filter:blur(4px);">{mt}</span></td>
+                <td class="py-2.5 px-2.5"><span class="inline-block text-slate-500 text-xs select-none" style="filter:blur(4px);">{mn}</span></td>
+                <td class="py-2.5 px-2.5 text-xs text-slate-600 whitespace-nowrap">{_esc(item['universe'])}</td>
+                <td class="py-2.5 px-2.5 text-xs font-semibold text-slate-700">{_esc(item['currency'])}</td>
+                <td class="py-2.5 px-2.5 text-xs font-semibold text-emerald-800 whitespace-nowrap"><span class="inline-block w-2 h-2 rounded-full bg-emerald-500 mr-1"></span>{_esc(item['sector'])}</td>
+                <td class="py-2.5 px-2.5 text-xs font-semibold text-slate-700 text-right whitespace-nowrap">{buf_s}</td>
+                <td class="py-2.5 px-2.5 text-xs font-bold text-emerald-700 text-right whitespace-nowrap">{_fmt_pct_ui(item['ret_4w'])}</td>
+                <td class="py-2.5 px-2.5 text-xs font-bold text-emerald-800 text-right whitespace-nowrap">{_fmt_pct_ui(item['ret_12w'])}</td>
+            </tr>""")
+    scr_table_rows = "".join(scr_rows_html)
+
+    recent_cards = []
+    for idx_w, rw in enumerate(snap["recent_weeks"][:3]):
+        sc = int(rw.get("score", 0))
+        lbl_t = (
+            ("Seneste fredag" if idx_w == 0 else (f"For {idx_w} uge siden" if idx_w == 1 else f"For {idx_w} uger siden"))
+            if er_da
+            else ("Latest Friday" if idx_w == 0 else (f"{idx_w} week ago" if idx_w == 1 else f"{idx_w} weeks ago"))
+        )
+        if sc == 3:
+            b_txt, b_c = ("Klar Himmel (3/3)" if er_da else "Clear Skies (3/3)"), "bg-emerald-100 text-emerald-900"
+        elif sc == 2:
+            b_txt, b_c = ("Skiftende Vejr (2/3)" if er_da else "Shifting Skies (2/3)"), "bg-amber-100 text-amber-900"
+        elif sc == 1:
+            b_txt, b_c = ("Stormvejr (1/3)" if er_da else "Stormy (1/3)"), "bg-orange-100 text-orange-900"
+        else:
+            b_txt, b_c = ("Orkanvarsel (0/3)" if er_da else "Severe Storm (0/3)"), "bg-rose-100 text-rose-900"
+        recent_cards.append(f"""
+            <div class="bg-[#faf8f5] rounded-2xl p-3.5 border border-slate-200 flex items-center justify-between gap-2">
+                <div>
+                    <div class="text-[11px] font-bold text-slate-500 uppercase">{_esc(lbl_t)}</div>
+                    <div class="text-xs font-semibold text-[#0f241d] mt-0.5">{_esc(rw.get('date', ''))}</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold {b_c} whitespace-nowrap">{_esc(b_txt)}</span>
+            </div>""")
+
+    if er_da:
+        tab5_nav_lbl = "Dansk Skatte-Kompas"
+        tab5_badge = "6.181 ISIN"
+        tab5_html = """
+            <div class="space-y-4">
+                <div>
+                    <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200 mb-1">Dansk Skatte-Kompas 2026</span>
+                    <h2 class="font-heading text-xl sm:text-2xl font-bold text-[#0f241d]">SKATs Positivliste 2026, VSO &amp; Holding ApS</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">Filtrér 36 kuraterede kerne-ETF'er efter kontotype, eller slå op i alle 6.181 ISIN-koder (inkl. de 777 fonde, der faldt ud af Positivlisten i 2026).</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="bg-[#faf8f5] rounded-2xl p-4 border border-slate-200">
+                        <div class="text-xs font-bold text-[#0f241d]">1. VSO &amp; Holding ApS</div>
+                        <p class="text-xs text-slate-600 mt-1">Kun 100 % akkumulerende UCITS ETF'er + lovlig EUR-kontanthavn uden privat hævning.</p>
+                    </div>
+                    <div class="bg-[#faf8f5] rounded-2xl p-4 border border-slate-200">
+                        <div class="text-xs font-bold text-[#0f241d]">2. ASK &amp; Positivlisten</div>
+                        <p class="text-xs text-slate-600 mt-1">Direkte advarsel hvis din fond er blandt de 777 udgåede fonde i 2026.</p>
+                    </div>
+                    <div class="bg-[#faf8f5] rounded-2xl p-4 border border-slate-200">
+                        <div class="text-xs font-bold text-[#0f241d]">3. Frie Midler &amp; Frikort</div>
+                        <p class="text-xs text-slate-600 mt-1">Akkumulerende ETF'er uden for Positivlisten til modregning i personfradrag (54.100 kr.).</p>
+                    </div>
+                </div>
+                <div class="relative border border-slate-200 rounded-2xl overflow-hidden bg-white">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead class="bg-[#faf8f5] border-b border-slate-200 text-[#0f241d]">
+                            <tr>
+                                <th class="py-2.5 px-3 font-bold">Ticker</th>
+                                <th class="py-2.5 px-3 font-bold">UCITS ETF</th>
+                                <th class="py-2.5 px-3 font-bold">ÅOP</th>
+                                <th class="py-2.5 px-3 font-bold">Dansk Skat 2026</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-slate-100">
+                                <td class="py-2.5 px-3 font-bold text-[#0f241d]">SXR8.DE</td>
+                                <td class="py-2.5 px-3 text-slate-700">iShares Core S&amp;P 500 UCITS ETF (Acc)</td>
+                                <td class="py-2.5 px-3 text-slate-600">0,07 %</td>
+                                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-semibold text-[11px]">Godkendt ASK · VSO &amp; Holding</span></td>
+                            </tr>
+                            <tr class="border-b border-slate-100">
+                                <td class="py-2.5 px-3 font-bold text-[#0f241d]">EUNL.DE</td>
+                                <td class="py-2.5 px-3 text-slate-700">iShares Core MSCI World UCITS ETF (Acc)</td>
+                                <td class="py-2.5 px-3 text-slate-600">0,20 %</td>
+                                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-semibold text-[11px]">Godkendt ASK · VSO &amp; Holding</span></td>
+                            </tr>
+                            <tr class="border-b border-slate-100">
+                                <td class="py-2.5 px-3"><span class="text-slate-400 font-mono select-none" style="filter:blur(4px);">IE00██████</span></td>
+                                <td class="py-2.5 px-3"><span class="text-slate-400 select-none" style="filter:blur(4px);">██████████████████████ UCITS ETF</span></td>
+                                <td class="py-2.5 px-3 text-slate-500">0,15 %</td>
+                                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-900 font-semibold text-[11px]">Udgået i 2026 (Ej ASK)</span></td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-3"><span class="text-slate-400 font-mono select-none" style="filter:blur(4px);">LU02██████</span></td>
+                                <td class="py-2.5 px-3"><span class="text-slate-400 select-none" style="filter:blur(4px);">████████████████████ Acc</span></td>
+                                <td class="py-2.5 px-3 text-slate-500">0,12 %</td>
+                                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-900 font-semibold text-[11px]">Udgået i 2026 (Ej ASK)</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="p-4 bg-[#faf8f5] border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-xs font-semibold text-slate-700">Søg i alle 6.181 ISIN-koder og 777 udgåede fonde i 2026 gratis i 30 dage.</span>
+                        <button type="button" onclick="focusWtcTrialForm('tax_teaser_da')" class="px-4 py-2 rounded-xl bg-[#d97706] hover:bg-[#b45309] text-white font-bold text-xs cursor-pointer">Lås hele Skatte-Kompasset op &rarr;</button>
+                    </div>
+                </div>
+            </div>"""
+    else:
+        tab5_nav_lbl = "Sector Compass"
+        tab5_badge = "11 Sectors"
+        up_pills = "".join(f'<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold">{_esc(s)}</span>' for s in snap["sectors_up"])
+        dn_pills = "".join(f'<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-900 text-xs font-bold">{_esc(s)}</span>' for s in snap["sectors_down"])
+        tab5_html = f"""
+            <div class="space-y-4">
+                <div>
+                    <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-200 mb-1">Global Sector Compass • {_esc(snap['as_of_date'])}</span>
+                    <h2 class="font-heading text-xl sm:text-2xl font-bold text-[#0f241d]">Weekly Sector Rotation (US &amp; European UCITS)</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">See which of the 11 major market sectors are in a confirmed weekly uptrend vs. cooling off—complete with matching European UCITS tickers and Weekly Safety Floors.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-[#faf8f5] rounded-2xl p-4 border border-emerald-200">
+                        <div class="text-xs font-bold text-emerald-900 uppercase mb-2.5">Sectors in Weekly Uptrend ({len(snap['sectors_up'])})</div>
+                        <div class="flex flex-wrap gap-1.5">{up_pills}</div>
+                    </div>
+                    <div class="bg-[#faf8f5] rounded-2xl p-4 border border-rose-200">
+                        <div class="text-xs font-bold text-rose-900 uppercase mb-2.5">Sectors Below Core Trend ({len(snap['sectors_down'])})</div>
+                        <div class="flex flex-wrap gap-1.5">{dn_pills}</div>
+                    </div>
+                </div>
+                <div class="p-4 bg-[#faf8f5] rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <span class="text-xs font-semibold text-slate-700">Inspect exact Weekly Safety Floors, 4W/12W momentum, and UCITS alternatives inside the Cockpit.</span>
+                    <button type="button" onclick="focusWtcTrialForm('sector_teaser_en')" class="px-4 py-2 rounded-xl bg-[#d97706] hover:bg-[#b45309] text-white font-bold text-xs cursor-pointer">Unlock Full Sector Compass &rarr;</button>
+                </div>
+            </div>"""
 
     cfo_callout = ""
     if h.get("cfo_memo_show"):
         cfo_callout = f"""
-    <section id="cfo-eftersyn-callout" class="py-4 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section id="cfo-eftersyn-callout" class="py-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <aside class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#0f241d] border-l-[6px] border-l-[#d97706] shadow-md">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 <div class="space-y-2 max-w-4xl">
@@ -1857,7 +2154,6 @@ def build_home_page(c: dict, public_brief_html: str) -> str:
         </aside>
     </section>"""
 
-    # Public brief block kept on EN homepage so alert_mailer.py auto-sync keeps working
     brief_block = public_brief_html if lang == "en" else ""
 
     faqs_html = "".join(
@@ -1874,202 +2170,787 @@ def build_home_page(c: dict, public_brief_html: str) -> str:
         for i, item in enumerate(h["faqs"], 1)
     )
 
+    ui = {
+        "nav_overview": "Overblik & Afkast" if er_da else "Overview & Returns",
+        "nav_weather": "Markedsvejr" if er_da else "Market Weather",
+        "nav_screener": "Trend Screener",
+        "nav_xray": "Aktieanalyse" if er_da else "Stock Analysis",
+        "nav_tax": tab5_nav_lbl,
+        "nav_watch": "Portefølje-Vagt" if er_da else "Watchlist",
+        "hero_kicker": "LIVE REPLAY • 2022–2026",
+        "hero_h1": (
+            "Find ugens stærkeste trends — med automatisk sikkerhedsgrænse og krak-bremse."
+            if er_da
+            else "Spot weekly market leaders — with built-in safety floors and crash protection."
+        ),
+        "hero_sub": (
+            "Se hvordan Trend Screeneren (5 pladser · maks. 2 pr. sektor) klarer sig mod S&P 500, og hvordan 19-års makromodellen slår en klassisk 60/40-portefølje med langt lavere fald."
+            if er_da
+            else "Watch the Weekly Trend Screener (5 slots · max 2/sector) vs. S&P 500, or switch to the 19-year global defense model vs. a classic 60/40 portfolio."
+        ),
+        "trk_sp500": "US 5 pladser (≤2/sek.) vs. S&P 500" if er_da else "US 5 Slots (≤2/sec) vs. S&P 500",
+        "trk_19y": "19 års Makro-model vs. 60/40" if er_da else "19-Year Macro Model vs. 60/40",
+        "trk_eur": "EUR UCITS ETF (5 pladser)" if er_da else "EUR UCITS ETF (5 Slots)",
+        "btn_pause": "Pause",
+        "btn_play": "Afspil" if er_da else "Play",
+        "audit_link": "Se komplet 2022–2026 handelslog & CSV →" if er_da else "Inspect full 2022–2026 trade log & CSV →",
+        "audit_href": f"{c['screener_href']}#audit-replay",
+        "right_h": "Prøv hele cockpittet gratis i 30 dage" if er_da else "Try the full cockpit free for 30 days",
+        "right_sub": (
+            "Indtast din e-mail og få øjeblikkelig adgang til både WTC Core og Pro — uden kreditkort."
+            if er_da
+            else "Enter your email for instant access to both WTC Core and Pro — no credit card required."
+        ),
+        "right_b1": (
+            "Ugens stærkeste aktier & ETF'er hver fredag kl. 23:00"
+            if er_da
+            else "Weekly top stocks & UCITS ETFs every Friday 23:00 CET"
+        ),
+        "right_b2": (
+            "Automatisk sikkerhedsgrænse på dine egne papirer"
+            if er_da
+            else "Trailing Weekly Safety Floor on your own holdings"
+        ),
+        "right_b3": (
+            "3 makrosensorer der bremser nye køb i stormvejr"
+            if er_da
+            else "3 macro checks that pause new buys in market storms"
+        ),
+        "right_ph": "navn@eksempel.dk" if er_da else "name@company.com",
+        "right_btn": "Start 30 dages gratis prøve →" if er_da else "Start 30-day free trial →",
+        "right_trust": (
+            "Intet kreditkort · Ingen automatisk binding · Pengene bliver altid i egen bank"
+            if er_da
+            else "No credit card · Zero auto-billing · Funds always stay in your own bank"
+        ),
+        "right_signin": "Har du allerede en konto? Log ind →" if er_da else "Already have an account? Sign in →",
+        "founder_t": "Henrik Stæhr-Olsen",
+        "founder_r": "Stifter · Tidl. CFO i Giga A/S" if er_da else "Founder · Former CFO, Giga A/S",
+        "founder_q": (
+            "\"Bygget til min egen opsparing efter salget til Intel — for at have en kold, objektiv bremsepedal i stormvejr.\""
+            if er_da
+            else "\"Built for my own capital after the Intel acquisition — to have a calm, objective exit plan in market storms.\""
+        ),
+        "weather_btn": "Se alle 3 tjek →" if er_da else "View all 3 checks →",
+        "scr_title": f"Fredagens Trend Screener ({snap['as_of_date']})" if er_da else f"Friday Trend Screener ({snap['as_of_date']})",
+        "scr_sub": (
+            f"{snap['passed_count']} af {snap['scanned_count']} likvide papirer bestod ugens 4 hårde krav. Herunder ses Top 5 (maks. 2 pr. sektor) — tickers og navne låses op med din 30-dages gratis prøve."
+            if er_da
+            else f"{snap['passed_count']} of {snap['scanned_count']} liquid instruments passed all 4 weekly checks. Below are the Top 5 (max 2 per sector) — tickers and names unlock inside your 30-day free trial."
+        ),
+        "scr_unlock_btn": "Lås ugens Top 5 op gratis i 30 dage →" if er_da else "Unlock this week's Top 5 free for 30 days →",
+        "wl_title": "Min Portefølje-Vagt & Fredags-Overvågning" if er_da else "My Portfolio Watchlist & Friday Safety Floor Alerts",
+        "wl_sub": (
+            "Gem dine egne aktier og ETF'er i privat depot, pension, ASK, VSO eller Holding ApS — og få automatisk besked fredag kl. 23:00, hvis et papir bryder sin sikkerhedsgrænse."
+            if er_da
+            else "Track your own stocks and ETFs across personal, pension, tax-advantaged, or company accounts — with automatic Friday 23:00 CET alerts if a holding breaks its safety floor."
+        ),
+        "wl_btn": "Opret din Portefølje-Vagt gratis i 30 dage →" if er_da else "Create your Watchlist free for 30 days →",
+    }
+
     body = f"""
-    <!-- HERO -->
-    <section class="py-10 sm:py-14 lg:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div class="text-center max-w-4xl mx-auto">
-            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider mb-5 border border-amber-300/70">
-                {_esc(h['hero_badge'])}
-            </span>
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0f241d] leading-tight mb-5">
-                {_esc(h['hero_h1'])}
-            </h1>
-            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl mx-auto mb-7">
-                {_esc(h['hero_sub'])}
-            </p>
-
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-3">
-                <a href="{trial_hero_url}" data-cta-id="hero_trial_{lang}" class="w-full sm:w-auto inline-flex items-center justify-center bg-[#d97706] hover:bg-[#b45309] text-white px-7 py-4 rounded-2xl font-bold text-base shadow-lg transition-all">
-                    {_esc(h['hero_cta_primary'])}
-                </a>
-                <a href="{c['screener_href']}" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-4 rounded-2xl border-2 border-[#0f241d] bg-white hover:bg-slate-50 text-[#0f241d] font-bold text-sm transition-colors">
-                    {_esc(h['hero_cta_secondary'])}
-                </a>
-            </div>
-            <p class="text-xs text-slate-500 font-medium">{_esc(h['hero_trust'])}</p>
-
-            <!-- 1 FREE INSTANT X-RAY WIDGET -->
-            <div class="mt-8 max-w-2xl mx-auto bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#d97706]/80 shadow-md text-left">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-[#0f241d] flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                        {_esc(h['xray_badge'])}
-                    </span>
-                    <span class="text-[11px] font-semibold text-amber-900 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
-                        {_esc(h['xray_sub_badge'])}
-                    </span>
-                </div>
-                <form onsubmit="handleFreeXrayLookup(event)" class="flex flex-col sm:flex-row gap-2.5">
-                    <input type="text" id="freeXrayInput" maxlength="32" placeholder="{_esc(h['xray_placeholder'])}" class="flex-1 px-4 py-3 rounded-xl border border-slate-300 bg-[#faf8f5] text-[#0f241d] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0f241d]" required />
-                    <button type="submit" class="px-6 py-3 rounded-xl bg-[#0f241d] hover:bg-[#17362c] text-white font-bold text-sm border border-[#d97706] shrink-0 cursor-pointer">
-                        {_esc(h['xray_btn'])}
-                    </button>
-                </form>
-                <div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
-                    <span class="font-semibold text-slate-600 mr-1">{_esc(h['xray_try'])}</span>
-                    <button type="button" onclick="triggerQuickXray('SXR8.DE')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-50 font-semibold text-slate-700 cursor-pointer">SXR8.DE</button>
-                    <button type="button" onclick="triggerQuickXray('NVDA')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-50 font-semibold text-slate-700 cursor-pointer">NVDA</button>
-                    <button type="button" onclick="triggerQuickXray('NOVO-B.CO')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-50 font-semibold text-slate-700 cursor-pointer">NOVO-B.CO</button>
-                    <button type="button" onclick="triggerQuickXray('IE00B5BMR087')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-50 font-semibold text-slate-700 cursor-pointer">IE00B5BMR087</button>
-                </div>
-            </div>
+    <!-- 3-COLUMN LIVE INTERACTIVE PREVIEW SHELL -->
+    <section id="cockpit-preview" class="py-5 sm:py-7 px-3 sm:px-6 lg:px-8 max-w-[1400px] mx-auto">
+        <!-- Mobile horizontal tab bar -->
+        <div class="flex lg:hidden items-center gap-1.5 overflow-x-auto pb-3 mb-3">
+            <button type="button" onclick="wtcSwitchHomeTab('overview')" data-htab="overview" class="wtc-htab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0f241d] text-white cursor-pointer">{_esc(ui['nav_overview'])}</button>
+            <button type="button" onclick="wtcSwitchHomeTab('weather')" data-htab="weather" class="wtc-htab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 cursor-pointer">{_esc(ui['nav_weather'])}</button>
+            <button type="button" onclick="wtcSwitchHomeTab('screener')" data-htab="screener" class="wtc-htab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 cursor-pointer">{_esc(ui['nav_screener'])} (Pro)</button>
+            <button type="button" onclick="wtcSwitchHomeTab('xray')" data-htab="xray" class="wtc-htab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 cursor-pointer">{_esc(ui['nav_xray'])}</button>
+            <button type="button" onclick="wtcSwitchHomeTab('tax')" data-htab="tax" class="wtc-htab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 cursor-pointer">{_esc(ui['nav_tax'])}</button>
+            <button type="button" onclick="wtcSwitchHomeTab('watchlist')" data-htab="watchlist" class="wtc-htab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 cursor-pointer">{_esc(ui['nav_watch'])}</button>
         </div>
-    </section>
 
-    <!-- TWO-ENGINE ARCHITECTURE (DEFENSE + TREND SCREENER) -->
-    <section id="two-engines" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-10">
-            <span class="text-xs font-bold text-[#d97706] uppercase tracking-wider block mb-2">{_esc(h['pillars_kicker'])}</span>
-            <h2 class="text-3xl sm:text-4xl font-bold text-[#0f241d] mb-3">{_esc(h['pillars_h2'])}</h2>
-            <p class="text-sm sm:text-base text-slate-600">{_esc(h['pillars_sub'])}</p>
-        </div>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
-            <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
-                <div>
-                    <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 mb-4">{_esc(h['pillar_1_tag'])}</span>
-                    <h3 class="font-heading text-2xl font-bold text-[#0f241d] mb-3">{_esc(h['pillar_1_title'])}</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed mb-5">{_esc(h['pillar_1_body'])}</p>
-                    <ul class="space-y-2.5 text-sm text-slate-700 mb-6">{p1_bullets}</ul>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <!-- LEFT COLUMN: VISIBLE COCKPIT TOOLKIT (DESKTOP) -->
+            <aside class="hidden lg:block lg:col-span-2 sticky top-24 space-y-1.5">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-3 mb-2">
+                    {'Cockpit-forhåndsvisning' if er_da else 'Cockpit Preview'}
                 </div>
-                <a href="{h['pillar_1_link_href']}" class="text-sm font-bold text-[#0f241d] hover:text-[#d97706] transition-colors">{_esc(h['pillar_1_link_text'])}</a>
-            </div>
-            <div class="bg-white rounded-3xl p-8 border-2 border-[#d97706] shadow-md flex flex-col justify-between">
-                <div>
-                    <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 mb-4">{_esc(h['pillar_2_tag'])}</span>
-                    <h3 class="font-heading text-2xl font-bold text-[#0f241d] mb-3">{_esc(h['pillar_2_title'])}</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed mb-5">{_esc(h['pillar_2_body'])}</p>
-                    <ul class="space-y-2.5 text-sm text-slate-700 mb-6">{p2_bullets}</ul>
+                <button type="button" onclick="wtcSwitchHomeTab('overview')" data-htab="overview" class="wtc-htab-side w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold bg-[#0f241d] text-white shadow-sm transition-all cursor-pointer text-left">
+                    <span>{_esc(ui['nav_overview'])}</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                </button>
+                <button type="button" onclick="wtcSwitchHomeTab('weather')" data-htab="weather" class="wtc-htab-side w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-white hover:shadow-sm transition-all cursor-pointer text-left">
+                    <span>{_esc(ui['nav_weather'])}</span>
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-900">{score}/3</span>
+                </button>
+                <button type="button" onclick="wtcSwitchHomeTab('screener')" data-htab="screener" class="wtc-htab-side w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-white hover:shadow-sm transition-all cursor-pointer text-left">
+                    <span>{_esc(ui['nav_screener'])}</span>
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-900">Pro</span>
+                </button>
+                <button type="button" onclick="wtcSwitchHomeTab('xray')" data-htab="xray" class="wtc-htab-side w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-white hover:shadow-sm transition-all cursor-pointer text-left">
+                    <span>{_esc(ui['nav_xray'])}</span>
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600">{'1 gratis' if er_da else '1 free'}</span>
+                </button>
+                <button type="button" onclick="wtcSwitchHomeTab('tax')" data-htab="tax" class="wtc-htab-side w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-white hover:shadow-sm transition-all cursor-pointer text-left">
+                    <span>{_esc(ui['nav_tax'])}</span>
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-500">{_esc(tab5_badge)}</span>
+                </button>
+                <button type="button" onclick="wtcSwitchHomeTab('watchlist')" data-htab="watchlist" class="wtc-htab-side w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-white hover:shadow-sm transition-all cursor-pointer text-left">
+                    <span>{_esc(ui['nav_watch'])}</span>
+                    <span class="text-[11px] text-slate-400 font-bold">{'Låst' if er_da else 'Locked'}</span>
+                </button>
+
+                <div class="pt-4 mt-4 border-t border-slate-200 px-3 space-y-2 text-[11px] text-slate-500">
+                    <div class="font-bold text-[#0f241d]">{'Opdateres hver fredag' if er_da else 'Updated every Friday'}</div>
+                    <div>{'Kl. 23:00 CET efter US børsluk — 5 min. weekendrutine.' if er_da else '23:00 CET after US close — 5-min weekend check.'}</div>
                 </div>
-                <a href="{h['pillar_2_link_href']}" class="text-sm font-bold text-[#d97706] hover:text-[#b45309] transition-colors">{_esc(h['pillar_2_link_text'])}</a>
-            </div>
+            </aside>
+
+            <!-- CENTER COLUMN: LIVE INTERACTIVE STAGE -->
+            <main class="lg:col-span-7 order-2 lg:order-1 space-y-4">
+
+                <!-- TAB 1: OVERVIEW & LOOPING FOMO CHART -->
+                <div id="wtcPanel_overview" class="wtc-hpanel space-y-4">
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 text-[11px] font-extrabold uppercase tracking-wider">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                {_esc(ui['hero_kicker'])}
+                            </span>
+                            <a href="{ui['audit_href']}" class="text-xs font-bold text-[#d97706] hover:underline">{_esc(ui['audit_link'])}</a>
+                        </div>
+                        <h1 class="font-heading text-2xl sm:text-3xl font-bold text-[#0f241d] leading-tight mb-1.5">
+                            {_esc(ui['hero_h1'])}
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                            {_esc(ui['hero_sub'])}
+                        </p>
+
+                        <!-- TRACK SWITCHER -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div class="inline-flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                                <button type="button" id="wtcFomoBtn_sp500_5" onclick="wtcSelectFomoMode('sp500_5')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0f241d] text-white cursor-pointer">{_esc(ui['trk_sp500'])}</button>
+                                <button type="button" id="wtcFomoBtn_macro_19y" onclick="wtcSelectFomoMode('macro_19y')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#0f241d] cursor-pointer">{_esc(ui['trk_19y'])}</button>
+                                <button type="button" id="wtcFomoBtn_eur_etf_5" onclick="wtcSelectFomoMode('eur_etf_5')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#0f241d] cursor-pointer">{_esc(ui['trk_eur'])}</button>
+                            </div>
+                            <button type="button" id="wtcFomoPlayBtn" onclick="wtcToggleFomoPlay()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-[#0f241d] cursor-pointer">
+                                {_esc(ui['btn_pause'])}
+                            </button>
+                        </div>
+
+                        <!-- MODE A & C: LIVE LOOPING CANVAS -->
+                        <div id="wtcFomoReplayWrap">
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3">
+                                <div class="bg-[#faf8f5] rounded-2xl p-3 border border-slate-200">
+                                    <div class="text-[10px] font-bold uppercase text-slate-500">{'Periode' if er_da else 'Date'}</div>
+                                    <div id="wtcFomoDate" class="text-base sm:text-lg font-bold text-[#0f241d] mt-0.5">2026-12-21</div>
+                                    <div id="wtcFomoWeek" class="text-[10px] font-semibold text-slate-500">2022–2026</div>
+                                </div>
+                                <div class="bg-emerald-50 rounded-2xl p-3 border border-emerald-200">
+                                    <div class="text-[10px] font-bold uppercase text-emerald-900">WTC Model</div>
+                                    <div id="wtcFomoWtc" class="text-base sm:text-lg font-bold text-emerald-800 mt-0.5">{'+205,4 %' if er_da else '+205.4%'}</div>
+                                    <div id="wtcFomoWtcDd" class="text-[10px] font-semibold text-emerald-900">{'Max DD -19,0 %' if er_da else 'Max DD -19.0%'}</div>
+                                </div>
+                                <div class="bg-[#faf8f5] rounded-2xl p-3 border border-slate-200">
+                                    <div class="text-[10px] font-bold uppercase text-slate-500">S&amp;P 500 (SPY)</div>
+                                    <div id="wtcFomoSpy" class="text-base sm:text-lg font-bold text-slate-800 mt-0.5">{'+67,1 %' if er_da else '+67.1%'}</div>
+                                    <div id="wtcFomoSpyDd" class="text-[10px] font-semibold text-slate-500">{'Max DD -22,5 %' if er_da else 'Max DD -22.5%'}</div>
+                                </div>
+                                <div class="bg-[#faf8f5] rounded-2xl p-3 border border-slate-200">
+                                    <div class="text-[10px] font-bold uppercase text-slate-500">{'Markedsvejr' if er_da else 'Market Weather'}</div>
+                                    <div id="wtcFomoWeather" class="text-xs sm:text-sm font-bold text-[#0f241d] mt-1">{'Klar Himmel' if er_da else 'Clear Skies'}</div>
+                                    <div id="wtcFomoExp" class="text-[10px] font-semibold text-slate-600">{'80 % aktier' if er_da else '80% equities'}</div>
+                                </div>
+                            </div>
+
+                            <div class="bg-[#faf8f5] rounded-2xl p-2.5 border border-slate-200">
+                                <canvas id="wtcFomoCanvas" class="w-full block rounded-xl bg-white" style="height:265px;"></canvas>
+                                <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] font-semibold text-slate-500 px-1 pt-2">
+                                    <span>{'Markedsvejr & Investeringsgrad (synkroniseret)' if er_da else 'Market Weather & Equity Exposure (synchronized)'}</span>
+                                    <div class="flex items-center gap-3">
+                                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span>100%</span>
+                                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span>70%</span>
+                                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-orange-500 inline-block"></span>30%</span>
+                                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span>{'0% kontant læ' if er_da else '0% cash'}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-2.5 leading-relaxed">
+                                {'Dokumenteret uge-for-uge simulering (2022–2026) inkl. 0,10 % handelsfriktion pr. handel og 0 % kontantrente. Historiske simuleringer er ingen garanti for fremtidige afkast.' if er_da else 'Audited week-by-week simulation (2022–2026) with 0.10% friction per trade and 0% cash yield. Simulated results do not guarantee future performance.'}
+                            </p>
+                        </div>
+
+                        <!-- MODE B: 19-YEAR GLOBAL 7-ETF BACKTEST VS. 60/40 PORTFOLIO -->
+                        <div id="wtcFomoMacroWrap" class="hidden space-y-3">
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                <div class="bg-emerald-50 rounded-2xl p-3 border border-emerald-200">
+                                    <div class="text-[10px] font-bold uppercase text-emerald-900">WTC (2007–2026)</div>
+                                    <div class="text-lg font-bold text-emerald-800 mt-0.5">{'+258,0 %' if er_da else '+258.0%'}</div>
+                                    <div class="text-[10px] font-semibold text-emerald-900">{'Max DD -23,7 %' if er_da else 'Max DD -23.7%'}</div>
+                                </div>
+                                <div class="bg-[#faf8f5] rounded-2xl p-3 border border-slate-200">
+                                    <div class="text-[10px] font-bold uppercase text-slate-500">{'Klassisk 60/40' if er_da else 'Static 60/40'}</div>
+                                    <div class="text-lg font-bold text-slate-800 mt-0.5">{'+143,2 %' if er_da else '+143.2%'}</div>
+                                    <div class="text-[10px] font-semibold text-rose-700">{'Max DD -36,1 %' if er_da else 'Max DD -36.1%'}</div>
+                                </div>
+                                <div class="bg-[#faf8f5] rounded-2xl p-3 border border-slate-200">
+                                    <div class="text-[10px] font-bold uppercase text-slate-500">{'Klassisk 50/50' if er_da else 'Static 50/50'}</div>
+                                    <div class="text-lg font-bold text-slate-800 mt-0.5">{'+119,0 %' if er_da else '+119.0%'}</div>
+                                    <div class="text-[10px] font-semibold text-rose-700">{'Max DD -29,9 %' if er_da else 'Max DD -29.9%'}</div>
+                                </div>
+                                <div class="bg-[#faf8f5] rounded-2xl p-3 border border-slate-200">
+                                    <div class="text-[10px] font-bold uppercase text-slate-500">{'100 % Globale Aktier' if er_da else '100% Global ETFs'}</div>
+                                    <div class="text-lg font-bold text-slate-800 mt-0.5">{'+241,6 %' if er_da else '+241.6%'}</div>
+                                    <div class="text-[10px] font-semibold text-rose-700">{'Max DD -57,4 %' if er_da else 'Max DD -57.4%'}</div>
+                                </div>
+                            </div>
+                            <div class="bg-[#faf8f5] rounded-2xl p-2.5 border border-slate-200">
+                                <img src="/wtc_7_portfolio_2007_2026.png" alt="Wealth Trend Compass 19-Year Backtest vs 60/40" class="w-full h-auto rounded-xl object-contain" />
+                            </div>
+                            <p class="text-[11px] text-slate-500 leading-relaxed">
+                                {'19-års backtest (2007–2026) på en ligevægtet global 7-ETF portefølje: WTC slår en klassisk 60/40-portefølje med +114,8 %-point og skærer nedturen fra -36,1 % ned til -23,7 % (og mod -57,4 % for 100 % aktier). Ærligt forbehold: Modellen er bygget til kapitalbevaring i dybe kriser og slår ikke ren US S&P 500/Nasdaq Buy & Hold over 19 år.' if er_da else '19-year backtest (2007–2026) on an equal-weighted global 7-ETF portfolio: WTC outperforms a classic 60/40 benchmark by +114.8 pp while cutting max drawdown from -36.1% to -23.7% (vs. -57.4% for 100% global equities). Honest scope: designed for crisis protection across global assets, not to beat pure US S&P 500/Nasdaq Buy & Hold.'}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- LIVE FRIDAY MARKET WEATHER STRIP -->
+                    <div class="rounded-2xl p-4 border-2 {w_cls} flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <span class="w-3 h-3 rounded-full {w_dot} mt-1.5 shrink-0"></span>
+                            <div>
+                                <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wide">
+                                    {'MARKEDSVEJR' if er_da else 'MARKET WEATHER'} ({_esc(snap['as_of_date'])}): {_esc(w_title)}
+                                </div>
+                                <div class="text-xs opacity-90 mt-0.5">{_esc(w_summary_line)}</div>
+                            </div>
+                        </div>
+                        <button type="button" onclick="wtcSwitchHomeTab('weather')" class="px-3.5 py-2 rounded-xl bg-white text-[#0f241d] font-bold text-xs border border-slate-300 hover:border-[#0f241d] shadow-sm cursor-pointer whitespace-nowrap">
+                            {_esc(ui['weather_btn'])}
+                        </button>
+                    </div>
+
+                    <!-- COMPACT 2 LIFELINES STRIP -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">{_esc(h['pillar_1_tag'])}</span>
+                            <h3 class="font-heading text-lg font-bold text-[#0f241d] mt-2 mb-1">{_esc(h['pillar_1_title'])}</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">{_esc(h['pillar_1_body'])}</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-900 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">{_esc(h['pillar_2_tag'])}</span>
+                            <h3 class="font-heading text-lg font-bold text-[#0f241d] mt-2 mb-1">{_esc(h['pillar_2_title'])}</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">{_esc(h['pillar_2_body'])}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: MARKET WEATHER (OPEN — PLAIN LANGUAGE ONLY) -->
+                <div id="wtcPanel_weather" class="wtc-hpanel hidden bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+                    <div class="rounded-2xl p-5 border-2 {w_cls}">
+                        <div class="text-[11px] font-bold uppercase opacity-75">{'Seneste fredagsluk' if er_da else 'Latest Friday Close'}: {_esc(snap['as_of_date'])}</div>
+                        <h2 class="font-heading text-xl sm:text-2xl font-bold mt-0.5">{_esc(w_title)}</h2>
+                        <p class="text-xs sm:text-sm font-medium mt-1 opacity-90">{_esc(w_posture)}</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                        <div class="bg-[#faf8f5] rounded-2xl p-4 border border-slate-200">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold text-[#0f241d]">{'1. Kreditmarkedet' if er_da else '1. Corporate Debt'}</span>
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold {chk1_cls}">{_esc(chk1_lbl)}</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">{'Måler om obligationsmarkedet trygt låner ud til virksomheder, eller om kapitalen søger i sikre statsobligationer.' if er_da else 'Measures whether bond markets lend freely to businesses or retreat into safe government bonds.'}</p>
+                        </div>
+                        <div class="bg-[#faf8f5] rounded-2xl p-4 border border-slate-200">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold text-[#0f241d]">{'2. Markedsbredde' if er_da else '2. Market Breadth'}</span>
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold {chk2_cls}">{_esc(chk2_lbl)}</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">{'Tjekker om optrenden bæres bredt af mange sektorer, eller kun holdes oppe af få store selskaber.' if er_da else 'Checks if the market trend is supported broadly across sectors rather than just a few mega-caps.'}</p>
+                        </div>
+                        <div class="bg-[#faf8f5] rounded-2xl p-4 border border-slate-200">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold text-[#0f241d]">{'3. Krak-forsikring' if er_da else '3. Crash Insurance'}</span>
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold {chk3_cls}">{_esc(chk3_lbl)}</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">{'Registrerer om store investorer pludselig betaler overpris for kortsigtet forsikring mod kursfald.' if er_da else 'Detects if large institutional funds suddenly pay a premium for urgent short-term crash protection.'}</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">{'Seneste udvikling (uge for uge)' if er_da else 'Recent Weekly Progression'}</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">{''.join(recent_cards)}</div>
+                    </div>
+
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">{'Modelreference pr. kontotype' if er_da else 'Impersonal Model Reference by Account Type'}</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                            <div class="bg-white rounded-2xl p-3.5 border border-slate-200">
+                                <div class="font-bold text-[#0f241d]">{'Firma- & Privatpension' if er_da else 'Company & Private Pensions'}</div>
+                                <div class="text-slate-600 mt-1">{_esc(w_pen)}</div>
+                            </div>
+                            <div class="bg-white rounded-2xl p-3.5 border border-slate-200">
+                                <div class="font-bold text-[#0f241d]">{'Bankpuljer' if er_da else 'Managed Bank Pools'}</div>
+                                <div class="text-slate-600 mt-1">{_esc(w_pool)}</div>
+                            </div>
+                            <div class="bg-white rounded-2xl p-3.5 border border-slate-200">
+                                <div class="font-bold text-[#0f241d]">{'Selvkørende ETF-depot' if er_da else 'Self-Directed ETFs'}</div>
+                                <div class="text-slate-600 mt-1">{_esc(w_etf)}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: TREND SCREENER TEASER (BLURRED TICKERS/NAMES) -->
+                <div id="wtcPanel_screener" class="wtc-hpanel hidden bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div>
+                        <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200 mb-1">WTC Pro • Trend Screener</span>
+                        <h2 class="font-heading text-xl sm:text-2xl font-bold text-[#0f241d]">{_esc(ui['scr_title'])}</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">{_esc(ui['scr_sub'])}</p>
+                    </div>
+
+                    <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead class="bg-[#faf8f5] border-b border-slate-200 text-[#0f241d]">
+                                <tr>
+                                    <th class="py-2.5 px-2.5 font-bold">#</th>
+                                    <th class="py-2.5 px-2.5 font-bold">Ticker</th>
+                                    <th class="py-2.5 px-2.5 font-bold">{'Navn' if er_da else 'Name'}</th>
+                                    <th class="py-2.5 px-2.5 font-bold">{'Univers' if er_da else 'Universe'}</th>
+                                    <th class="py-2.5 px-2.5 font-bold">{'Valuta' if er_da else 'Curr.'}</th>
+                                    <th class="py-2.5 px-2.5 font-bold">{'Sektor' if er_da else 'Sector'}</th>
+                                    <th class="py-2.5 px-2.5 font-bold text-right">{'Gulv-afstand' if er_da else 'Floor Buffer'}</th>
+                                    <th class="py-2.5 px-2.5 font-bold text-right">{'4U %' if er_da else '4W %'}</th>
+                                    <th class="py-2.5 px-2.5 font-bold text-right">{'12U %' if er_da else '12W %'}</th>
+                                </tr>
+                            </thead>
+                            <tbody>{scr_table_rows}</tbody>
+                        </table>
+                    </div>
+
+                    <div class="bg-[#0f241d] text-white rounded-2xl p-4 sm:p-5 border border-[#d97706] flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <div class="text-sm font-bold">{'Vil du se de 5 navne, uge-grafer og sikkerhedsgrænser?' if er_da else 'Want to reveal all 5 tickers, weekly charts & safety floors?'}</div>
+                            <div class="text-xs text-emerald-100/80 mt-0.5">{'Inkluderet i din 30 dages gratis WTC Pro-prøve — intet kreditkort.' if er_da else 'Included in your 30-day free WTC Pro trial — no credit card required.'}</div>
+                        </div>
+                        <button type="button" onclick="focusWtcTrialForm('screener_teaser_{lang}')" class="px-5 py-2.5 rounded-xl bg-[#d97706] hover:bg-[#b45309] text-white font-bold text-xs sm:text-sm cursor-pointer whitespace-nowrap">
+                            {_esc(ui['scr_unlock_btn'])}
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 4: STOCK ANALYSIS (1 FREE INSTANT X-RAY) -->
+                <div id="wtcPanel_xray" class="wtc-hpanel hidden bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div>
+                        <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 mb-1">{_esc(h['xray_badge'])}</span>
+                        <h2 class="font-heading text-xl sm:text-2xl font-bold text-[#0f241d]">{'Tjek sikkerhedsgrænsen på din egen aktie eller ETF' if er_da else 'Check the Weekly Safety Floor on Any Stock or ETF'}</h2>
+                    </div>
+
+                    <form onsubmit="handleFreeXrayLookup(event)" class="flex flex-col sm:flex-row gap-2.5">
+                        <input type="text" id="freeXrayInput" maxlength="32" placeholder="{_esc(h['xray_placeholder'])}" class="flex-1 px-4 py-3 rounded-xl border border-slate-300 bg-[#faf8f5] text-[#0f241d] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0f241d]" required />
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-[#0f241d] hover:bg-[#17362c] text-white font-bold text-sm border border-[#d97706] shrink-0 cursor-pointer">
+                            {_esc(h['xray_btn'])}
+                        </button>
+                    </form>
+
+                    <div class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+                        <span class="font-semibold text-slate-600 mr-1">{_esc(h['xray_try'])}</span>
+                        <button type="button" onclick="triggerQuickXray('SXR8.DE')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-50 font-semibold text-slate-700 cursor-pointer">SXR8.DE</button>
+                        <button type="button" onclick="triggerQuickXray('NVDA')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-50 font-semibold text-slate-700 cursor-pointer">NVDA</button>
+                        <button type="button" onclick="triggerQuickXray('NOVO-B.CO')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-50 font-semibold text-slate-700 cursor-pointer">NOVO-B.CO</button>
+                        <button type="button" onclick="triggerQuickXray('IE00B5BMR087')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-50 font-semibold text-slate-700 cursor-pointer">IE00B5BMR087</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                        <div class="bg-[#faf8f5] rounded-2xl p-4 border border-slate-200">
+                            <div class="text-xs font-bold text-[#0f241d]">{'1. Ugentlig sikkerhedsgrænse' if er_da else '1. Weekly Safety Floor'}</div>
+                            <p class="text-xs text-slate-600 mt-1">{'Rød stiplet linje der kun flytter sig opad i en optrend. Et fredagsluk under linjen viser, at trenden er brudt.' if er_da else 'Dashed red line that only ratchets upward in an uptrend. A Friday close below signals a broken trend.'}</p>
+                        </div>
+                        <div class="bg-[#faf8f5] rounded-2xl p-4 border border-slate-200">
+                            <div class="text-xs font-bold text-[#0f241d]">{'2. Store investorers pengestrøm' if er_da else '2. Institutional Interest'}</div>
+                            <p class="text-xs text-slate-600 mt-1">{'Viser om store aktører løbende samler op eller sælger ud under overfladen på ugentlig handelsvolumen.' if er_da else 'Shows whether institutional volume is accumulating or distributing beneath the price action.'}</p>
+                        </div>
+                        <div class="bg-[#faf8f5] rounded-2xl p-4 border border-slate-200">
+                            <div class="text-xs font-bold text-[#0f241d]">{'3. 60+ børser & 100.000+ papirer' if er_da else '3. 60+ Global Exchanges'}</div>
+                            <p class="text-xs text-slate-600 mt-1">{'Søg direkte på selskabsnavn, ticker eller ISIN — og hop videre til Google & Yahoo Finance i ny fane.' if er_da else 'Search by company name, ticker, or ISIN — with 1-click links to Google & Yahoo Finance.'}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 5: DANISH TAX COMPASS (DA) / GLOBAL SECTORS (EN) -->
+                <div id="wtcPanel_tax" class="wtc-hpanel hidden bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+                    {tab5_html}
+                </div>
+
+                <!-- TAB 6: PORTFOLIO WATCHLIST (LOCKED PREVIEW) -->
+                <div id="wtcPanel_watchlist" class="wtc-hpanel hidden bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div>
+                        <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 mb-1">{'Personlig konto' if er_da else 'Personal Account'}</span>
+                        <h2 class="font-heading text-xl sm:text-2xl font-bold text-[#0f241d]">{_esc(ui['wl_title'])}</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">{_esc(ui['wl_sub'])}</p>
+                    </div>
+                    <div class="relative rounded-2xl border border-slate-200 bg-[#faf8f5] p-5 overflow-hidden">
+                        <div class="space-y-2.5 select-none" style="filter:blur(4px); opacity:0.6;">
+                            <div class="bg-white rounded-xl p-3 border border-slate-200 flex justify-between text-xs"><span>Holding ApS · SXR8.DE</span><span class="text-emerald-700 font-bold">+14.2%</span></div>
+                            <div class="bg-white rounded-xl p-3 border border-slate-200 flex justify-between text-xs"><span>VSO · EUNL.DE</span><span class="text-emerald-700 font-bold">+9.8%</span></div>
+                            <div class="bg-white rounded-xl p-3 border border-slate-200 flex justify-between text-xs"><span>ASK · NOVO-B.CO</span><span class="text-rose-700 font-bold">-4.1%</span></div>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center p-4 bg-white/50">
+                            <button type="button" onclick="focusWtcTrialForm('watchlist_gate_{lang}')" class="px-5 py-3 rounded-xl bg-[#d97706] hover:bg-[#b45309] text-white font-bold text-xs sm:text-sm shadow-lg cursor-pointer">
+                                {_esc(ui['wl_btn'])}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- RIGHT COLUMN: STICKY 1-CLICK TRIAL CONVERSION CARD (ABOVE THE FOLD ON MOBILE) -->
+            <aside class="lg:col-span-3 order-1 lg:order-2 lg:sticky lg:top-24 space-y-4">
+                <div id="wtcTrialCard" class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-[#d97706] shadow-lg">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#d97706] mb-1">
+                        {'30 dages gratis WTC Pro' if er_da else '30-Day Free WTC Pro'}
+                    </div>
+                    <h2 class="font-heading text-xl font-bold text-[#0f241d] leading-snug mb-2">
+                        {_esc(ui['right_h'])}
+                    </h2>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                        {_esc(ui['right_sub'])}
+                    </p>
+
+                    <ul class="space-y-2 text-xs text-slate-700 mb-4">
+                        <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">&#10003;</span><span>{_esc(ui['right_b1'])}</span></li>
+                        <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">&#10003;</span><span>{_esc(ui['right_b2'])}</span></li>
+                        <li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">&#10003;</span><span>{_esc(ui['right_b3'])}</span></li>
+                    </ul>
+
+                    <form id="wtcHomeTrialForm" onsubmit="handleHomeDirectTrial(event)" class="space-y-2.5">
+                        <input type="email" id="wtcTrialEmailInput" autocomplete="email" placeholder="{_esc(ui['right_ph'])}" required class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-[#faf8f5] text-[#0f241d] font-medium focus:outline-none focus:ring-2 focus:ring-[#0f241d]" />
+                        <button type="submit" id="wtcTrialSubmitBtn" class="w-full py-3.5 px-4 rounded-xl bg-[#d97706] hover:bg-[#b45309] text-white font-bold text-sm shadow-md transition-all cursor-pointer">
+                            {_esc(ui['right_btn'])}
+                        </button>
+                    </form>
+
+                    <p class="text-[11px] text-slate-500 text-center mt-3 leading-snug">
+                        {_esc(ui['right_trust'])}
+                    </p>
+                    <div class="text-center mt-2.5 pt-2.5 border-t border-slate-100">
+                        <button type="button" onclick="openTrialModal('signin')" class="text-xs font-semibold text-[#0f241d] hover:text-[#d97706] cursor-pointer">
+                            {_esc(ui['right_signin'])}
+                        </button>
+                    </div>
+                </div>
+
+                <!-- FOUNDER AUTHORITY MINI-CARD -->
+                <div class="bg-[#0f241d] text-white rounded-3xl p-4 sm:p-5 border border-[#d97706]/60 shadow-sm">
+                    <div class="flex items-center gap-3 mb-2.5">
+                        <img src="/henrik-founder.jpg" alt="Henrik Stæhr-Olsen" class="w-12 h-12 rounded-full object-cover border-2 border-[#d97706] shrink-0" />
+                        <div>
+                            <div class="font-heading font-bold text-sm text-white leading-tight">{_esc(ui['founder_t'])}</div>
+                            <div class="text-[11px] text-amber-200 font-semibold">{_esc(ui['founder_r'])}</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-emerald-50/90 leading-relaxed">{_esc(ui['founder_q'])}</p>
+                    <div class="mt-3 pt-2.5 border-t border-white/15 flex items-center justify-between text-[11px] text-emerald-200/80 font-semibold">
+                        <span>{'19-års makromodel' if er_da else '19-yr macro model'}</span>
+                        <span>{'2022–2026 log' if er_da else '2022–2026 log'}</span>
+                    </div>
+                </div>
+            </aside>
         </div>
     </section>
 
     {cfo_callout}
     {brief_block}
 
-    <!-- 19-YEAR BACKTEST PROOF -->
-    <section id="backtest-teaser" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div class="bg-white rounded-3xl p-7 lg:p-10 border border-slate-200 shadow-md">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-6 space-y-4">
-                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-900 text-xs font-bold uppercase tracking-wider border border-emerald-200">{_esc(h['backtest_badge'])}</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-[#0f241d] leading-snug">{_esc(h['backtest_h2'])}</h2>
-                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed">{_esc(h['backtest_p1'])}</p>
-                    <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">{_esc(h['backtest_p2'])}</p>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-                        <div class="bg-emerald-50 p-3.5 rounded-2xl border border-emerald-200">
-                            <span class="text-[10px] font-bold uppercase text-emerald-900 block">WTC Model</span>
-                            <div class="text-lg font-bold text-emerald-800 mt-1">+258.0%</div>
-                            <div class="text-[11px] font-semibold text-emerald-900">DD: -23.7%</div>
-                        </div>
-                        <div class="bg-[#faf8f5] p-3.5 rounded-2xl border border-slate-200">
-                            <span class="text-[10px] font-bold uppercase text-slate-500 block">Static 60/40</span>
-                            <div class="text-lg font-bold text-slate-800 mt-1">+143.2%</div>
-                            <div class="text-[11px] font-semibold text-rose-700">DD: -36.1%</div>
-                        </div>
-                        <div class="bg-[#faf8f5] p-3.5 rounded-2xl border border-slate-200">
-                            <span class="text-[10px] font-bold uppercase text-slate-500 block">Static 50/50</span>
-                            <div class="text-lg font-bold text-slate-800 mt-1">+119.0%</div>
-                            <div class="text-[11px] font-semibold text-rose-700">DD: -29.9%</div>
-                        </div>
-                        <div class="bg-[#faf8f5] p-3.5 rounded-2xl border border-slate-200">
-                            <span class="text-[10px] font-bold uppercase text-slate-500 block">100% Equity</span>
-                            <div class="text-lg font-bold text-slate-800 mt-1">+241.6%</div>
-                            <div class="text-[11px] font-semibold text-rose-700">DD: -57.4%</div>
-                        </div>
-                    </div>
-                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
-                        <a href="{bt_trial_url}" data-cta-id="backtest_trial_{lang}" class="inline-flex items-center justify-center bg-[#0f241d] hover:bg-[#17362c] text-white px-6 py-3.5 rounded-xl font-bold text-sm border border-[#d97706]">
-                            {_esc(h['backtest_cta_primary'])}
-                        </a>
-                        <a href="/insights.html#backtest-track-record" class="inline-flex items-center justify-center px-5 py-3.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[#0f241d] font-bold text-xs sm:text-sm">
-                            {_esc(h['backtest_cta_secondary'])}
-                        </a>
-                    </div>
-                </div>
-                <div class="lg:col-span-6">
-                    <div class="bg-[#faf8f5] rounded-2xl p-3 border border-slate-200">
-                        <img src="/wtc_7_portfolio_2007_2026.png" alt="Wealth Trend Compass 2007-2026 Backtest" class="w-full h-auto rounded-xl object-contain" />
-                        <p class="text-[11px] text-slate-500 mt-2.5 px-1">{_esc(h['backtest_caption'])}</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- MANDATE TRAP -->
-    <section id="mandate-trap" class="py-14 bg-[#f1f5f4] border-y border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-10">
-                <span class="text-xs font-bold text-rose-700 uppercase tracking-wider block mb-2">{_esc(h['mandate_kicker'])}</span>
-                <h2 class="text-3xl sm:text-4xl font-bold text-[#0f241d] mb-3">{_esc(h['mandate_h2'])}</h2>
-                <p class="text-sm sm:text-base text-slate-600">{_esc(h['mandate_sub'])}</p>
-            </div>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
-                <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm relative">
-                    <span class="inline-block text-[11px] font-bold uppercase px-3 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200 mb-4">{_esc(h['mandate_left_badge'])}</span>
-                    <h3 class="font-heading text-2xl font-bold text-[#0f241d] mb-3">{_esc(h['mandate_left_title'])}</h3>
-                    <p class="text-sm text-slate-600 mb-5">{_esc(h['mandate_left_body'])}</p>
-                    <ul class="space-y-2.5 text-sm text-slate-700">{ml_bullets}</ul>
-                </div>
-                <div class="bg-white rounded-3xl p-8 border-2 border-[#0f241d] shadow-md relative">
-                    <span class="inline-block text-[11px] font-bold uppercase px-3 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 mb-4">{_esc(h['mandate_right_badge'])}</span>
-                    <h3 class="font-heading text-2xl font-bold text-[#0f241d] mb-3">{_esc(h['mandate_right_title'])}</h3>
-                    <p class="text-sm text-slate-600 mb-5">{_esc(h['mandate_right_body'])}</p>
-                    <ul class="space-y-2.5 text-sm text-slate-700">{mr_bullets}</ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOUNDER NOTE -->
-    <section id="founder" class="py-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-        <div class="bg-[#0f241d] text-white rounded-3xl border-2 border-[#d97706] shadow-xl p-7 sm:p-10">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-                <div class="md:col-span-3 flex flex-col items-center text-center">
-                    <div class="w-32 h-32 rounded-full p-1 bg-gradient-to-br from-amber-200 via-[#d97706] to-amber-900 shadow-lg">
-                        <img src="/henrik-founder.jpg" alt="Henrik Stæhr-Olsen" class="w-full h-full rounded-full object-cover" />
-                    </div>
-                    <div class="mt-3">
-                        <div class="font-heading font-bold text-base text-white">Henrik Stæhr-Olsen</div>
-                        <div class="text-[11px] font-semibold text-amber-200">{_esc(h['founder_role'])}</div>
-                    </div>
-                </div>
-                <div class="md:col-span-9 space-y-3 text-sm sm:text-[15px] text-emerald-50/95 leading-relaxed">
-                    <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-white/10 text-amber-200 px-3 py-1 rounded-full border border-[#d97706]/50">{_esc(h['founder_badge'])}</span>
-                    <p>{_esc(h['founder_p1'])}</p>
-                    <p>{_esc(h['founder_p2'])}</p>
-                    <p>{_esc(h['founder_p3'])}</p>
-                    <div class="pt-2.5 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-emerald-200/80">
-                        <span class="font-semibold text-white">{_esc(h['founder_sig'])}</span>
-                        <span>{_esc(h['founder_note'])}</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     {_render_pricing_section(c, page_id="home")}
 
     <!-- FAQ -->
-    <section id="faq" class="py-14 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-10">
+    <section id="faq" class="py-12 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-8">
             <span class="text-xs font-bold text-[#d97706] uppercase tracking-wider block mb-2">{_esc(h['faq_kicker'])}</span>
             <h2 class="text-3xl font-bold text-[#0f241d]">{_esc(h['faq_h2'])}</h2>
         </div>
-        <div class="space-y-3.5">{faqs_html}</div>
+        <div class="space-y-3">{faqs_html}</div>
     </section>
+
+    <script src="/{REPLAY_DATA_JS}?v=6"></script>
+    <script>
+    (function () {{
+        var HOME_LANG = '{lang}';
+        var FOMO_MODE = 'sp500_5';
+        var FOMO_IDX = 0;
+        var FOMO_PLAYING = true;
+        var FOMO_PAUSE_TICKS = 0;
+        var FOMO_TIMER = null;
+        var CURRENT_CTA_CTX = 'right_card_trial_' + HOME_LANG;
+
+        var WEATHER_LBL = (HOME_LANG === 'da')
+            ? {{ 3: 'Klar Himmel (3/3)', 2: 'Skiftende Vejr (2/3)', 1: 'Stormvejr (1/3)', 0: 'Orkanvarsel (0/3)' }}
+            : {{ 3: 'Clear Skies (3/3)', 2: 'Shifting Skies (2/3)', 1: 'Stormy (1/3)', 0: 'Severe Storm (0/3)' }};
+
+        function fmtP(val) {{
+            var n = Number(val);
+            var s = (n >= 0 ? '+' : '') + n.toFixed(1);
+            return HOME_LANG === 'da' ? (s.replace('.', ',') + ' %') : (s + '%');
+        }}
+
+        function fmtDd(val) {{
+            var s = Number(val).toFixed(1);
+            return 'Max DD ' + (HOME_LANG === 'da' ? (s.replace('.', ',') + ' %') : (s + '%'));
+        }}
+
+        window.wtcSwitchHomeTab = function (tabId) {{
+            document.querySelectorAll('.wtc-hpanel').forEach(function (el) {{
+                el.classList.add('hidden');
+            }});
+            var target = document.getElementById('wtcPanel_' + tabId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.wtc-htab-side').forEach(function (btn) {{
+                var active = btn.getAttribute('data-htab') === tabId;
+                btn.className = active
+                    ? 'wtc-htab-side w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold bg-[#0f241d] text-white shadow-sm transition-all cursor-pointer text-left'
+                    : 'wtc-htab-side w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-white hover:shadow-sm transition-all cursor-pointer text-left';
+            }});
+            document.querySelectorAll('.wtc-htab-btn').forEach(function (btn) {{
+                var active = btn.getAttribute('data-htab') === tabId;
+                btn.className = active
+                    ? 'wtc-htab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0f241d] text-white cursor-pointer'
+                    : 'wtc-htab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 cursor-pointer';
+            }});
+            if (tabId === 'overview' && FOMO_MODE !== 'macro_19y') {{
+                drawFomoFrame();
+            }}
+        }};
+
+        window.focusWtcTrialForm = function (ctaId) {{
+            if (ctaId) CURRENT_CTA_CTX = ctaId;
+            var card = document.getElementById('wtcTrialCard');
+            var inp = document.getElementById('wtcTrialEmailInput');
+            if (card) card.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
+            if (inp) setTimeout(function () {{ inp.focus(); }}, 250);
+        }};
+
+        window.handleHomeDirectTrial = function (e) {{
+            if (e && e.preventDefault) e.preventDefault();
+            var inp = document.getElementById('wtcTrialEmailInput');
+            var btn = document.getElementById('wtcTrialSubmitBtn');
+            if (!inp) return;
+            var email = (inp.value || '').trim().toLowerCase();
+            if (!email || email.indexOf('@') === -1 || email.indexOf('.') === -1) {{
+                inp.focus();
+                return;
+            }}
+            if (btn) {{
+                btn.disabled = true;
+                btn.style.opacity = '0.7';
+            }}
+            var extra = {{
+                user: email,
+                lp: 'home_' + HOME_LANG,
+                cta: CURRENT_CTA_CTX || ('right_card_trial_' + HOME_LANG)
+            }};
+            var targetUrl = window.WTC
+                ? window.WTC.buildCockpitUrl(extra)
+                : '{COCKPIT_BASE_URL}?user=' + encodeURIComponent(email) + '&lang=' + HOME_LANG;
+
+            if (window.WTC && window.WTC.pushEventAndNavigate) {{
+                window.WTC.pushEventAndNavigate({{
+                    event: 'start_trial_click',
+                    cta_location: extra.cta,
+                    source_page: HOME_LANG === 'da' ? 'da/index.html' : 'index.html',
+                    traffic_source: window.WTC.getActiveRef()
+                }}, targetUrl, false);
+            }} else {{
+                window.location.href = targetUrl;
+            }}
+        }};
+
+        function getFomoData() {{
+            if (!window.WTC_REPLAY_DATA) return null;
+            return window.WTC_REPLAY_DATA[FOMO_MODE] || window.WTC_REPLAY_DATA.sp500_5 || null;
+        }}
+
+        function drawFomoFrame() {{
+            var data = getFomoData();
+            var canvas = document.getElementById('wtcFomoCanvas');
+            if (!data || !canvas || !data.equity_curve || !data.equity_curve.length) return;
+
+            var eq = data.equity_curve;
+            var N = eq.length;
+            if (FOMO_IDX >= N) FOMO_IDX = N - 1;
+            var cur = eq[FOMO_IDX];
+
+            document.getElementById('wtcFomoDate').textContent = cur.date;
+            document.getElementById('wtcFomoWeek').textContent = (HOME_LANG === 'da' ? 'Uge ' : 'Week ') + (FOMO_IDX + 1) + ' / ' + N;
+            document.getElementById('wtcFomoWtc').textContent = fmtP(cur.wtc_index - 100);
+            document.getElementById('wtcFomoWtcDd').textContent = fmtDd((data.metrics && data.metrics.wtc_max_dd_pct) || -19.0);
+            document.getElementById('wtcFomoSpy').textContent = fmtP(cur.spy_index - 100);
+            document.getElementById('wtcFomoSpyDd').textContent = fmtDd((data.metrics && data.metrics.spy_max_dd_pct) || -22.5);
+            document.getElementById('wtcFomoWeather').textContent = WEATHER_LBL[cur.macro_score] || '';
+            document.getElementById('wtcFomoExp').textContent = Math.round(cur.invested_pct) + (HOME_LANG === 'da' ? ' % aktier' : '% equities');
+
+            var dpr = window.devicePixelRatio || 1;
+            var rect = canvas.getBoundingClientRect();
+            var W = Math.max(280, Math.floor(rect.width));
+            var H = 265;
+            if (canvas.width !== W * dpr || canvas.height !== H * dpr) {{
+                canvas.width = W * dpr;
+                canvas.height = H * dpr;
+            }}
+            var ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, W, H);
+
+            var padL = 44, padR = 14, padT = 14, padB = 20;
+            var topH = 166, gap = 14;
+            var botTop = padT + topH + gap;
+            var botH = H - botTop - padB;
+            var plotW = W - padL - padR;
+
+            var minY = 99999, maxY = -99999;
+            for (var i = 0; i < N; i++) {{
+                if (eq[i].wtc_index < minY) minY = eq[i].wtc_index;
+                if (eq[i].spy_index < minY) minY = eq[i].spy_index;
+                if (eq[i].wtc_index > maxY) maxY = eq[i].wtc_index;
+                if (eq[i].spy_index > maxY) maxY = eq[i].spy_index;
+            }}
+            minY = Math.floor(minY / 10) * 10;
+            maxY = Math.ceil(maxY / 10) * 10 + 10;
+
+            function xP(i) {{ return padL + (i / Math.max(1, N - 1)) * plotW; }}
+            function yT(v) {{ return padT + topH - ((v - minY) / Math.max(1, maxY - minY)) * topH; }}
+
+            ctx.strokeStyle = '#f1f5f9';
+            ctx.lineWidth = 1;
+            ctx.fillStyle = '#64748b';
+            ctx.font = '10px Plus Jakarta Sans, sans-serif';
+            ctx.textAlign = 'right';
+            for (var g = 0; g <= 3; g++) {{
+                var v = minY + ((maxY - minY) * g) / 3;
+                var y = yT(v);
+                ctx.beginPath();
+                ctx.moveTo(padL, y);
+                ctx.lineTo(W - padR, y);
+                ctx.stroke();
+                var pVal = Math.round(v - 100);
+                ctx.fillText((pVal >= 0 ? '+' : '') + pVal + '%', padL - 6, y + 3);
+            }}
+
+            ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            for (var i = 0; i < N; i++) {{
+                if (i === 0) ctx.moveTo(xP(i), yT(eq[i].wtc_index)); else ctx.lineTo(xP(i), yT(eq[i].wtc_index));
+            }}
+            ctx.stroke();
+
+            ctx.save();
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 1.6;
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            for (var i = 0; i <= FOMO_IDX; i++) {{
+                if (i === 0) ctx.moveTo(xP(i), yT(eq[i].spy_index)); else ctx.lineTo(xP(i), yT(eq[i].spy_index));
+            }}
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.strokeStyle = '#059669';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            for (var i = 0; i <= FOMO_IDX; i++) {{
+                if (i === 0) ctx.moveTo(xP(i), yT(eq[i].wtc_index)); else ctx.lineTo(xP(i), yT(eq[i].wtc_index));
+            }}
+            ctx.stroke();
+
+            var cx = xP(FOMO_IDX), cy = yT(cur.wtc_index);
+            ctx.fillStyle = '#0f241d';
+            ctx.beginPath();
+            ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            var colorMap = {{ 3: '#10b981', 2: '#eab308', 1: '#f97316', 0: '#ef4444' }};
+            var barW = Math.max(1.5, (plotW / N) * 0.85);
+            for (var i = 0; i <= FOMO_IDX; i++) {{
+                var inv = Number(eq[i].invested_pct || 0);
+                var bh = Math.max(2, (inv / 100) * botH);
+                ctx.fillStyle = colorMap[eq[i].macro_score] || '#94a3b8';
+                ctx.fillRect(xP(i) - barW / 2, botTop + botH - bh, barW, bh);
+            }}
+
+            ctx.fillStyle = '#64748b';
+            ctx.textAlign = 'center';
+            var seen = {{}};
+            for (var i = 0; i < N; i++) {{
+                var yr = eq[i].date.substring(0, 4);
+                if (!seen[yr]) {{
+                    seen[yr] = true;
+                    ctx.fillText(yr, xP(i) + 12, H - 4);
+                }}
+            }}
+        }}
+
+        function startFomoLoop() {{
+            if (FOMO_TIMER) clearInterval(FOMO_TIMER);
+            FOMO_TIMER = setInterval(function () {{
+                if (!FOMO_PLAYING || FOMO_MODE === 'macro_19y') return;
+                var data = getFomoData();
+                if (!data || !data.equity_curve) return;
+                var maxI = data.equity_curve.length - 1;
+                if (FOMO_IDX >= maxI) {{
+                    FOMO_PAUSE_TICKS += 1;
+                    if (FOMO_PAUSE_TICKS >= 42) {{
+                        FOMO_PAUSE_TICKS = 0;
+                        FOMO_IDX = 0;
+                        drawFomoFrame();
+                    }}
+                }} else {{
+                    FOMO_IDX += 2;
+                    if (FOMO_IDX > maxI) FOMO_IDX = maxI;
+                    drawFomoFrame();
+                }}
+            }}, 65);
+        }}
+
+        window.wtcToggleFomoPlay = function () {{
+            FOMO_PLAYING = !FOMO_PLAYING;
+            var b = document.getElementById('wtcFomoPlayBtn');
+            if (b) b.textContent = FOMO_PLAYING ? '{_esc(ui["btn_pause"])}' : '{_esc(ui["btn_play"])}';
+        }};
+
+        window.wtcSelectFomoMode = function (mode) {{
+            FOMO_MODE = mode;
+            ['sp500_5', 'macro_19y', 'eur_etf_5'].forEach(function (m) {{
+                var b = document.getElementById('wtcFomoBtn_' + m);
+                if (b) {{
+                    b.className = (m === mode)
+                        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0f241d] text-white cursor-pointer'
+                        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#0f241d] cursor-pointer';
+                }}
+            }});
+            var repWrap = document.getElementById('wtcFomoReplayWrap');
+            var macWrap = document.getElementById('wtcFomoMacroWrap');
+            var playBtn = document.getElementById('wtcFomoPlayBtn');
+            if (mode === 'macro_19y') {{
+                if (repWrap) repWrap.classList.add('hidden');
+                if (macWrap) macWrap.classList.remove('hidden');
+                if (playBtn) playBtn.classList.add('hidden');
+            }} else {{
+                if (repWrap) repWrap.classList.remove('hidden');
+                if (macWrap) macWrap.classList.add('hidden');
+                if (playBtn) playBtn.classList.remove('hidden');
+                FOMO_IDX = 0;
+                FOMO_PAUSE_TICKS = 0;
+                drawFomoFrame();
+            }}
+        }};
+
+        window.addEventListener('resize', function () {{
+            if (FOMO_MODE !== 'macro_19y') drawFomoFrame();
+        }});
+
+        document.addEventListener('DOMContentLoaded', function () {{
+            FOMO_IDX = 0;
+            drawFomoFrame();
+            startFomoLoop();
+        }});
+    }})();
+    </script>
 """
     return head + header + body + _render_footer_and_modals(c)
 
