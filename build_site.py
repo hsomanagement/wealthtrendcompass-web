@@ -19,10 +19,14 @@ import re
 COPY_FILE = "site_copy.json"
 REPLAY_DATA_JS = "wtc-replay-data.js"
 REPLAY_SOURCES = {
-    "sp500_5": "wtc_replay_sp500_5.json",
-    "sp500_8": "wtc_replay_sp500_8.json",
-    "sp500_10": "wtc_replay_sp500_10.json",
-    "eur_etf_5": "wtc_replay_eur_etf_5.json",
+    "sp500_5": ["wtc_replay_sp500_5.json"],
+    "sp500_8": ["wtc_replay_sp500_8.json"],
+    "sp500_10": ["wtc_replay_sp500_10.json"],
+    "eur_etf_3": [
+        "wtc_screener_eur_etf_3p_fri_replay.json",
+        "wtc_replay_eur_etf_3.json",
+        "wtc_replay_eur_etf_5.json",
+    ],
 }
 # ==============================================================================
 # WTC COPY & TONE CONSTITUTION (PERMANENT EDITORIAL STANDARD)
@@ -771,16 +775,21 @@ def _build_replay_data_js() -> bool:
     """Bundles all 4 exported Replay JSON files + precomputed institutional metrics into wtc-replay-data.js."""
     bundle = {}
     benchmark = None
-    for key, path in REPLAY_SOURCES.items():
-        if os.path.exists(path):
-            with open(path, "r", encoding="utf-8") as f:
+    for key, paths in REPLAY_SOURCES.items():
+        cand_list = [paths] if isinstance(paths, str) else list(paths)
+        chosen_path = next((p for p in cand_list if os.path.exists(p)), None)
+        if chosen_path:
+            with open(chosen_path, "r", encoding="utf-8") as f:
                 obj = json.load(f)
             am = _compute_audit_metrics(obj.get("equity_curve", []), obj.get("trades", []), is_benchmark=False)
             am["max_per_sector"] = obj.get("params", {}).get("max_per_sector", 2)
             obj["audit_metrics"] = am
             bundle[key] = obj
-            if benchmark is None:
+            if benchmark is None and key.startswith("sp500"):
                 benchmark = _compute_audit_metrics(obj.get("equity_curve", []), [], is_benchmark=True)
+    if benchmark is None and bundle:
+        first_obj = next(iter(bundle.values()))
+        benchmark = _compute_audit_metrics(first_obj.get("equity_curve", []), [], is_benchmark=True)
     if not bundle:
         return False
     js_body = (
@@ -816,14 +825,14 @@ def _render_replay_section(lang: str) -> str:
                 {"key": "sp500_5", "label": "S&P 500 • 5 pladser (≤2/sek.)", "sub": "+205,5 % · 124 handler"},
                 {"key": "sp500_8", "label": "S&P 500 • 8 pladser (≤3/sek.)", "sub": "+116,8 % · 197 handler"},
                 {"key": "sp500_10", "label": "S&P 500 • 10 pladser (≤4/sek.)", "sub": "+91,2 % · 238 handler"},
-                {"key": "eur_etf_5", "label": "EUR UCITS ETF • 5 pladser (≤2/sek.)", "sub": "+51,4 % · 49 handler"},
+                {"key": "eur_etf_3", "label": "EUR UCITS ETF • 3 pladser (Dual Mom.)", "sub": "+77,4 % · 69 handler"},
             ]
             if er_da
             else [
                 {"key": "sp500_5", "label": "S&P 500 • 5 Slots (≤2/sec)", "sub": "+205.5% · 124 trades"},
                 {"key": "sp500_8", "label": "S&P 500 • 8 Slots (≤3/sec)", "sub": "+116.8% · 197 trades"},
                 {"key": "sp500_10", "label": "S&P 500 • 10 Slots (≤4/sec)", "sub": "+91.2% · 238 trades"},
-                {"key": "eur_etf_5", "label": "EUR UCITS ETF • 5 Slots (≤2/sec)", "sub": "+51.4% · 49 trades"},
+                {"key": "eur_etf_3", "label": "EUR UCITS ETF • 3 Slots (Dual Mom.)", "sub": "+77.4% · 69 trades"},
             ]
         ),
         "play": "Afspil 2022–2026" if er_da else "Play 2022–2026",
@@ -848,9 +857,9 @@ def _render_replay_section(lang: str) -> str:
         "fs_kicker": "Sammenligning & Delbart Resultat-ark (2022–2026)" if er_da else "Comparison & Shareable Fact Sheet (2022–2026)",
         "fs_title": "Risiko- og nøgletalsrapport for alle 4 scenarier" if er_da else "Institutional Risk & Performance Fact Sheet (All 4 Scenarios)",
         "fs_sub": (
-            "Alle nøgletal er beregnet direkte på de 258 ugentlige afkast (jan. 2022 – dec. 2026) med 0,10 % handelsfriktion pr. handel, 0 % kontantrente og sektorloft pr. spor (maks. 2 / 3 / 4 positioner pr. sektor)."
+            "Alle nøgletal er beregnet direkte på de 258 ugentlige afkast (jan. 2022 – dec. 2026) med 0,10 % handelsfriktion pr. handel, 0 % kontantrente og Hybrid makro-forsvar (EUR UCITS ETF kører 3 pladser Dual Momentum +3,0 ATR mod MSCI ACWI EUR)."
             if er_da
-            else "All metrics are calculated directly from the 258 weekly returns (Jan 2022 – Dec 2026) with 0.10% friction per leg, 0% cash yield, and per-track sector caps (max 2 / 3 / 4 positions per sector)."
+            else "All metrics are calculated directly from the 258 weekly returns (Jan 2022 – Dec 2026) with 0.10% friction per leg, 0% cash yield, and Hybrid macro defense (EUR UCITS ETF runs 3-slot Dual Momentum +3.0 ATR vs. MSCI ACWI EUR)."
         ),
         "fs_copy_btn": "Kopiér delingslink til valgt spor" if er_da else "Copy Direct Link to Selected Track",
         "fs_copied": "Link kopieret" if er_da else "Link Copied",
@@ -938,11 +947,11 @@ def _render_replay_section(lang: str) -> str:
         "showing_tpl": "Viser {n} af {tot} lukkede handler · Win-rate i udvalg: {wr}% · Snit afkast: {avg}%" if er_da else "Showing {n} of {tot} closed trades · Filtered win-rate: {wr}% · Avg return: {avg}%",
         "audit_note": (
             "Alle handler er simuleret ugentligt på bekræftede fredagsluk med eksekvering mandag Open, 0,10 % handelsfriktion pr. handel (0,20 % tur/retur), 0 % rente på kontant og spor-specifikt sektorloft (maks. 2 pr. sektor ved 5 pladser, maks. 3 ved 8 pladser og maks. 4 ved 10 pladser). "
-            "Bemærk: S&P 500-universet anvender nuværende indeksmedlemmer (naturlig index-addition bias), mens EUR UCITS ETF-sporet har nul indeks-bias. "
+            "Bemærk: S&P 500-sporene anvender nuværende indeksmedlemmer (naturlig index-addition bias), mens EUR UCITS ETF-sporet (3 pladser · Dual Momentum +3,0 ATR over alle 30 akkumulerende VSO-ETF'er mod MSCI ACWI EUR) har nul indeks-bias. "
             "Historiske simuleringer er ingen garanti for fremtidige afkast (EU-forordning 2017/565, art. 9)."
             if er_da
             else "All trades are simulated weekly on confirmed Friday closes with Monday Open execution, 0.10% friction per leg (0.20% round-trip), 0% cash interest, and per-track sector caps (max 2 per sector for 5 slots, max 3 for 8 slots, and max 4 for 10 slots). "
-            "Note: The S&P 500 tracks use current constituents (natural index-addition bias), whereas the EUR UCITS ETF track carries zero index-addition bias. "
+            "Note: The S&P 500 tracks use current constituents (natural index-addition bias), whereas the EUR UCITS ETF track (3 slots · Dual Momentum +3.0 ATR across all 30 accumulating UCITS ETFs vs. MSCI ACWI EUR) carries zero index-addition bias. "
             "Simulated historical results do not guarantee future performance (EU Regulation 2017/565, Art. 9)."
         ),
     }
@@ -1012,7 +1021,7 @@ def _render_replay_section(lang: str) -> str:
                         <div id="wtcHudEquitySub" class="text-[11px] font-semibold text-emerald-900">—</div>
                     </div>
                     <div class="bg-[#faf8f5] rounded-2xl p-3.5 border border-slate-200">
-                        <span class="text-[10px] font-bold uppercase text-slate-500 block">{_esc(i18n['kpi_spy'])}</span>
+                        <span id="wtcHudBmLbl" class="text-[10px] font-bold uppercase text-slate-500 block">{_esc(i18n['kpi_spy'])}</span>
                         <div id="wtcHudSpy" class="text-lg sm:text-xl font-bold text-slate-800 mt-0.5">—</div>
                         <div id="wtcHudDiff" class="text-[11px] font-semibold text-slate-600">—</div>
                     </div>
@@ -1040,7 +1049,7 @@ def _render_replay_section(lang: str) -> str:
                         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-slate-600 px-1 mb-2">
                             <div class="flex items-center gap-4">
                                 <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1 rounded bg-emerald-600 inline-block"></span>{_esc(i18n['chart_wtc'])}</span>
-                                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 border-t-2 border-dashed border-slate-500 inline-block"></span>{_esc(i18n['chart_spy'])}</span>
+                                <span class="inline-flex items-center gap-1.5"><span id="wtcChartBmLine" class="w-3 h-0.5 border-t-2 border-dashed border-slate-500 inline-block"></span><span id="wtcChartBmLbl">{_esc(i18n['chart_spy'])}</span></span>
                             </div>
                             <span class="text-[10px] text-slate-500">{_esc(i18n['chart_exp'])}</span>
                         </div>
@@ -1095,7 +1104,7 @@ def _render_replay_section(lang: str) -> str:
                                 <thead class="bg-[#faf8f5] border-b border-slate-200 text-[#0f241d]">
                                     <tr>
                                         <th class="py-2.5 px-3 font-bold">{_esc(i18n['fs_metric_hdr'])}</th>
-                                        <th class="py-2.5 px-3 font-bold text-right">EUR ETF (5 · ≤2)</th>
+                                        <th class="py-2.5 px-3 font-bold text-right">EUR ETF (3 · Dual Mom.)</th>
                                         <th class="py-2.5 px-3 font-bold text-right">S&amp;P 500 (5 · ≤2)</th>
                                         <th class="py-2.5 px-3 font-bold text-right">S&amp;P 500 (8 · ≤3)</th>
                                         <th class="py-2.5 px-3 font-bold text-right">S&amp;P 500 (10 · ≤4)</th>
@@ -1113,7 +1122,7 @@ def _render_replay_section(lang: str) -> str:
                             <div class="overflow-x-auto border border-slate-200 rounded-2xl">
                                 <table class="w-full text-left border-collapse text-xs">
                                     <thead class="bg-[#faf8f5] border-b border-slate-200 text-[#0f241d]">
-                                        <tr>{yr_th_html}</tr>
+                                        <tr id="wtcFsYearlyTheadRow">{yr_th_html}</tr>
                                     </thead>
                                     <tbody id="wtcFsYearlyTbody"></tbody>
                                 </table>
@@ -1165,12 +1174,12 @@ def _render_replay_section(lang: str) -> str:
         </div>
     </section>
 
-    <script src="/{REPLAY_DATA_JS}?v=6"></script>
+    <script src="/{REPLAY_DATA_JS}?v=7"></script>
     <script>
     (function () {{
         var I18N = {json.dumps(i18n, ensure_ascii=False)};
         var LANG = '{lang}';
-        var TRACK_KEYS = ['sp500_5', 'sp500_8', 'sp500_10', 'eur_etf_5'];
+        var TRACK_KEYS = ['sp500_5', 'sp500_8', 'sp500_10', 'eur_etf_3'];
         var TRACK = 'sp500_5';
         var WEEK_IDX = 0;
         var TIMER = null;
@@ -1181,7 +1190,7 @@ def _render_replay_section(lang: str) -> str:
         function getTrack(keyOpt) {{
             if (!window.WTC_REPLAY_DATA) return null;
             var k = keyOpt || TRACK;
-            return window.WTC_REPLAY_DATA[k] || window.WTC_REPLAY_DATA.sp500_5 || window.WTC_REPLAY_DATA.eur_etf_5 || null;
+            return window.WTC_REPLAY_DATA[k] || window.WTC_REPLAY_DATA.sp500_5 || window.WTC_REPLAY_DATA.eur_etf_3 || null;
         }}
 
         function getTrackMeta(keyOpt) {{
@@ -1232,6 +1241,7 @@ def _render_replay_section(lang: str) -> str:
                 return obj.closed_trades + ' (' + fmtNum(obj.trades_per_year, 1) + (LANG === 'da' ? '/år)' : '/yr)');
             }}
             var v = obj[key];
+            if (key === 'max_per_sector' && (v === null || v === undefined)) return (LANG === 'da') ? 'Fri' : 'Free';
             if (v === undefined || v === null) return '—';
             if (kind === 'pct') return fmtPct(v);
             if (kind === 'pct_plain') return fmtPctPlain(v);
@@ -1266,12 +1276,15 @@ def _render_replay_section(lang: str) -> str:
             var botH = H - botTop - padB;
             var plotW = W - padL - padR;
 
+            var useBm = Boolean(data.params && data.params.bm_mode === 'EUR' && eq[0] && eq[0].bm_index !== undefined);
+            function bmVal(pt) {{ return useBm ? Number(pt.bm_index) : Number(pt.spy_index); }}
             var minY = 999999, maxY = -999999;
             for (var i = 0; i < N; i++) {{
+                var bv = bmVal(eq[i]);
                 if (eq[i].wtc_index < minY) minY = eq[i].wtc_index;
-                if (eq[i].spy_index < minY) minY = eq[i].spy_index;
+                if (bv < minY) minY = bv;
                 if (eq[i].wtc_index > maxY) maxY = eq[i].wtc_index;
-                if (eq[i].spy_index > maxY) maxY = eq[i].spy_index;
+                if (bv > maxY) maxY = bv;
             }}
             minY = Math.floor(minY / 10) * 10;
             maxY = Math.ceil(maxY / 10) * 10 + 5;
@@ -1305,12 +1318,12 @@ def _render_replay_section(lang: str) -> str:
             ctx.stroke();
 
             ctx.save();
-            ctx.strokeStyle = '#64748b';
-            ctx.lineWidth = 1.7;
+            ctx.strokeStyle = useBm ? '#d97706' : '#64748b';
+            ctx.lineWidth = useBm ? 2.0 : 1.7;
             ctx.setLineDash([4, 4]);
             ctx.beginPath();
             for (var i = 0; i <= upToIdx; i++) {{
-                var x = xPos(i), y = yTop(eq[i].spy_index);
+                var x = xPos(i), y = yTop(bmVal(eq[i]));
                 if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
             }}
             ctx.stroke();
@@ -1376,10 +1389,21 @@ def _render_replay_section(lang: str) -> str:
             if (WEEK_IDX < 0) WEEK_IDX = 0;
 
             var row = eq[WEEK_IDX];
-            var cur = (TRACK === 'eur_etf_5') ? 'EUR' : 'USD';
+            var cur = (TRACK === 'eur_etf_3') ? 'EUR' : 'USD';
+            var useBm = Boolean(data.params && data.params.bm_mode === 'EUR' && row.bm_index !== undefined);
+            var bmIdx = useBm ? Number(row.bm_index) : Number(row.spy_index);
+            var bmNameShort = useBm ? 'MSCI ACWI (IUSQ.DE)' : 'SPY';
+            var bmFullLbl = useBm ? 'IUSQ.DE (MSCI ACWI EUR)' : I18N.kpi_spy;
             var wtcPct = row.wtc_index - 100;
-            var spyPct = row.spy_index - 100;
-            var diffPct = wtcPct - spyPct;
+            var bmPct = bmIdx - 100;
+            var diffPct = wtcPct - bmPct;
+
+            var bmLblEl = document.getElementById('wtcHudBmLbl');
+            if (bmLblEl) bmLblEl.textContent = bmFullLbl;
+            var chBmLbl = document.getElementById('wtcChartBmLbl');
+            if (chBmLbl) chBmLbl.textContent = useBm ? 'IUSQ.DE (MSCI ACWI EUR)' : I18N.chart_spy;
+            var chBmLine = document.getElementById('wtcChartBmLine');
+            if (chBmLine) chBmLine.className = 'w-3 h-0.5 border-t-2 border-dashed inline-block ' + (useBm ? 'border-amber-600' : 'border-slate-500');
 
             document.getElementById('wtcReplaySlider').max = eq.length - 1;
             document.getElementById('wtcReplaySlider').value = WEEK_IDX;
@@ -1387,8 +1411,8 @@ def _render_replay_section(lang: str) -> str:
             document.getElementById('wtcHudWeek').textContent = (LANG === 'da' ? 'Uge ' : 'Week ') + (WEEK_IDX + 1) + ' / ' + eq.length;
             document.getElementById('wtcHudEquity').textContent = fmtMoney(row.wtc_index, cur) + ' (' + fmtPct(wtcPct) + ')';
             document.getElementById('wtcHudEquitySub').textContent = (LANG === 'da' ? 'Indeks ' : 'Index ') + fmtNum(row.wtc_index, 1) + ' (Start: ' + fmtMoney(100, cur) + ')';
-            document.getElementById('wtcHudSpy').textContent = fmtMoney(row.spy_index, cur) + ' (' + fmtPct(spyPct) + ')';
-            document.getElementById('wtcHudDiff').textContent = (LANG === 'da' ? 'Forskel vs. SPY: ' : 'vs. SPY: ') + fmtPct(diffPct);
+            document.getElementById('wtcHudSpy').textContent = fmtMoney(bmIdx, cur) + ' (' + fmtPct(bmPct) + ')';
+            document.getElementById('wtcHudDiff').textContent = (LANG === 'da' ? 'Forskel vs. ' + bmNameShort + ': ' : 'vs. ' + bmNameShort + ': ') + fmtPct(diffPct);
 
             var dotColors = {{ 3: 'bg-emerald-600', 2: 'bg-amber-400', 1: 'bg-orange-500', 0: 'bg-rose-600' }};
             var dotEl = document.getElementById('wtcHudWeatherDot');
@@ -1456,7 +1480,7 @@ def _render_replay_section(lang: str) -> str:
 
         function renderFactSheetTables() {{
             if (!window.WTC_REPLAY_DATA) return;
-            var dEur = getTrack('eur_etf_5');
+            var dEur = getTrack('eur_etf_3');
             var d5 = getTrack('sp500_5');
             var d8 = getTrack('sp500_8');
             var d10 = getTrack('sp500_10');
@@ -1465,7 +1489,7 @@ def _render_replay_section(lang: str) -> str:
             var tbody = document.getElementById('wtcFsMetricsTbody');
             if (tbody) {{
                 var colOrder = [
-                    {{ k: 'eur_etf_5', m: dEur ? dEur.audit_metrics : null }},
+                    {{ k: 'eur_etf_3', m: dEur ? dEur.audit_metrics : null }},
                     {{ k: 'sp500_5', m: d5 ? d5.audit_metrics : null }},
                     {{ k: 'sp500_8', m: d8 ? d8.audit_metrics : null }},
                     {{ k: 'sp500_10', m: d10 ? d10.audit_metrics : null }},
@@ -1486,12 +1510,21 @@ def _render_replay_section(lang: str) -> str:
             var nameEl = document.getElementById('wtcFsSelectedTrackName');
             if (nameEl && meta) nameEl.textContent = meta.label;
 
+            var useBmYr = Boolean(sel && sel.params && sel.params.bm_mode === 'EUR');
+            var yrHdrRow = document.getElementById('wtcFsYearlyTheadRow');
+            if (yrHdrRow) {{
+                var ths = yrHdrRow.querySelectorAll('th');
+                if (ths && ths.length >= 3) {{
+                    ths[2].textContent = useBmYr ? 'IUSQ.DE (MSCI ACWI)' : I18N.fs_yr_cols[2];
+                }}
+            }}
             var yrBody = document.getElementById('wtcFsYearlyTbody');
             if (yrBody && sel && sel.yearly_returns) {{
                 yrBody.innerHTML = sel.yearly_returns.map(function (yr) {{
                     var wtcR = Number(yr['WTC %']);
-                    var spyR = Number(yr['SPY %']);
-                    var diffR = Number(yr['Forskel %']);
+                    var bmKey = useBmYr && yr['IUSQ.DE (MSCI ACWI EUR) %'] !== undefined ? 'IUSQ.DE (MSCI ACWI EUR) %' : 'SPY %';
+                    var spyR = Number(yr[bmKey]);
+                    var diffR = (yr['Forskel vs. Lokalt %'] !== undefined && useBmYr) ? Number(yr['Forskel vs. Lokalt %']) : (yr['Forskel %'] !== undefined ? Number(yr['Forskel %']) : (wtcR - spyR));
                     var invR = Number(yr['Snit Investeret %']);
                     var wCls = wtcR >= 0 ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold';
                     var dCls = diffR >= 0 ? 'text-emerald-700 font-semibold' : 'text-slate-600';
@@ -1660,7 +1693,7 @@ def _render_replay_section(lang: str) -> str:
                 '<div class="no-print"><button onclick="window.print()" style="background:#0f241d;color:#fff;border:1px solid #d97706;padding:8px 16px;border-radius:8px;font-weight:700;cursor:pointer;">' + I18N.fs_print_btn + '</button></div>' +
                 '<div class="hdr"><div><div class="brand">Wealth Trend Compass</div><div class="sub">' + I18N.fs_title + '</div></div><div class="sub">wealthtrendcompass.com · 2022–2026</div></div>' +
                 '<h2>' + I18N.fs_kicker + '</h2>' +
-                '<table><thead><tr><th>' + I18N.fs_metric_hdr + '</th><th>EUR ETF (5 · ≤2)</th><th>S&amp;P 500 (5 · ≤2)</th><th>S&amp;P 500 (8 · ≤3)</th><th>S&amp;P 500 (10 · ≤4)</th><th>SPY</th></tr></thead><tbody>' + mRows + '</tbody></table>' +
+                '<table><thead><tr><th>' + I18N.fs_metric_hdr + '</th><th>EUR ETF (3 · Dual Mom.)</th><th>S&amp;P 500 (5 · ≤2)</th><th>S&amp;P 500 (8 · ≤3)</th><th>S&amp;P 500 (10 · ≤4)</th><th>SPY</th></tr></thead><tbody>' + mRows + '</tbody></table>' +
                 '<h2>' + I18N.fs_yearly_title + ': ' + meta.label + '</h2>' +
                 '<table><thead><tr>' + yrHeaders + '</tr></thead><tbody>' + yRows + '</tbody></table>' +
                 '<div class="note">' + I18N.audit_note + '</div>' +
@@ -1755,7 +1788,7 @@ def _render_replay_section(lang: str) -> str:
                 return (LANG === 'da') ? s.replace('.', ',') : s;
             }}
             var tradesList = data.trades || [];
-            var cur = (TRACK === 'eur_etf_5') ? 'EUR' : 'USD';
+            var cur = (TRACK === 'eur_etf_3') ? 'EUR' : 'USD';
             var cols = I18N.cols.map(function (c) {{
                 if (c === 'Investeret' || c === 'Provenu' || c === 'Resultat' || c === 'Invested' || c === 'Proceeds' || c === 'PnL') {{
                     return c + ' (' + cur + ')';
@@ -1800,6 +1833,7 @@ def _render_replay_section(lang: str) -> str:
             try {{
                 var params = new URLSearchParams(window.location.search);
                 var qTrack = params.get('track');
+                if (qTrack === 'eur_etf_5') qTrack = 'eur_etf_3';
                 if (qTrack && TRACK_KEYS.indexOf(qTrack) !== -1) initialTrack = qTrack;
             }} catch (e) {{}}
             window.wtcSelectReplayTrack(initialTrack);
@@ -1824,7 +1858,7 @@ def _load_live_homepage_snapshot() -> dict:
         "over_nu": 9,
         "total_sek": 14,
         "passed_count": 92,
-        "scanned_count": 560,
+        "scanned_count": 535,
         "locked": False,
         "recent_weeks": [
             {"date": "2026-12-25", "score": 3},
@@ -1834,7 +1868,7 @@ def _load_live_homepage_snapshot() -> dict:
         "top5_masked": [
             {"rank": 1, "universe": "USA (S&P 500)", "currency": "USD", "sector": "XLRE", "ret_4w": 10.5, "ret_12w": 25.9, "dist_floor_pct": 20.7},
             {"rank": 2, "universe": "USA (S&P 500)", "currency": "USD", "sector": "XLRE", "ret_4w": 10.5, "ret_12w": 40.0, "dist_floor_pct": 23.1},
-            {"rank": 3, "universe": "Norden", "currency": "DKK", "sector": "XLU", "ret_4w": 11.8, "ret_12w": 12.5, "dist_floor_pct": 21.7},
+            {"rank": 3, "universe": "USA (S&P 500)", "currency": "USD", "sector": "XLU", "ret_4w": 11.8, "ret_12w": 12.5, "dist_floor_pct": 21.7},
             {"rank": 4, "universe": "USA (S&P 500)", "currency": "USD", "sector": "XLY", "ret_4w": 15.1, "ret_12w": 26.5, "dist_floor_pct": 33.1},
             {"rank": 5, "universe": "USA (S&P 500)", "currency": "USD", "sector": "XLE", "ret_4w": 12.8, "ret_12w": 12.8, "dist_floor_pct": 20.2},
         ],
@@ -1884,7 +1918,7 @@ def _load_live_homepage_snapshot() -> dict:
                         snap["sectors_up"] = [s for s in gics if (sec_map.get(s) or {}).get("in_uptrend")]
                         snap["sectors_down"] = [s for s in gics if s in sec_map and not (sec_map.get(s) or {}).get("in_uptrend")]
 
-                    cands = [x for x in (ws.get("candidates") or []) if x.get("sector_up")]
+                    cands = [x for x in (ws.get("candidates") or []) if x.get("sector_up") and not x.get("founder_beta") and x.get("universe") != "Norden"]
                     top5 = []
                     sec_cnt = {}
                     for x in cands:
@@ -2196,7 +2230,7 @@ def build_home_page(c: dict, public_brief_html: str) -> str:
         ),
         "trk_sp500": "US 5 pladser (≤2/sek.) vs. S&P 500" if er_da else "US 5 Slots (≤2/sec) vs. S&P 500",
         "trk_19y": "19 års Makro-model vs. 60/40" if er_da else "19-Year Macro Model vs. 60/40",
-        "trk_eur": "EUR UCITS ETF (5 pladser)" if er_da else "EUR UCITS ETF (5 Slots)",
+        "trk_eur": "EUR UCITS ETF (3 pladser)" if er_da else "EUR UCITS ETF (3 Slots)",
         "btn_pause": "Pause",
         "btn_play": "Afspil" if er_da else "Play",
         "audit_link": "Fuld 2022–2026 handelslog i cockpittet →" if er_da else "Full 2022–2026 trade log inside Cockpit →",
@@ -2328,7 +2362,7 @@ def build_home_page(c: dict, public_brief_html: str) -> str:
                             <div class="inline-flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl">
                                 <button type="button" id="wtcFomoBtn_sp500_5" onclick="wtcSelectFomoMode('sp500_5')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0f241d] text-white cursor-pointer">{_esc(ui['trk_sp500'])}</button>
                                 <button type="button" id="wtcFomoBtn_macro_19y" onclick="wtcSelectFomoMode('macro_19y')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#0f241d] cursor-pointer">{_esc(ui['trk_19y'])}</button>
-                                <button type="button" id="wtcFomoBtn_eur_etf_5" onclick="wtcSelectFomoMode('eur_etf_5')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#0f241d] cursor-pointer">{_esc(ui['trk_eur'])}</button>
+                                <button type="button" id="wtcFomoBtn_eur_etf_3" onclick="wtcSelectFomoMode('eur_etf_3')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#0f241d] cursor-pointer">{_esc(ui['trk_eur'])}</button>
                             </div>
                             <button type="button" id="wtcFomoPlayBtn" onclick="wtcToggleFomoPlay()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-[#0f241d] cursor-pointer">
                                 {_esc(ui['btn_pause'])}
@@ -2349,7 +2383,7 @@ def build_home_page(c: dict, public_brief_html: str) -> str:
                                     <div id="wtcFomoWtcDd" class="text-[10px] font-semibold text-emerald-900">{'Max DD -19,0 %' if er_da else 'Max DD -19.0%'}</div>
                                 </div>
                                 <div class="bg-[#faf8f5] rounded-2xl p-3 border border-slate-200">
-                                    <div class="text-[10px] font-bold uppercase text-slate-500">S&amp;P 500 (SPY)</div>
+                                    <div id="wtcFomoBmLbl" class="text-[10px] font-bold uppercase text-slate-500">S&amp;P 500 (SPY)</div>
                                     <div id="wtcFomoSpy" class="text-base sm:text-lg font-bold text-slate-800 mt-0.5">{'+67,1 %' if er_da else '+67.1%'}</div>
                                     <div id="wtcFomoSpyDd" class="text-[10px] font-semibold text-slate-500">{'Max DD -22,5 %' if er_da else 'Max DD -22.5%'}</div>
                                 </div>
@@ -2668,7 +2702,7 @@ def build_home_page(c: dict, public_brief_html: str) -> str:
         <div class="space-y-3">{faqs_html}</div>
     </section>
 
-    <script src="/{REPLAY_DATA_JS}?v=6"></script>
+    <script src="/{REPLAY_DATA_JS}?v=7"></script>
     <script>
     (function () {{
         var HOME_LANG = '{lang}';
@@ -2780,8 +2814,12 @@ def build_home_page(c: dict, public_brief_html: str) -> str:
             document.getElementById('wtcFomoWeek').textContent = (HOME_LANG === 'da' ? 'Uge ' : 'Week ') + (FOMO_IDX + 1) + ' / ' + N;
             document.getElementById('wtcFomoWtc').textContent = fmtP(cur.wtc_index - 100);
             document.getElementById('wtcFomoWtcDd').textContent = fmtDd((data.metrics && data.metrics.wtc_max_dd_pct) || -19.0);
-            document.getElementById('wtcFomoSpy').textContent = fmtP(cur.spy_index - 100);
-            document.getElementById('wtcFomoSpyDd').textContent = fmtDd((data.metrics && data.metrics.spy_max_dd_pct) || -22.5);
+            var fUseBm = Boolean(data.params && data.params.bm_mode === 'EUR' && cur.bm_index !== undefined);
+            var fBmVal = fUseBm ? Number(cur.bm_index) : Number(cur.spy_index);
+            var fBmLblEl = document.getElementById('wtcFomoBmLbl');
+            if (fBmLblEl) fBmLblEl.textContent = fUseBm ? 'MSCI ACWI (IUSQ.DE)' : 'S&P 500 (SPY)';
+            document.getElementById('wtcFomoSpy').textContent = fmtP(fBmVal - 100);
+            document.getElementById('wtcFomoSpyDd').textContent = fmtDd(fUseBm ? ((data.metrics && data.metrics.bm_max_dd_pct) || -18.4) : ((data.metrics && data.metrics.spy_max_dd_pct) || -22.5));
             document.getElementById('wtcFomoWeather').textContent = WEATHER_LBL[cur.macro_score] || '';
             document.getElementById('wtcFomoExp').textContent = Math.round(cur.invested_pct) + (HOME_LANG === 'da' ? ' % aktier' : '% equities');
 
@@ -2803,12 +2841,14 @@ def build_home_page(c: dict, public_brief_html: str) -> str:
             var botH = H - botTop - padB;
             var plotW = W - padL - padR;
 
+            function fBmAt(pt) {{ return fUseBm ? Number(pt.bm_index) : Number(pt.spy_index); }}
             var minY = 99999, maxY = -99999;
             for (var i = 0; i < N; i++) {{
+                var fbv = fBmAt(eq[i]);
                 if (eq[i].wtc_index < minY) minY = eq[i].wtc_index;
-                if (eq[i].spy_index < minY) minY = eq[i].spy_index;
+                if (fbv < minY) minY = fbv;
                 if (eq[i].wtc_index > maxY) maxY = eq[i].wtc_index;
-                if (eq[i].spy_index > maxY) maxY = eq[i].spy_index;
+                if (fbv > maxY) maxY = fbv;
             }}
             minY = Math.floor(minY / 10) * 10;
             maxY = Math.ceil(maxY / 10) * 10 + 10;
@@ -2841,12 +2881,12 @@ def build_home_page(c: dict, public_brief_html: str) -> str:
             ctx.stroke();
 
             ctx.save();
-            ctx.strokeStyle = '#64748b';
-            ctx.lineWidth = 1.6;
+            ctx.strokeStyle = fUseBm ? '#d97706' : '#64748b';
+            ctx.lineWidth = fUseBm ? 1.9 : 1.6;
             ctx.setLineDash([4, 4]);
             ctx.beginPath();
             for (var i = 0; i <= FOMO_IDX; i++) {{
-                if (i === 0) ctx.moveTo(xP(i), yT(eq[i].spy_index)); else ctx.lineTo(xP(i), yT(eq[i].spy_index));
+                if (i === 0) ctx.moveTo(xP(i), yT(fBmAt(eq[i]))); else ctx.lineTo(xP(i), yT(fBmAt(eq[i])));
             }}
             ctx.stroke();
             ctx.restore();
@@ -2919,7 +2959,7 @@ def build_home_page(c: dict, public_brief_html: str) -> str:
 
         window.wtcSelectFomoMode = function (mode) {{
             FOMO_MODE = mode;
-            ['sp500_5', 'macro_19y', 'eur_etf_5'].forEach(function (m) {{
+            ['sp500_5', 'macro_19y', 'eur_etf_3'].forEach(function (m) {{
                 var b = document.getElementById('wtcFomoBtn_' + m);
                 if (b) {{
                     b.className = (m === mode)
@@ -3061,7 +3101,7 @@ def build_screener_page(c: dict) -> str:
                 <h2 class="text-3xl font-bold text-[#0f241d] mb-3">{_esc(s['univ_h2'])}</h2>
                 <p class="text-sm sm:text-base text-slate-600">{_esc(s['univ_sub'])}</p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">{univ_cards_html}</div>
+            <div class="grid grid-cols-1 {('md:grid-cols-2 max-w-5xl mx-auto' if len(s['univ_cards']) == 2 else 'md:grid-cols-3')} gap-6">{univ_cards_html}</div>
         </div>
     </section>
 
@@ -3074,7 +3114,7 @@ def build_screener_page(c: dict) -> str:
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-7 mb-10">
-            {_render_case_card(s['case_a'], 'border-2 border-[#0f241d] shadow-md', f'wtc_screener_eur_etf_{lang}.png')}
+            {_render_case_card(s['case_a'], 'border-2 border-[#0f241d] shadow-md', (f'wtc_screener_eur_etf_3p_fri_{lang}.png' if os.path.exists(f'wtc_screener_eur_etf_3p_fri_{lang}.png') else f'wtc_screener_eur_etf_{lang}.png'))}
             {_render_case_card(s['case_b'], 'border-2 border-[#d97706] shadow-md', f'wtc_screener_usd_sp500_{lang}.png')}
         </div>
 

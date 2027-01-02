@@ -8,8 +8,9 @@ Wealth Trend Compass is an automated financial data and software publication (ex
 2. **The Safety Floor (Individual Holdings):** Every stock or ETF gets a one-way trailing Weekly Safety Floor that only moves upward as prices rise. A Friday close below the floor signals that the trend has run out of steam, helping protect gains before a pullback becomes a major loss. Paired with Institutional Interest (accumulation vs. distribution).
 
 ## WTC Trend Ignition Screener (WTC Pro)
-- Scans ~560 liquid instruments every Friday close: Full S&P 500 (USD), Global Accumulating UCITS ETFs (EUR), and OMXC25 (DKK).
+- Scans ~535 liquid instruments every Friday close: Full S&P 500 (USD) and 30 Global Accumulating UCITS ETFs (EUR).
 - Surfaces structurally sound weekly uptrends backed by institutional accumulation — with a built-in Macro Soft Lock that automatically pauses new entries during stormy markets.
+- 2022–2026 EUR UCITS ETF track (3 slots, Dual Momentum +3.0 ATR, Hybrid defense): +77.4% (+12.3% CAGR, -13.0% max drawdown, Calmar 0.94) vs. MSCI ACWI EUR (`IUSQ.DE`) +62.4% (+10.3% CAGR, -18.4% max drawdown, Calmar 0.56) with 64.5% avg. exposure and zero index-addition bias.
 - Full 2022–2026 interactive week-by-week Replay and downloadable trade-by-trade CSV audit log available publicly on the screener pages.
 
 ## Danish Tax & Account UCITS ETF Compass (Denmark / SKAT ABIS 2021–2026)
@@ -20,7 +21,7 @@ Wealth Trend Compass is an automated financial data and software publication (ex
 ## Membership & Pricing (Flat Software Fee, 0% AUM Fees)
 - **30-Day Free Pro Trial:** Full access to Core + Pro, no credit card, zero auto-billing.
 - **WTC Core (€240/year or €24/month):** The Barometer, Individual Safety Floors, Unlimited Stock & ETF X-Ray, Danish Tax Compass, Friday email briefing, plus 1 free co-reader email for a spouse/partner.
-- **WTC Pro (€480/year or €48/month):** Everything in Core + Weekly Trend Ignition Screener (~560 instruments) + 1 free spouse/partner co-reader email.
+- **WTC Pro (€480/year or €48/month):** Everything in Core + Weekly Trend Ignition Screener (~535 instruments) + 1 free spouse/partner co-reader email.
 - **WTC Holding / Family (€890/year):** Everything in Pro + up to 5 separate logins on one corporate invoice (owner, spouse, CPA/advisor).
 
 ## 19-Year Global Defense Backtest Summary (2007–2026, Equal-Weighted 7-ETF Portfolio)

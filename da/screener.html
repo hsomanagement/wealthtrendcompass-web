@@ -155,7 +155,7 @@
                 <p class="text-sm text-slate-600 leading-relaxed mb-5">Bygget til VSO, Holding ApS og rolige depoter i EUR. Roterer automatisk mellem USA, Verden, Europa, Asien og sektorer med kun ~9 handler om året og nul udbytte-rod.</p>
                 
                 <div class="bg-[#faf8f5] rounded-2xl p-2.5 border border-slate-200 mb-5">
-                    <img src="/wtc_screener_eur_etf_da.png" alt="Globale Akkumulerende UCITS ETF&#x27;er (EUR • 5 pladser • Hybrid)" class="w-full h-auto rounded-xl object-contain" loading="lazy" />
+                    <img src="/wtc_screener_eur_etf_3p_fri_da.png" alt="Globale Akkumulerende UCITS ETF&#x27;er (EUR • 5 pladser • Hybrid)" class="w-full h-auto rounded-xl object-contain" loading="lazy" />
                 </div>
                 <div class="grid grid-cols-2 gap-3 mb-5">
             <div class="bg-[#faf8f5] p-3.5 rounded-2xl border border-slate-200">
@@ -252,9 +252,9 @@
         </button><button type="button" id="wtcReplayTab_sp500_10" onclick="wtcSelectReplayTrack('sp500_10')" class="px-4 py-2.5 rounded-2xl text-left transition-all border cursor-pointer">
             <div class="text-xs sm:text-sm font-bold leading-tight">S&amp;P 500 • 10 pladser (≤4/sek.)</div>
             <div class="text-[11px] opacity-80 mt-0.5">+91,2 % · 238 handler</div>
-        </button><button type="button" id="wtcReplayTab_eur_etf_5" onclick="wtcSelectReplayTrack('eur_etf_5')" class="px-4 py-2.5 rounded-2xl text-left transition-all border cursor-pointer">
-            <div class="text-xs sm:text-sm font-bold leading-tight">EUR UCITS ETF • 5 pladser (≤2/sek.)</div>
-            <div class="text-[11px] opacity-80 mt-0.5">+51,4 % · 49 handler</div>
+        </button><button type="button" id="wtcReplayTab_eur_etf_3" onclick="wtcSelectReplayTrack('eur_etf_3')" class="px-4 py-2.5 rounded-2xl text-left transition-all border cursor-pointer">
+            <div class="text-xs sm:text-sm font-bold leading-tight">EUR UCITS ETF • 3 pladser (Dual Mom.)</div>
+            <div class="text-[11px] opacity-80 mt-0.5">+77,4 % · 69 handler</div>
         </button>
             </div>
 
@@ -294,7 +294,7 @@
                         <div id="wtcHudEquitySub" class="text-[11px] font-semibold text-emerald-900">—</div>
                     </div>
                     <div class="bg-[#faf8f5] rounded-2xl p-3.5 border border-slate-200">
-                        <span class="text-[10px] font-bold uppercase text-slate-500 block">SPY Buy &amp; Hold</span>
+                        <span id="wtcHudBmLbl" class="text-[10px] font-bold uppercase text-slate-500 block">SPY Buy &amp; Hold</span>
                         <div id="wtcHudSpy" class="text-lg sm:text-xl font-bold text-slate-800 mt-0.5">—</div>
                         <div id="wtcHudDiff" class="text-[11px] font-semibold text-slate-600">—</div>
                     </div>
@@ -322,7 +322,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-slate-600 px-1 mb-2">
                             <div class="flex items-center gap-4">
                                 <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1 rounded bg-emerald-600 inline-block"></span>WTC Trend Ignition</span>
-                                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 border-t-2 border-dashed border-slate-500 inline-block"></span>SPY (Buy &amp; Hold)</span>
+                                <span class="inline-flex items-center gap-1.5"><span id="wtcChartBmLine" class="w-3 h-0.5 border-t-2 border-dashed border-slate-500 inline-block"></span><span id="wtcChartBmLbl">SPY (Buy &amp; Hold)</span></span>
                             </div>
                             <span class="text-[10px] text-slate-500">Investeringsgrad % (farvekodet efter Markedsvejr)</span>
                         </div>
@@ -352,7 +352,7 @@
                     <div>
                         <span class="text-[11px] font-bold text-[#d97706] uppercase tracking-wider block mb-1">Sammenligning &amp; Delbart Resultat-ark (2022–2026)</span>
                         <h3 class="font-heading text-xl sm:text-2xl font-bold text-[#0f241d]">Risiko- og nøgletalsrapport for alle 4 scenarier</h3>
-                        <p class="text-xs text-slate-500 mt-1">Alle nøgletal er beregnet direkte på de 258 ugentlige afkast (jan. 2022 – dec. 2026) med 0,10 % handelsfriktion pr. handel, 0 % kontantrente og sektorloft pr. spor (maks. 2 / 3 / 4 positioner pr. sektor).</p>
+                        <p class="text-xs text-slate-500 mt-1">Alle nøgletal er beregnet direkte på de 258 ugentlige afkast (jan. 2022 – dec. 2026) med 0,10 % handelsfriktion pr. handel, 0 % kontantrente og Hybrid makro-forsvar (EUR UCITS ETF kører 3 pladser Dual Momentum +3,0 ATR mod MSCI ACWI EUR).</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5 shrink-0">
                         <button type="button" id="wtcCopyTrackBtn" onclick="wtcCopyTrackLink()" class="px-4 py-2.5 rounded-xl bg-[#faf8f5] hover:bg-slate-100 text-[#0f241d] font-bold text-xs border border-slate-300 transition-colors cursor-pointer">
@@ -377,7 +377,7 @@
                                 <thead class="bg-[#faf8f5] border-b border-slate-200 text-[#0f241d]">
                                     <tr>
                                         <th class="py-2.5 px-3 font-bold">Nøgletal (2022–2026)</th>
-                                        <th class="py-2.5 px-3 font-bold text-right">EUR ETF (5 · ≤2)</th>
+                                        <th class="py-2.5 px-3 font-bold text-right">EUR ETF (3 · Dual Mom.)</th>
                                         <th class="py-2.5 px-3 font-bold text-right">S&amp;P 500 (5 · ≤2)</th>
                                         <th class="py-2.5 px-3 font-bold text-right">S&amp;P 500 (8 · ≤3)</th>
                                         <th class="py-2.5 px-3 font-bold text-right">S&amp;P 500 (10 · ≤4)</th>
@@ -395,7 +395,7 @@
                             <div class="overflow-x-auto border border-slate-200 rounded-2xl">
                                 <table class="w-full text-left border-collapse text-xs">
                                     <thead class="bg-[#faf8f5] border-b border-slate-200 text-[#0f241d]">
-                                        <tr><th class="py-2 px-3 font-bold whitespace-nowrap">År</th><th class="py-2 px-3 font-bold whitespace-nowrap">WTC Afkast</th><th class="py-2 px-3 font-bold whitespace-nowrap">SPY Afkast</th><th class="py-2 px-3 font-bold whitespace-nowrap">Forskel</th><th class="py-2 px-3 font-bold whitespace-nowrap">Snit Investeret</th></tr>
+                                        <tr id="wtcFsYearlyTheadRow"><th class="py-2 px-3 font-bold whitespace-nowrap">År</th><th class="py-2 px-3 font-bold whitespace-nowrap">WTC Afkast</th><th class="py-2 px-3 font-bold whitespace-nowrap">SPY Afkast</th><th class="py-2 px-3 font-bold whitespace-nowrap">Forskel</th><th class="py-2 px-3 font-bold whitespace-nowrap">Snit Investeret</th></tr>
                                     </thead>
                                     <tbody id="wtcFsYearlyTbody"></tbody>
                                 </table>
@@ -442,17 +442,17 @@
                         <tbody id="wtcAuditTbody"></tbody>
                     </table>
                 </div>
-                <p class="text-[11px] text-slate-500 mt-4 leading-relaxed">Alle handler er simuleret ugentligt på bekræftede fredagsluk med eksekvering mandag Open, 0,10 % handelsfriktion pr. handel (0,20 % tur/retur), 0 % rente på kontant og spor-specifikt sektorloft (maks. 2 pr. sektor ved 5 pladser, maks. 3 ved 8 pladser og maks. 4 ved 10 pladser). Bemærk: S&amp;P 500-universet anvender nuværende indeksmedlemmer (naturlig index-addition bias), mens EUR UCITS ETF-sporet har nul indeks-bias. Historiske simuleringer er ingen garanti for fremtidige afkast (EU-forordning 2017/565, art. 9).</p>
+                <p class="text-[11px] text-slate-500 mt-4 leading-relaxed">Alle handler er simuleret ugentligt på bekræftede fredagsluk med eksekvering mandag Open, 0,10 % handelsfriktion pr. handel (0,20 % tur/retur), 0 % rente på kontant og spor-specifikt sektorloft (maks. 2 pr. sektor ved 5 pladser, maks. 3 ved 8 pladser og maks. 4 ved 10 pladser). Bemærk: S&amp;P 500-sporene anvender nuværende indeksmedlemmer (naturlig index-addition bias), mens EUR UCITS ETF-sporet (3 pladser · Dual Momentum +3,0 ATR over alle 30 akkumulerende VSO-ETF&#x27;er mod MSCI ACWI EUR) har nul indeks-bias. Historiske simuleringer er ingen garanti for fremtidige afkast (EU-forordning 2017/565, art. 9).</p>
             </div>
         </div>
     </section>
 
-    <script src="/wtc-replay-data.js?v=6"></script>
+    <script src="/wtc-replay-data.js?v=7"></script>
     <script>
     (function () {
-        var I18N = {"kicker": "Dokumenteret Historik • 100 % Gennemsigtighed", "h2": "Afspil 2022–2026 uge for uge — og gennemgå hver eneste handel", "sub": "Ingen skjulte antagelser eller håndplukkede tal. Skift mellem alle 4 dokumenterede scenarier herunder, afspil samtlige 259 uger, se hvilke papirer modellen ejede i enhver uge, og hent hele handelsloggen som CSV til egen verifikation på TradingView eller Yahoo Finance.", "tracks": [{"key": "sp500_5", "label": "S&P 500 • 5 pladser (≤2/sek.)", "sub": "+205,5 % · 124 handler"}, {"key": "sp500_8", "label": "S&P 500 • 8 pladser (≤3/sek.)", "sub": "+116,8 % · 197 handler"}, {"key": "sp500_10", "label": "S&P 500 • 10 pladser (≤4/sek.)", "sub": "+91,2 % · 238 handler"}, {"key": "eur_etf_5", "label": "EUR UCITS ETF • 5 pladser (≤2/sek.)", "sub": "+51,4 % · 49 handler"}], "play": "Afspil 2022–2026", "pause": "Pause", "reset": "Nulstil", "speed_lbl": "Tempo:", "jump_lbl": "Hop til:", "jumps": [["2022 Storm", 16], ["2024 Optur", 115], ["2025 Forår", 166], ["2026 Slutspurt", 225], ["Slut (Dec 2026)", 258]], "kpi_week": "Uge & Dato", "kpi_wtc": "WTC Konto-Equity", "kpi_spy": "SPY Buy & Hold", "kpi_weather": "Markedsvejr & Eksponering", "active_title": "Aktive positioner i denne uge", "closed_title": "Senest lukkede handler (op til denne uge)", "cash_msg": "100 % i sikker kontant-havn (0 % aktierisiko)", "cash_sub": "Modellen holder kapitalen i ro, indtil markedsvejret og trendfiltrene igen er grønne.", "new_buy": "NYT KØB", "fs_kicker": "Sammenligning & Delbart Resultat-ark (2022–2026)", "fs_title": "Risiko- og nøgletalsrapport for alle 4 scenarier", "fs_sub": "Alle nøgletal er beregnet direkte på de 258 ugentlige afkast (jan. 2022 – dec. 2026) med 0,10 % handelsfriktion pr. handel, 0 % kontantrente og sektorloft pr. spor (maks. 2 / 3 / 4 positioner pr. sektor).", "fs_copy_btn": "Kopiér delingslink til valgt spor", "fs_copied": "Link kopieret", "fs_print_btn": "Udskriv / Gem Resultat-ark (PDF)", "fs_toggle_show": "Vis fuld nøgletals- og risikorapport (alle 4 scenarier + år-for-år)", "fs_toggle_hide": "Skjul fuld nøgletals- og risikorapport", "fs_yearly_title": "År-for-år afkast for valgt spor", "fs_metric_hdr": "Nøgletal (2022–2026)", "fs_yr_cols": ["År", "WTC Afkast", "SPY Afkast", "Forskel", "Snit Investeret"], "fs_rows": [["Maks. positioner pr. sektor", "max_per_sector", "int"], ["Samlet afkast", "total_pct", "pct"], ["Årligt afkast (CAGR)", "cagr_pct", "pct"], ["Max Drawdown", "max_dd_pct", "pct_plain"], ["Årlig volatilitet", "ann_vol_pct", "pct_abs"], ["Sharpe Ratio (Rf = 0 %)", "sharpe_0", "num2"], ["Sharpe Ratio (Rf = 3 %)", "sharpe_3", "num2"], ["Sortino Ratio (Rf = 0 %)", "sortino_0", "num2"], ["Calmar Ratio", "calmar", "num2"], ["Down-Capture (fald-uger)", "down_capture_pct", "pct_abs"], ["Up-Capture (stignings-uger)", "up_capture_pct", "pct_abs"], ["Beta mod SPY", "beta", "num2"], ["Årlig Alpha (Rf = 0 %)", "alpha_pct", "pct"], ["Længste tid under top (uger)", "max_uw_weeks", "int"], ["Snit investeringsgrad", "avg_invested_pct", "pct_abs"], ["Lukkede handler (pr. år)", "trades_combo", "combo_trades"], ["Win-rate", "win_rate_pct", "pct_abs"], ["Payoff Ratio (Vinder / Taber)", "payoff_ratio", "x2"], ["Profit Factor", "profit_factor", "num2"], ["Maks. tabshandler i træk", "max_consec_losses", "int"]], "audit_title": "Komplet handelslog — resultat pr. aktie/ETF (Revisor-tjek)", "search_ph": "Søg ticker, selskab eller sektor (f.eks. MPC, HPE, PLTR, VVSM.DE, XLE)...", "flt_all": "Alle", "flt_win": "Vindere (+)", "flt_loss": "Tabere (-)", "yr_all": "Alle år", "csv_btn": "Download komplet handelslog (CSV)", "cols": ["Ticker", "Papir", "Sektor", "Købsdato", "Købskurs", "Salgsdato", "Salgskurs", "Uger", "Resultat %", "Investeret", "Provenu", "Resultat", "Salgsårsag"], "weather_map": {"3": "Klar Himmel (3/3)", "2": "Skiftende Vejr (2/3)", "1": "Stormvejr (1/3)", "0": "Orkanvarsel (0/3)"}, "inv_lbl": "Investeret", "cash_lbl": "Kontant", "chart_wtc": "WTC Trend Ignition", "chart_spy": "SPY (Buy & Hold)", "chart_exp": "Investeringsgrad % (farvekodet efter Markedsvejr)", "buy_at": "Købt", "no_closed": "Ingen lukkede handler endnu i denne periode.", "showing_tpl": "Viser {n} af {tot} lukkede handler · Win-rate i udvalg: {wr}% · Snit afkast: {avg}%", "audit_note": "Alle handler er simuleret ugentligt på bekræftede fredagsluk med eksekvering mandag Open, 0,10 % handelsfriktion pr. handel (0,20 % tur/retur), 0 % rente på kontant og spor-specifikt sektorloft (maks. 2 pr. sektor ved 5 pladser, maks. 3 ved 8 pladser og maks. 4 ved 10 pladser). Bemærk: S&P 500-universet anvender nuværende indeksmedlemmer (naturlig index-addition bias), mens EUR UCITS ETF-sporet har nul indeks-bias. Historiske simuleringer er ingen garanti for fremtidige afkast (EU-forordning 2017/565, art. 9)."};
+        var I18N = {"kicker": "Dokumenteret Historik • 100 % Gennemsigtighed", "h2": "Afspil 2022–2026 uge for uge — og gennemgå hver eneste handel", "sub": "Ingen skjulte antagelser eller håndplukkede tal. Skift mellem alle 4 dokumenterede scenarier herunder, afspil samtlige 259 uger, se hvilke papirer modellen ejede i enhver uge, og hent hele handelsloggen som CSV til egen verifikation på TradingView eller Yahoo Finance.", "tracks": [{"key": "sp500_5", "label": "S&P 500 • 5 pladser (≤2/sek.)", "sub": "+205,5 % · 124 handler"}, {"key": "sp500_8", "label": "S&P 500 • 8 pladser (≤3/sek.)", "sub": "+116,8 % · 197 handler"}, {"key": "sp500_10", "label": "S&P 500 • 10 pladser (≤4/sek.)", "sub": "+91,2 % · 238 handler"}, {"key": "eur_etf_3", "label": "EUR UCITS ETF • 3 pladser (Dual Mom.)", "sub": "+77,4 % · 69 handler"}], "play": "Afspil 2022–2026", "pause": "Pause", "reset": "Nulstil", "speed_lbl": "Tempo:", "jump_lbl": "Hop til:", "jumps": [["2022 Storm", 16], ["2024 Optur", 115], ["2025 Forår", 166], ["2026 Slutspurt", 225], ["Slut (Dec 2026)", 258]], "kpi_week": "Uge & Dato", "kpi_wtc": "WTC Konto-Equity", "kpi_spy": "SPY Buy & Hold", "kpi_weather": "Markedsvejr & Eksponering", "active_title": "Aktive positioner i denne uge", "closed_title": "Senest lukkede handler (op til denne uge)", "cash_msg": "100 % i sikker kontant-havn (0 % aktierisiko)", "cash_sub": "Modellen holder kapitalen i ro, indtil markedsvejret og trendfiltrene igen er grønne.", "new_buy": "NYT KØB", "fs_kicker": "Sammenligning & Delbart Resultat-ark (2022–2026)", "fs_title": "Risiko- og nøgletalsrapport for alle 4 scenarier", "fs_sub": "Alle nøgletal er beregnet direkte på de 258 ugentlige afkast (jan. 2022 – dec. 2026) med 0,10 % handelsfriktion pr. handel, 0 % kontantrente og Hybrid makro-forsvar (EUR UCITS ETF kører 3 pladser Dual Momentum +3,0 ATR mod MSCI ACWI EUR).", "fs_copy_btn": "Kopiér delingslink til valgt spor", "fs_copied": "Link kopieret", "fs_print_btn": "Udskriv / Gem Resultat-ark (PDF)", "fs_toggle_show": "Vis fuld nøgletals- og risikorapport (alle 4 scenarier + år-for-år)", "fs_toggle_hide": "Skjul fuld nøgletals- og risikorapport", "fs_yearly_title": "År-for-år afkast for valgt spor", "fs_metric_hdr": "Nøgletal (2022–2026)", "fs_yr_cols": ["År", "WTC Afkast", "SPY Afkast", "Forskel", "Snit Investeret"], "fs_rows": [["Maks. positioner pr. sektor", "max_per_sector", "int"], ["Samlet afkast", "total_pct", "pct"], ["Årligt afkast (CAGR)", "cagr_pct", "pct"], ["Max Drawdown", "max_dd_pct", "pct_plain"], ["Årlig volatilitet", "ann_vol_pct", "pct_abs"], ["Sharpe Ratio (Rf = 0 %)", "sharpe_0", "num2"], ["Sharpe Ratio (Rf = 3 %)", "sharpe_3", "num2"], ["Sortino Ratio (Rf = 0 %)", "sortino_0", "num2"], ["Calmar Ratio", "calmar", "num2"], ["Down-Capture (fald-uger)", "down_capture_pct", "pct_abs"], ["Up-Capture (stignings-uger)", "up_capture_pct", "pct_abs"], ["Beta mod SPY", "beta", "num2"], ["Årlig Alpha (Rf = 0 %)", "alpha_pct", "pct"], ["Længste tid under top (uger)", "max_uw_weeks", "int"], ["Snit investeringsgrad", "avg_invested_pct", "pct_abs"], ["Lukkede handler (pr. år)", "trades_combo", "combo_trades"], ["Win-rate", "win_rate_pct", "pct_abs"], ["Payoff Ratio (Vinder / Taber)", "payoff_ratio", "x2"], ["Profit Factor", "profit_factor", "num2"], ["Maks. tabshandler i træk", "max_consec_losses", "int"]], "audit_title": "Komplet handelslog — resultat pr. aktie/ETF (Revisor-tjek)", "search_ph": "Søg ticker, selskab eller sektor (f.eks. MPC, HPE, PLTR, VVSM.DE, XLE)...", "flt_all": "Alle", "flt_win": "Vindere (+)", "flt_loss": "Tabere (-)", "yr_all": "Alle år", "csv_btn": "Download komplet handelslog (CSV)", "cols": ["Ticker", "Papir", "Sektor", "Købsdato", "Købskurs", "Salgsdato", "Salgskurs", "Uger", "Resultat %", "Investeret", "Provenu", "Resultat", "Salgsårsag"], "weather_map": {"3": "Klar Himmel (3/3)", "2": "Skiftende Vejr (2/3)", "1": "Stormvejr (1/3)", "0": "Orkanvarsel (0/3)"}, "inv_lbl": "Investeret", "cash_lbl": "Kontant", "chart_wtc": "WTC Trend Ignition", "chart_spy": "SPY (Buy & Hold)", "chart_exp": "Investeringsgrad % (farvekodet efter Markedsvejr)", "buy_at": "Købt", "no_closed": "Ingen lukkede handler endnu i denne periode.", "showing_tpl": "Viser {n} af {tot} lukkede handler · Win-rate i udvalg: {wr}% · Snit afkast: {avg}%", "audit_note": "Alle handler er simuleret ugentligt på bekræftede fredagsluk med eksekvering mandag Open, 0,10 % handelsfriktion pr. handel (0,20 % tur/retur), 0 % rente på kontant og spor-specifikt sektorloft (maks. 2 pr. sektor ved 5 pladser, maks. 3 ved 8 pladser og maks. 4 ved 10 pladser). Bemærk: S&P 500-sporene anvender nuværende indeksmedlemmer (naturlig index-addition bias), mens EUR UCITS ETF-sporet (3 pladser · Dual Momentum +3,0 ATR over alle 30 akkumulerende VSO-ETF'er mod MSCI ACWI EUR) har nul indeks-bias. Historiske simuleringer er ingen garanti for fremtidige afkast (EU-forordning 2017/565, art. 9)."};
         var LANG = 'da';
-        var TRACK_KEYS = ['sp500_5', 'sp500_8', 'sp500_10', 'eur_etf_5'];
+        var TRACK_KEYS = ['sp500_5', 'sp500_8', 'sp500_10', 'eur_etf_3'];
         var TRACK = 'sp500_5';
         var WEEK_IDX = 0;
         var TIMER = null;
@@ -463,7 +463,7 @@
         function getTrack(keyOpt) {
             if (!window.WTC_REPLAY_DATA) return null;
             var k = keyOpt || TRACK;
-            return window.WTC_REPLAY_DATA[k] || window.WTC_REPLAY_DATA.sp500_5 || window.WTC_REPLAY_DATA.eur_etf_5 || null;
+            return window.WTC_REPLAY_DATA[k] || window.WTC_REPLAY_DATA.sp500_5 || window.WTC_REPLAY_DATA.eur_etf_3 || null;
         }
 
         function getTrackMeta(keyOpt) {
@@ -514,6 +514,7 @@
                 return obj.closed_trades + ' (' + fmtNum(obj.trades_per_year, 1) + (LANG === 'da' ? '/år)' : '/yr)');
             }
             var v = obj[key];
+            if (key === 'max_per_sector' && (v === null || v === undefined)) return (LANG === 'da') ? 'Fri' : 'Free';
             if (v === undefined || v === null) return '—';
             if (kind === 'pct') return fmtPct(v);
             if (kind === 'pct_plain') return fmtPctPlain(v);
@@ -548,12 +549,15 @@
             var botH = H - botTop - padB;
             var plotW = W - padL - padR;
 
+            var useBm = Boolean(data.params && data.params.bm_mode === 'EUR' && eq[0] && eq[0].bm_index !== undefined);
+            function bmVal(pt) { return useBm ? Number(pt.bm_index) : Number(pt.spy_index); }
             var minY = 999999, maxY = -999999;
             for (var i = 0; i < N; i++) {
+                var bv = bmVal(eq[i]);
                 if (eq[i].wtc_index < minY) minY = eq[i].wtc_index;
-                if (eq[i].spy_index < minY) minY = eq[i].spy_index;
+                if (bv < minY) minY = bv;
                 if (eq[i].wtc_index > maxY) maxY = eq[i].wtc_index;
-                if (eq[i].spy_index > maxY) maxY = eq[i].spy_index;
+                if (bv > maxY) maxY = bv;
             }
             minY = Math.floor(minY / 10) * 10;
             maxY = Math.ceil(maxY / 10) * 10 + 5;
@@ -587,12 +591,12 @@
             ctx.stroke();
 
             ctx.save();
-            ctx.strokeStyle = '#64748b';
-            ctx.lineWidth = 1.7;
+            ctx.strokeStyle = useBm ? '#d97706' : '#64748b';
+            ctx.lineWidth = useBm ? 2.0 : 1.7;
             ctx.setLineDash([4, 4]);
             ctx.beginPath();
             for (var i = 0; i <= upToIdx; i++) {
-                var x = xPos(i), y = yTop(eq[i].spy_index);
+                var x = xPos(i), y = yTop(bmVal(eq[i]));
                 if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
             }
             ctx.stroke();
@@ -658,10 +662,21 @@
             if (WEEK_IDX < 0) WEEK_IDX = 0;
 
             var row = eq[WEEK_IDX];
-            var cur = (TRACK === 'eur_etf_5') ? 'EUR' : 'USD';
+            var cur = (TRACK === 'eur_etf_3') ? 'EUR' : 'USD';
+            var useBm = Boolean(data.params && data.params.bm_mode === 'EUR' && row.bm_index !== undefined);
+            var bmIdx = useBm ? Number(row.bm_index) : Number(row.spy_index);
+            var bmNameShort = useBm ? 'MSCI ACWI (IUSQ.DE)' : 'SPY';
+            var bmFullLbl = useBm ? 'IUSQ.DE (MSCI ACWI EUR)' : I18N.kpi_spy;
             var wtcPct = row.wtc_index - 100;
-            var spyPct = row.spy_index - 100;
-            var diffPct = wtcPct - spyPct;
+            var bmPct = bmIdx - 100;
+            var diffPct = wtcPct - bmPct;
+
+            var bmLblEl = document.getElementById('wtcHudBmLbl');
+            if (bmLblEl) bmLblEl.textContent = bmFullLbl;
+            var chBmLbl = document.getElementById('wtcChartBmLbl');
+            if (chBmLbl) chBmLbl.textContent = useBm ? 'IUSQ.DE (MSCI ACWI EUR)' : I18N.chart_spy;
+            var chBmLine = document.getElementById('wtcChartBmLine');
+            if (chBmLine) chBmLine.className = 'w-3 h-0.5 border-t-2 border-dashed inline-block ' + (useBm ? 'border-amber-600' : 'border-slate-500');
 
             document.getElementById('wtcReplaySlider').max = eq.length - 1;
             document.getElementById('wtcReplaySlider').value = WEEK_IDX;
@@ -669,8 +684,8 @@
             document.getElementById('wtcHudWeek').textContent = (LANG === 'da' ? 'Uge ' : 'Week ') + (WEEK_IDX + 1) + ' / ' + eq.length;
             document.getElementById('wtcHudEquity').textContent = fmtMoney(row.wtc_index, cur) + ' (' + fmtPct(wtcPct) + ')';
             document.getElementById('wtcHudEquitySub').textContent = (LANG === 'da' ? 'Indeks ' : 'Index ') + fmtNum(row.wtc_index, 1) + ' (Start: ' + fmtMoney(100, cur) + ')';
-            document.getElementById('wtcHudSpy').textContent = fmtMoney(row.spy_index, cur) + ' (' + fmtPct(spyPct) + ')';
-            document.getElementById('wtcHudDiff').textContent = (LANG === 'da' ? 'Forskel vs. SPY: ' : 'vs. SPY: ') + fmtPct(diffPct);
+            document.getElementById('wtcHudSpy').textContent = fmtMoney(bmIdx, cur) + ' (' + fmtPct(bmPct) + ')';
+            document.getElementById('wtcHudDiff').textContent = (LANG === 'da' ? 'Forskel vs. ' + bmNameShort + ': ' : 'vs. ' + bmNameShort + ': ') + fmtPct(diffPct);
 
             var dotColors = { 3: 'bg-emerald-600', 2: 'bg-amber-400', 1: 'bg-orange-500', 0: 'bg-rose-600' };
             var dotEl = document.getElementById('wtcHudWeatherDot');
@@ -738,7 +753,7 @@
 
         function renderFactSheetTables() {
             if (!window.WTC_REPLAY_DATA) return;
-            var dEur = getTrack('eur_etf_5');
+            var dEur = getTrack('eur_etf_3');
             var d5 = getTrack('sp500_5');
             var d8 = getTrack('sp500_8');
             var d10 = getTrack('sp500_10');
@@ -747,7 +762,7 @@
             var tbody = document.getElementById('wtcFsMetricsTbody');
             if (tbody) {
                 var colOrder = [
-                    { k: 'eur_etf_5', m: dEur ? dEur.audit_metrics : null },
+                    { k: 'eur_etf_3', m: dEur ? dEur.audit_metrics : null },
                     { k: 'sp500_5', m: d5 ? d5.audit_metrics : null },
                     { k: 'sp500_8', m: d8 ? d8.audit_metrics : null },
                     { k: 'sp500_10', m: d10 ? d10.audit_metrics : null },
@@ -768,12 +783,21 @@
             var nameEl = document.getElementById('wtcFsSelectedTrackName');
             if (nameEl && meta) nameEl.textContent = meta.label;
 
+            var useBmYr = Boolean(sel && sel.params && sel.params.bm_mode === 'EUR');
+            var yrHdrRow = document.getElementById('wtcFsYearlyTheadRow');
+            if (yrHdrRow) {
+                var ths = yrHdrRow.querySelectorAll('th');
+                if (ths && ths.length >= 3) {
+                    ths[2].textContent = useBmYr ? 'IUSQ.DE (MSCI ACWI)' : I18N.fs_yr_cols[2];
+                }
+            }
             var yrBody = document.getElementById('wtcFsYearlyTbody');
             if (yrBody && sel && sel.yearly_returns) {
                 yrBody.innerHTML = sel.yearly_returns.map(function (yr) {
                     var wtcR = Number(yr['WTC %']);
-                    var spyR = Number(yr['SPY %']);
-                    var diffR = Number(yr['Forskel %']);
+                    var bmKey = useBmYr && yr['IUSQ.DE (MSCI ACWI EUR) %'] !== undefined ? 'IUSQ.DE (MSCI ACWI EUR) %' : 'SPY %';
+                    var spyR = Number(yr[bmKey]);
+                    var diffR = (yr['Forskel vs. Lokalt %'] !== undefined && useBmYr) ? Number(yr['Forskel vs. Lokalt %']) : (yr['Forskel %'] !== undefined ? Number(yr['Forskel %']) : (wtcR - spyR));
                     var invR = Number(yr['Snit Investeret %']);
                     var wCls = wtcR >= 0 ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold';
                     var dCls = diffR >= 0 ? 'text-emerald-700 font-semibold' : 'text-slate-600';
@@ -942,7 +966,7 @@
                 '<div class="no-print"><button onclick="window.print()" style="background:#0f241d;color:#fff;border:1px solid #d97706;padding:8px 16px;border-radius:8px;font-weight:700;cursor:pointer;">' + I18N.fs_print_btn + '</button></div>' +
                 '<div class="hdr"><div><div class="brand">Wealth Trend Compass</div><div class="sub">' + I18N.fs_title + '</div></div><div class="sub">wealthtrendcompass.com · 2022–2026</div></div>' +
                 '<h2>' + I18N.fs_kicker + '</h2>' +
-                '<table><thead><tr><th>' + I18N.fs_metric_hdr + '</th><th>EUR ETF (5 · ≤2)</th><th>S&amp;P 500 (5 · ≤2)</th><th>S&amp;P 500 (8 · ≤3)</th><th>S&amp;P 500 (10 · ≤4)</th><th>SPY</th></tr></thead><tbody>' + mRows + '</tbody></table>' +
+                '<table><thead><tr><th>' + I18N.fs_metric_hdr + '</th><th>EUR ETF (3 · Dual Mom.)</th><th>S&amp;P 500 (5 · ≤2)</th><th>S&amp;P 500 (8 · ≤3)</th><th>S&amp;P 500 (10 · ≤4)</th><th>SPY</th></tr></thead><tbody>' + mRows + '</tbody></table>' +
                 '<h2>' + I18N.fs_yearly_title + ': ' + meta.label + '</h2>' +
                 '<table><thead><tr>' + yrHeaders + '</tr></thead><tbody>' + yRows + '</tbody></table>' +
                 '<div class="note">' + I18N.audit_note + '</div>' +
@@ -1037,7 +1061,7 @@
                 return (LANG === 'da') ? s.replace('.', ',') : s;
             }
             var tradesList = data.trades || [];
-            var cur = (TRACK === 'eur_etf_5') ? 'EUR' : 'USD';
+            var cur = (TRACK === 'eur_etf_3') ? 'EUR' : 'USD';
             var cols = I18N.cols.map(function (c) {
                 if (c === 'Investeret' || c === 'Provenu' || c === 'Resultat' || c === 'Invested' || c === 'Proceeds' || c === 'PnL') {
                     return c + ' (' + cur + ')';
@@ -1082,6 +1106,7 @@
             try {
                 var params = new URLSearchParams(window.location.search);
                 var qTrack = params.get('track');
+                if (qTrack === 'eur_etf_5') qTrack = 'eur_etf_3';
                 if (qTrack && TRACK_KEYS.indexOf(qTrack) !== -1) initialTrack = qTrack;
             } catch (e) {}
             window.wtcSelectReplayTrack(initialTrack);

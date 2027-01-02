@@ -170,7 +170,7 @@
                             <div class="inline-flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl">
                                 <button type="button" id="wtcFomoBtn_sp500_5" onclick="wtcSelectFomoMode('sp500_5')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0f241d] text-white cursor-pointer">US 5 Slots (≤2/sec) vs. S&amp;P 500</button>
                                 <button type="button" id="wtcFomoBtn_macro_19y" onclick="wtcSelectFomoMode('macro_19y')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#0f241d] cursor-pointer">19-Year Macro Model vs. 60/40</button>
-                                <button type="button" id="wtcFomoBtn_eur_etf_5" onclick="wtcSelectFomoMode('eur_etf_5')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#0f241d] cursor-pointer">EUR UCITS ETF (5 Slots)</button>
+                                <button type="button" id="wtcFomoBtn_eur_etf_3" onclick="wtcSelectFomoMode('eur_etf_3')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#0f241d] cursor-pointer">EUR UCITS ETF (3 Slots)</button>
                             </div>
                             <button type="button" id="wtcFomoPlayBtn" onclick="wtcToggleFomoPlay()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-[#0f241d] cursor-pointer">
                                 Pause
@@ -191,7 +191,7 @@
                                     <div id="wtcFomoWtcDd" class="text-[10px] font-semibold text-emerald-900">Max DD -19.0%</div>
                                 </div>
                                 <div class="bg-[#faf8f5] rounded-2xl p-3 border border-slate-200">
-                                    <div class="text-[10px] font-bold uppercase text-slate-500">S&amp;P 500 (SPY)</div>
+                                    <div id="wtcFomoBmLbl" class="text-[10px] font-bold uppercase text-slate-500">S&amp;P 500 (SPY)</div>
                                     <div id="wtcFomoSpy" class="text-base sm:text-lg font-bold text-slate-800 mt-0.5">+67.1%</div>
                                     <div id="wtcFomoSpyDd" class="text-[10px] font-semibold text-slate-500">Max DD -22.5%</div>
                                 </div>
@@ -365,7 +365,7 @@
                     <div>
                         <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200 mb-1">WTC Pro • Trend Screener</span>
                         <h2 class="font-heading text-xl sm:text-2xl font-bold text-[#0f241d]">Friday Trend Screener (2026-12-25)</h2>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-1">92 of 560 liquid instruments passed all 4 weekly checks. Below are the Top 5 (max 2 per sector) — tickers and names unlock inside your 30-day free trial.</p>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">92 of 535 liquid instruments passed all 4 weekly checks. Below are the Top 5 (max 2 per sector) — tickers and names unlock inside your 30-day free trial.</p>
                     </div>
 
                     <div class="overflow-x-auto border border-slate-200 rounded-2xl">
@@ -410,8 +410,8 @@
                 <td class="py-2.5 px-2.5 font-extrabold text-slate-400">#3</td>
                 <td class="py-2.5 px-2.5"><span class="inline-block px-2 py-0.5 rounded bg-slate-200 text-slate-500 font-mono text-xs select-none" style="filter:blur(4px);">█████████</span></td>
                 <td class="py-2.5 px-2.5"><span class="inline-block text-slate-500 text-xs select-none" style="filter:blur(4px);">██████████</span></td>
-                <td class="py-2.5 px-2.5 text-xs text-slate-600 whitespace-nowrap">Norden</td>
-                <td class="py-2.5 px-2.5 text-xs font-semibold text-slate-700">DKK</td>
+                <td class="py-2.5 px-2.5 text-xs text-slate-600 whitespace-nowrap">USA (S&amp;P 500)</td>
+                <td class="py-2.5 px-2.5 text-xs font-semibold text-slate-700">USD</td>
                 <td class="py-2.5 px-2.5 text-xs font-semibold text-emerald-800 whitespace-nowrap"><span class="inline-block w-2 h-2 rounded-full bg-emerald-500 mr-1"></span>XLU</td>
                 <td class="py-2.5 px-2.5 text-xs font-semibold text-slate-700 text-right whitespace-nowrap">+21.7%</td>
                 <td class="py-2.5 px-2.5 text-xs font-bold text-emerald-700 text-right whitespace-nowrap">+11.8%</td>
@@ -853,7 +853,7 @@
         </div></div>
     </section>
 
-    <script src="/wtc-replay-data.js?v=6"></script>
+    <script src="/wtc-replay-data.js?v=7"></script>
     <script>
     (function () {
         var HOME_LANG = 'en';
@@ -965,8 +965,12 @@
             document.getElementById('wtcFomoWeek').textContent = (HOME_LANG === 'da' ? 'Uge ' : 'Week ') + (FOMO_IDX + 1) + ' / ' + N;
             document.getElementById('wtcFomoWtc').textContent = fmtP(cur.wtc_index - 100);
             document.getElementById('wtcFomoWtcDd').textContent = fmtDd((data.metrics && data.metrics.wtc_max_dd_pct) || -19.0);
-            document.getElementById('wtcFomoSpy').textContent = fmtP(cur.spy_index - 100);
-            document.getElementById('wtcFomoSpyDd').textContent = fmtDd((data.metrics && data.metrics.spy_max_dd_pct) || -22.5);
+            var fUseBm = Boolean(data.params && data.params.bm_mode === 'EUR' && cur.bm_index !== undefined);
+            var fBmVal = fUseBm ? Number(cur.bm_index) : Number(cur.spy_index);
+            var fBmLblEl = document.getElementById('wtcFomoBmLbl');
+            if (fBmLblEl) fBmLblEl.textContent = fUseBm ? 'MSCI ACWI (IUSQ.DE)' : 'S&P 500 (SPY)';
+            document.getElementById('wtcFomoSpy').textContent = fmtP(fBmVal - 100);
+            document.getElementById('wtcFomoSpyDd').textContent = fmtDd(fUseBm ? ((data.metrics && data.metrics.bm_max_dd_pct) || -18.4) : ((data.metrics && data.metrics.spy_max_dd_pct) || -22.5));
             document.getElementById('wtcFomoWeather').textContent = WEATHER_LBL[cur.macro_score] || '';
             document.getElementById('wtcFomoExp').textContent = Math.round(cur.invested_pct) + (HOME_LANG === 'da' ? ' % aktier' : '% equities');
 
@@ -988,12 +992,14 @@
             var botH = H - botTop - padB;
             var plotW = W - padL - padR;
 
+            function fBmAt(pt) { return fUseBm ? Number(pt.bm_index) : Number(pt.spy_index); }
             var minY = 99999, maxY = -99999;
             for (var i = 0; i < N; i++) {
+                var fbv = fBmAt(eq[i]);
                 if (eq[i].wtc_index < minY) minY = eq[i].wtc_index;
-                if (eq[i].spy_index < minY) minY = eq[i].spy_index;
+                if (fbv < minY) minY = fbv;
                 if (eq[i].wtc_index > maxY) maxY = eq[i].wtc_index;
-                if (eq[i].spy_index > maxY) maxY = eq[i].spy_index;
+                if (fbv > maxY) maxY = fbv;
             }
             minY = Math.floor(minY / 10) * 10;
             maxY = Math.ceil(maxY / 10) * 10 + 10;
@@ -1026,12 +1032,12 @@
             ctx.stroke();
 
             ctx.save();
-            ctx.strokeStyle = '#64748b';
-            ctx.lineWidth = 1.6;
+            ctx.strokeStyle = fUseBm ? '#d97706' : '#64748b';
+            ctx.lineWidth = fUseBm ? 1.9 : 1.6;
             ctx.setLineDash([4, 4]);
             ctx.beginPath();
             for (var i = 0; i <= FOMO_IDX; i++) {
-                if (i === 0) ctx.moveTo(xP(i), yT(eq[i].spy_index)); else ctx.lineTo(xP(i), yT(eq[i].spy_index));
+                if (i === 0) ctx.moveTo(xP(i), yT(fBmAt(eq[i]))); else ctx.lineTo(xP(i), yT(fBmAt(eq[i])));
             }
             ctx.stroke();
             ctx.restore();
@@ -1104,7 +1110,7 @@
 
         window.wtcSelectFomoMode = function (mode) {
             FOMO_MODE = mode;
-            ['sp500_5', 'macro_19y', 'eur_etf_5'].forEach(function (m) {
+            ['sp500_5', 'macro_19y', 'eur_etf_3'].forEach(function (m) {
                 var b = document.getElementById('wtcFomoBtn_' + m);
                 if (b) {
                     b.className = (m === mode)
